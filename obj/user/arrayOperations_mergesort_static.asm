@@ -71,9 +71,9 @@ libmain(int argc, char **argv)
   800069:	89 d0                	mov    %edx,%eax
   80006b:	c1 e0 03             	shl    $0x3,%eax
   80006e:	01 d0                	add    %edx,%eax
-  800070:	c1 e0 06             	shl    $0x6,%eax
-  800073:	01 d0                	add    %edx,%eax
-  800075:	c1 e0 03             	shl    $0x3,%eax
+  800070:	c1 e0 07             	shl    $0x7,%eax
+  800073:	29 d0                	sub    %edx,%eax
+  800075:	c1 e0 02             	shl    $0x2,%eax
   800078:	05 00 00 c0 ee       	add    $0xeec00000,%eax
   80007d:	a3 20 30 80 00       	mov    %eax,0x803020
 
@@ -186,9 +186,9 @@ libmain(int argc, char **argv)
 			{
 				cprintf("Num of PAGE faults = %d, modif = %d\n", myEnv->pageFaultsCounter, myEnv->nModifiedPages);
   800183:	a1 20 30 80 00       	mov    0x803020,%eax
-  800188:	8b 90 00 12 00 00    	mov    0x1200(%eax),%edx
+  800188:	8b 90 f4 11 00 00    	mov    0x11f4(%eax),%edx
   80018e:	a1 20 30 80 00       	mov    0x803020,%eax
-  800193:	8b 80 e4 11 00 00    	mov    0x11e4(%eax),%eax
+  800193:	8b 80 d8 11 00 00    	mov    0x11d8(%eax),%eax
   800199:	83 ec 04             	sub    $0x4,%esp
   80019c:	52                   	push   %edx
   80019d:	50                   	push   %eax
@@ -197,11 +197,11 @@ libmain(int argc, char **argv)
   8001a8:	83 c4 10             	add    $0x10,%esp
 				cprintf("# PAGE IN (from disk) = %d, # PAGE OUT (on disk) = %d, # NEW PAGE ADDED (on disk) = %d\n", myEnv->nPageIn, myEnv->nPageOut,myEnv->nNewPageAdded);
   8001ab:	a1 20 30 80 00       	mov    0x803020,%eax
-  8001b0:	8b 88 f0 11 00 00    	mov    0x11f0(%eax),%ecx
+  8001b0:	8b 88 e4 11 00 00    	mov    0x11e4(%eax),%ecx
   8001b6:	a1 20 30 80 00       	mov    0x803020,%eax
-  8001bb:	8b 90 ec 11 00 00    	mov    0x11ec(%eax),%edx
+  8001bb:	8b 90 e0 11 00 00    	mov    0x11e0(%eax),%edx
   8001c1:	a1 20 30 80 00       	mov    0x803020,%eax
-  8001c6:	8b 80 e8 11 00 00    	mov    0x11e8(%eax),%eax
+  8001c6:	8b 80 dc 11 00 00    	mov    0x11dc(%eax),%eax
   8001cc:	51                   	push   %ecx
   8001cd:	52                   	push   %edx
   8001ce:	50                   	push   %eax
@@ -244,7 +244,7 @@ libmain(int argc, char **argv)
 			cprintf("Num of schedules/CPU: ");
 			for (int cp = 0; cp < NCPUS; ++cp) {
   800236:	ff 45 e4             	incl   -0x1c(%ebp)
-  800239:	83 7d e4 03          	cmpl   $0x3,-0x1c(%ebp)
+  800239:	83 7d e4 00          	cmpl   $0x0,-0x1c(%ebp)
   80023d:	7e d2                	jle    800211 <libmain+0x1bf>
 				cprintf("%~CPU[%d]: %d ", cp, myEnv->nSchedPerCPU[cp]);
 			}
@@ -255,7 +255,7 @@ libmain(int argc, char **argv)
   80024c:	83 c4 10             	add    $0x10,%esp
 			cprintf("Num of system calls = %d\n", myEnv->nSysCalls);
   80024f:	a1 20 30 80 00       	mov    0x803020,%eax
-  800254:	8b 80 e0 11 00 00    	mov    0x11e0(%eax),%eax
+  800254:	8b 80 d4 11 00 00    	mov    0x11d4(%eax),%eax
   80025a:	83 ec 08             	sub    $0x8,%esp
   80025d:	50                   	push   %eax
   80025e:	68 9a 1d 80 00       	push   $0x801d9a
@@ -335,11 +335,11 @@ _panic(const char *file, int line, const char *fmt,...)
   8002be:	89 45 f4             	mov    %eax,-0xc(%ebp)
 	// Print the panic message
 	if (argv0)
-  8002c1:	a1 28 31 80 00       	mov    0x803128,%eax
+  8002c1:	a1 a8 31 a0 00       	mov    0xa031a8,%eax
   8002c6:	85 c0                	test   %eax,%eax
   8002c8:	74 16                	je     8002e0 <_panic+0x2e>
 		cprintf("%s: ", argv0);
-  8002ca:	a1 28 31 80 00       	mov    0x803128,%eax
+  8002ca:	a1 a8 31 a0 00       	mov    0xa031a8,%eax
   8002cf:	83 ec 08             	sub    $0x8,%esp
   8002d2:	50                   	push   %eax
   8002d3:	68 7c 1e 80 00       	push   $0x801e7c
@@ -589,7 +589,7 @@ static void putch(int ch, struct printbuf *b) {
   8004c5:	3d ff 00 00 00       	cmp    $0xff,%eax
   8004ca:	75 30                	jne    8004fc <putch+0x5c>
 		sys_cputs(b->buf, b->idx, printProgName, curTextClr);
-  8004cc:	8b 15 2c 31 80 00    	mov    0x80312c,%edx
+  8004cc:	8b 15 ac 31 a0 00    	mov    0xa031ac,%edx
   8004d2:	a0 40 30 80 00       	mov    0x803040,%al
   8004d7:	0f b6 c0             	movzbl %al,%eax
   8004da:	8b 4d 0c             	mov    0xc(%ebp),%ecx
@@ -642,7 +642,7 @@ int vcprintf(const char *fmt, va_list ap) {
   800540:	e8 5a 02 00 00       	call   80079f <vprintfmt>
   800545:	83 c4 10             	add    $0x10,%esp
 	sys_cputs(b.buf, b.idx, printProgName, curTextClr);
-  800548:	8b 15 2c 31 80 00    	mov    0x80312c,%edx
+  800548:	8b 15 ac 31 a0 00    	mov    0xa031ac,%edx
   80054e:	a0 40 30 80 00       	mov    0x803040,%al
   800553:	0f b6 c0             	movzbl %al,%eax
   800556:	8b 8d f0 fe ff ff    	mov    -0x110(%ebp),%ecx
@@ -711,7 +711,7 @@ int cprintf_colored(int textClr, const char *fmt, ...) {
 	curTextClr = (textClr << 8) ; //set text color by the given value
   8005ba:	8b 45 08             	mov    0x8(%ebp),%eax
   8005bd:	c1 e0 08             	shl    $0x8,%eax
-  8005c0:	a3 2c 31 80 00       	mov    %eax,0x80312c
+  8005c0:	a3 ac 31 a0 00       	mov    %eax,0xa031ac
 	va_start(ap, fmt);
   8005c5:	8d 45 0c             	lea    0xc(%ebp),%eax
   8005c8:	83 c0 04             	add    $0x4,%eax
@@ -726,7 +726,7 @@ int cprintf_colored(int textClr, const char *fmt, ...) {
   8005e0:	89 45 f0             	mov    %eax,-0x10(%ebp)
 	va_end(ap);
 	curTextClr = TEXT_DEFAULT_CLR; //restore default color
-  8005e3:	c7 05 2c 31 80 00 00 	movl   $0x700,0x80312c
+  8005e3:	c7 05 ac 31 a0 00 00 	movl   $0x700,0xa031ac
   8005ea:	07 00 00 
 
 	return cnt;
@@ -3858,9 +3858,9 @@ uint32 sys_get_uheap_strategy()
   801894:	6a 25                	push   $0x25
   801896:	e8 ca fb ff ff       	call   801465 <syscall>
   80189b:	83 c4 18             	add    $0x18,%esp
-  80189e:	a3 48 30 80 00       	mov    %eax,0x803048
+  80189e:	a3 b8 30 98 00       	mov    %eax,0x9830b8
 	return uheapPlaceStrategy ;
-  8018a3:	a1 48 30 80 00       	mov    0x803048,%eax
+  8018a3:	a1 b8 30 98 00       	mov    0x9830b8,%eax
 }
   8018a8:	c9                   	leave  
   8018a9:	c3                   	ret    
@@ -3873,7 +3873,7 @@ void sys_set_uheap_strategy(uint32 heapStrategy)
   8018ab:	89 e5                	mov    %esp,%ebp
 	uheapPlaceStrategy = heapStrategy;
   8018ad:	8b 45 08             	mov    0x8(%ebp),%eax
-  8018b0:	a3 48 30 80 00       	mov    %eax,0x803048
+  8018b0:	a3 b8 30 98 00       	mov    %eax,0x9830b8
 	syscall(SYS_set_heap_strategy, heapStrategy, 0, 0, 0, 0);
   8018b5:	6a 00                	push   $0x0
   8018b7:	6a 00                	push   $0x0
