@@ -3,4 +3,5 @@ obj/user/tst_sharing_2slave2.o: user/tst_sharing_2slave2.c inc/lib.h \
  inc/error.h inc/assert.h inc/x86.h inc/mmu.h \
  inc/environment_definitions.h inc/trap.h inc/memlayout.h \
  inc/fixed_point.h inc/ipc.h kern/conc/kspinlock.h inc/syscall.h \
- inc/semaphore.h inc/uheap.h inc/dynamic_allocator.h inc/uspinlock.h
+ inc/semaphore.h inc/uheap.h inc/dynamic_allocator.h inc/uspinlock.h \
+ user/tst_malloc_helpers.h
