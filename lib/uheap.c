@@ -221,11 +221,15 @@ void* smalloc(char *sharedVarName, uint32 size, uint8 isWritable)
 	uheap_init();
 	if (size == 0) return NULL ;
 	//==============================================================
-
-	//TODO: [PROJECT'26.IM#6] SHARED MEMORY - [3] smalloc
-	//Your code is here
-	//Comment the following line
-	panic("smalloc() is not implemented yet...!!");
+	uint32 sz = ROUNDUP(size, PAGE_SIZE);
+	void* va = malloc(sz);
+	if(va == NULL) return NULL;
+	int ret = sys_create_shared_object(sharedVarName, size, isWritable, va);
+	if(ret == E_SHARED_MEM_EXISTS || ret == E_NO_SHARE || ret == E_NO_SHARE_HANDLE){
+		free(va);
+		return NULL;
+	}
+	return va;
 }
 
 //========================================
@@ -237,11 +241,15 @@ void* sget(int32 ownerEnvID, char *sharedVarName)
 	//DON'T CHANGE THIS CODE========================================
 	uheap_init();
 	//==============================================================
-
-	//TODO: [PROJECT'26.IM#6] SHARED MEMORY - [5] sget
-	//Your code is here
-	//Comment the following line
-	panic("sget() is not implemented yet...!!");
+	int size = 0;
+	int objID = sys_get_share_info(ownerEnvID, sharedVarName, &size);
+	if(objID == E_SHARED_MEM_NOT_EXISTS) return NULL;
+	size = ROUNDUP(size, PAGE_SIZE);
+	void* va = malloc(size);
+	if(va == NULL) return NULL;
+	int ret = sys_get_shared_object(objID, va);
+	if(!ret) return va;
+	else return NULL;
 }
 
 
