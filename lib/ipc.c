@@ -5,45 +5,58 @@
  *      Author: HP
  */
 #include <inc/syscall.h>
+#include <inc/ipc.h>
 #include <inc/lib.h>
 
 
 /********************/
 /*User IPC Functions*/
 /********************/
-int ipc_create_data_message(uint8 *data, uint16 length, struct Message* msg)
-{
-	//TODO: [PROJECT'26.IM#4] IPC#1 - [1] ipc_create_data_message
-	//Your code is here
-	//Comment the following line
-	panic("ipc_create_data_message() is not implemented yet...!!");
-	//Note: msg is a return param (passed by reference)
-
-	return 0;
+int ipc_create_data_message(uint8 *data, uint16 length, struct Message* msg){
+    int i = 0;
+    if (msg == NULL || data == NULL || length==0 ||length>MSG_MAX_SIZE ) {
+        return E_MB_INV_MSG;
+    }
+    msg->type = MSG_DATA;
+    while(i<length){
+        msg->data[i] = data[i];
+        i++;
+    }
+    msg->length = length;
+    return 0;
 }
-int ipc_send(uint32 destMailboxHandle, struct Message *msg)
-{
-	//TODO: [PROJECT'26.IM#4] IPC#1 - [4] ipc_send
-	//Your code is here
-	//Comment the following line
-	panic("ipc_send() is not implemented yet...!!");
+
+int ipc_send(uint32 destMailboxHandle,struct Message *msg){
+    if(msg==NULL || msg->length>MSG_MAX_SIZE || msg->senderID != sys_getenvid()){
+        return E_MB_OPER_FAILED;
+    }
+    if(sys_ipc_send(destMailboxHandle, msg) != 0){
+        panic("Error");
+    }
+    return 0;
+}
+
+int ipc_receive(uint32 srcMailboxHandle,struct Message *msg){
+        if(msg==NULL || msg->length>MSG_MAX_SIZE || (msg->receiverID != sys_getenvid() && msg->receiverID != UINT_MAX)){
+        return E_MB_OPER_FAILED;
+    }
+    if(sys_ipc_receive(srcMailboxHandle,msg)!=0){
+        panic("Error");
+    }
+    return 0;
 
 }
-int ipc_receive(uint32 srcMailboxHandle, struct Message *msg)
-{
-	//TODO: [PROJECT'26.IM#4] IPC#1 - [6] ipc_receive
-	//Your code is here
-	//Comment the following line
-	panic("ipc_receive() is not implemented yet...!!");
 
-}
 int ipc_broadcast(uint32 destMailboxHandle, struct Message *msg)
 {
-	//TODO: [PROJECT'26.IM#5] IPC#2 - [6] ipc_broadcast
-	//Your code is here
-	//Comment the following line
-	panic("ipc_broadcast() is not implemented yet...!!");
+  if (msg->length >= MSG_MAX_SIZE || (msg->senderID != sys_getenvid() && msg->receiverID != UINT_MAX)) {
+    return E_MB_OPER_FAILED;
+  }
 
+  if (sys_ipc_broadcast(destMailboxHandle, msg) < 0) {
+    panic("Error");
+  }
+  return 0;
 }
 
 /******************************************************************************/

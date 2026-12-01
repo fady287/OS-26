@@ -34,6 +34,7 @@ struct Mailbox
 } __attribute__((packed));
 LIST_HEAD(MailBoxList, Mailbox);
 struct MailBoxList mailbox_list;
+struct kspinlock mailbox_list_lk;
 /******************************************************************************/
 
 struct MailboxHandle* allocate_mailbox_handle(struct Env* e);
@@ -42,7 +43,7 @@ void free_mailbox_handle(struct Env* e, struct MailboxHandle* mailboxHandle);
 /*Kernel IPC Functions*/
 int ipc_create_env_mailbox(struct Env *e, uint32 size);
 int ipc_delete_env_mailbox(struct Env *e);
-int ipc_get_mailbox(uint32 mailboxHandle, struct Mailbox *mb);
+int ipc_get_mailbox(uint32 mailboxHandle, struct Mailbox **mb, uint8 connectType);
 
 /*Kernel IPC System Calls*/
 int sys_ipc_connect(uint32 ownerID, char *mailboxName, uint8 type);

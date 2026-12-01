@@ -39,6 +39,7 @@
 #define E_MB_ENV_CONNECTED	-6
 #define E_MB_INV_REQUEST	-7
 #define E_MB_OPER_FAILED	-8
+#define E_MB_INV_MSG -9
 /*Message Data Structure*/
 struct Message
 {

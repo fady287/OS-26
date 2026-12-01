@@ -1,0 +1,25 @@
+
+     c. Env is not registered in MB
+
+4. Validation of Delete
+
+     a. Not owned MB
+
+     b. Non-exist MB
+
+5. Validation of Broadcast
+
+     a. Not connected
+
+     b. Connected as a receiver
+
+     c. MB not exists
+
+6. Validation of Broadcast Message
+[ipc2_validations 513 @CPU[0]] user [EVAL_FINAL]panic in ipc2_validations at lib
+/ipc.c:57: Error
+[SCHED_EXIT_ENV] process is found
+[sched] no envs - nothing more to do!
+
+GETTING INTO PROMPT BY CPU[0]
+FOS> run ipc2_1 500ß
