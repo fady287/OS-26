@@ -25,6 +25,7 @@ unsigned scheduler_method ;
 //TODO: [PROJECT'26.IM#3] CPU SCHEDULER - [0] GIVEN DATA
 struct
 {
+	uint32 starvation_tresh;
 	struct kspinlock qlock;				/*2024*///Lock to protect all queues
 	struct Env_Queue env_new_queue;		// queue of all new envs
 	struct Env_Queue env_exit_queue;	// queue of all exited envs

@@ -108,10 +108,29 @@ int find_share(int32 ownerID, char* name)
 //Return: allocatedObject (pointer to struct Share) passed by reference
 struct Share* alloc_share(int32 ownerID, char* shareName, uint32 size, uint8 isWritable)
 {
-	//TODO: [PROJECT'26.IM#6] SHARED MEMORY - [1] alloc_share
-	//Your code is here
-	//Comment the following line
-	panic("alloc_share() is not implemented yet...!!");
+	void* shareAdd = kmalloc(sizeof(struct Share));
+	struct Share* curshare = ((struct Share*) shareAdd);
+	if(curshare == NULL) return NULL;
+	strncpy(curshare->name, shareName, NAMELEN-1);
+	curshare->name[NAMELEN-1] = '\0';
+	curshare->ownerID = ownerID;
+	curshare->size = size;
+	curshare->isWritable = isWritable;
+	curshare->references = 1;
+	uint32 va = (uint32)shareAdd;
+	curshare->ID = va&0x7FFFFFFF;
+	curshare->handle = NULL;
+	size = ROUNDUP(size, PAGE_SIZE);
+	uint32 sz = sizeof(struct FrameInfo*);
+	uint32 num = size/PAGE_SIZE;
+	struct FrameInfo** curStore = kmalloc(num*sz);
+	if(curStore == NULL){
+		kfree(curshare);
+		return NULL;
+	}
+	curshare->framesStorage = curStore;
+	memset(curshare->framesStorage, 0, num*sz);
+	return curshare;
 }
 
 
@@ -120,12 +139,36 @@ struct Share* alloc_share(int32 ownerID, char* shareName, uint32 size, uint8 isW
 //=========================
 int create_shared_object(int32 ownerID, char* shareName, uint32 size, uint8 isWritable, void* virtual_address)
 {
-	//TODO: [PROJECT'26.IM#6] SHARED MEMORY - [4] create_shared_object
-	//Your code is here
-	//Comment the following line
-	panic("create_shared_object() is not implemented yet...!!");
+	struct Env* myenv = get_cpu_proc();
+	if(find_share(ownerID, shareName) != E_SHARED_MEM_NOT_EXISTS) return E_SHARED_MEM_EXISTS;
+	struct Share* curObj = alloc_share(ownerID, shareName, size, isWritable);
+	if(curObj == NULL) return E_NO_SHARE;
+	struct ShareHandle* curHandle = allocate_share_handle(myenv);
+	if(curHandle == NULL){
+		kfree(curObj->framesStorage);
+		kfree(curObj);
+		return E_NO_SHARE_HANDLE;
+	}
+	curObj->handle = curHandle;
+	curHandle->ID = curObj->ID;
+	for(uint32 i = 0; i < NAMELEN; i++) curHandle->name[i] = curObj->name[i];
+	acquire_kspinlock(&AllShares.shareslock);
+	LIST_INSERT_TAIL(&AllShares.shares_list, curObj);
+	release_kspinlock(&AllShares.shareslock);
+	acquire_kspinlock(&(myenv->shareHandles.handleslock));
+	LIST_INSERT_TAIL(&(myenv->shareHandles.share_handles_list), curHandle);
+	release_kspinlock(&(myenv->shareHandles.handleslock));
+	uint32 va = (uint32)virtual_address;
+	size = ROUNDUP(size, PAGE_SIZE);
+	size /= PAGE_SIZE;
+	for(uint32 i = 0; i < size; i++){
+		struct FrameInfo *newframe;
+		allocate_frame(&newframe);
+		map_frame(myenv->env_page_directory, newframe, va+i*PAGE_SIZE, PERM_WRITEABLE|PERM_USER);
+		curObj->framesStorage[i] = newframe;
+	}
+	return curObj->ID;
 
-	struct Env* myenv = get_cpu_proc(); //The calling environment
 }
 
 //==============================
@@ -133,10 +176,18 @@ int create_shared_object(int32 ownerID, char* shareName, uint32 size, uint8 isWr
 //==============================
 int get_share_info(int32 ownerID, char* shareName, int *size)
 {
-	//TODO: [PROJECT'26.IM#6] SHARED MEMORY - [2] get_share_info
-	//Your code is here
-	//Comment the following line
-	panic("get_share_info() is not implemented yet...!!");
+
+	*size = 0;
+	struct Env* curenv;
+	int envret = envid2env(ownerID, &curenv, 0);
+	if(envret != 0) return E_SHARED_MEM_NOT_EXISTS;
+	int ret = find_share(ownerID, shareName);
+	if(ret != E_SHARED_MEM_NOT_EXISTS){
+		int mask = (ret|0x80000000);
+		struct Share *cur = (struct Share*)mask;
+		*size = cur->size;
+	}
+	return ret;
 }
 
 //======================
@@ -144,13 +195,25 @@ int get_share_info(int32 ownerID, char* shareName, int *size)
 //======================
 int get_shared_object(int shareID, void* virtual_address)
 {
-	//TODO: [PROJECT'26.IM#6] SHARED MEMORY - [6] get_shared_object
-	//Your code is here
-	//Comment the following line
-	panic("get_shared_object() is not implemented yet...!!");
-
-	struct Env* myenv = get_cpu_proc(); //The calling environment
+	struct Env* myenv = get_cpu_proc();
+	void* va = (void*)((uint32)shareID|0x80000000);
+	struct Share* curShare = (struct Share*) va;
+	if(curShare->ID != shareID) return E_SHARED_MEM_NOT_EXISTS;
+	int size = curShare->size;
+	size = ROUNDUP(size, PAGE_SIZE);
+	size /= PAGE_SIZE;
+	uint32 curva = (uint32)virtual_address;
+	uint32 perm = PERM_USER;
+	if(curShare->isWritable) perm |= PERM_WRITEABLE;
+	for(uint32 i = 0; i < size; i++){
+		map_frame(myenv->env_page_directory, curShare->framesStorage[i], curva+i*PAGE_SIZE, perm);
+	}
+	acquire_kspinlock(&AllShares.shareslock);
+	curShare->references++;
+	release_kspinlock(&AllShares.shareslock);
+	return 0;
 }
+
 
 //==================================================================================//
 //============================== BONUS FUNCTIONS ===================================//

@@ -234,7 +234,18 @@ void sched_init_MLFQ(uint8 numOfLevels, uint8 *quantumOfEachLevel, uint32 starvT
 	{
 		//Your code is here
 		//Comment the following line
-		panic("sched_init_MLFQ() is not implemented yet...!!");
+		//panic("sched_init_MLFQ() is not implemented yet...!!");
+#if USE_KHEAP
+		sched_set_starv_thresh(starvThresh);
+		acquire_kspinlock(&(ProcessQueues.qlock));
+		num_of_ready_queues = numOfLevels;
+		ProcessQueues.env_ready_queues = kmalloc(sizeof(struct Env_Queue)*num_of_ready_queues);
+		for(int i=0;i<num_of_ready_queues;i++) init_queue(&(ProcessQueues.env_ready_queues[i]));
+		quantums = kmalloc(num_of_ready_queues * sizeof(uint8));
+		for(int i =0;i<numOfLevels;i++) quantums[i]=quantumOfEachLevel[i];
+		release_kspinlock(&(ProcessQueues.qlock));
+#endif
+
 
 	}
 
@@ -322,7 +333,22 @@ struct Env* fos_scheduler_MLFQ()
 	//TODO: [PROJECT'26.IM#3] CPU SCHEDULING - [3] fos_scheduler_MLFQ
 	//Your code is here
 	//Comment the following line
-	panic("fos_scheduler_MLFQ() is not implemented yet...!!");
+	//panic("fos_scheduler_MLFQ() is not implemented yet...!!");
+	struct Env *proc = get_cpu_proc();
+	if(proc!=NULL){
+		if(proc->priority ==0 && quantums[0]==0) return proc;
+		if(proc->priority > 0) proc->priority--;
+		sched_insert_ready(proc);
+	}
+	for(int i =num_of_ready_queues-1;i>=0;i--){
+		if(queue_size(&(ProcessQueues.env_ready_queues[i]))>0){
+			if(quantums[i]!=0)
+				cpuclk_set_counter(quantums[i]);
+			struct Env *ret=dequeue(&(ProcessQueues.env_ready_queues[i]));
+			return ret;
+		}
+	}
+	return NULL;
 }
 
 //=========================
@@ -360,7 +386,20 @@ void clock_interrupt_handler(struct Trapframe* tf)
 		//TODO: [PROJECT'26.IM#3] CPU SCHEDULING - [4] clock_interrupt_handler
 		//Your code is here
 		//Comment the following line
-		panic("clock_interrupt_handler() is not implemented yet...!!");
+		//panic("clock_interrupt_handler() is not implemented yet...!!");
+		acquire_kspinlock(&ProcessQueues.qlock);
+		for(int i=0;i<num_of_ready_queues-1;i++){
+			while(queue_size(&(ProcessQueues.env_ready_queues[i]))){
+			struct Env *tmp = LIST_LAST(&(ProcessQueues.env_ready_queues[i]));
+			if(timer_ticks()-tmp->tick_num>ProcessQueues.starvation_tresh){
+				dequeue(&(ProcessQueues.env_ready_queues[i]));
+				tmp->priority++;
+				sched_insert_ready(tmp);
+			}
+			else break;
+			}
+		}
+		release_kspinlock(&ProcessQueues.qlock);
 	}
 
 	/********DON'T CHANGE THESE LINES***********/
