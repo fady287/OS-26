@@ -392,17 +392,6 @@ int sys_ipc_create_mailbox(char *mailboxName)
   }
   release_kspinlock(&mailbox_list_lk);
 
-  if (d == 1) {
-    free_mailbox_handle(cur_proc, mbh);
-    return E_MB_EXIST;
-  }
-
-  if (full == 1) {
-    free_mailbox_handle(cur_proc, mbh);
-    return E_MB_LIST_FULL;
-  }
-
-
   struct Mailbox* mb = kmalloc(sizeof(struct Mailbox));
 
   if (mb == NULL) {

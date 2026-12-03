@@ -54,7 +54,7 @@ int ipc_broadcast(uint32 destMailboxHandle, struct Message *msg)
   }
 
   if (sys_ipc_broadcast(destMailboxHandle, msg) != 0) {
-    panic("Error: broadcast syscall failed.")
+    panic("Error: broadcast syscall failed.");
   }
     return 0;
 }
