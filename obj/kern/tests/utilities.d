@@ -12,4 +12,4 @@ obj/kern/tests/utilities.o: kern/tests/utilities.c kern/tests/utilities.h \
  kern/mem/boot_memory_manager.h kern/mem/paging_helpers.h \
  kern/mem/working_set_manager.h kern/mem/chunk_operations.h \
  kern/mem/kheap.h kern/tests/../cons/console.h \
- kern/tests/../cons/console.h kern/trap/fault_handler.h
+ kern/tests/../cons/console.h kern/ipc/ipc.h kern/trap/fault_handler.h
