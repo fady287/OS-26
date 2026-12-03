@@ -14,7 +14,7 @@
 /********************/
 int ipc_create_data_message(uint8 *data, uint16 length, struct Message* msg){
     int i = 0;
-    if (msg == NULL || data == NULL || length==0 ||length>MSG_MAX_SIZE ) {
+    if (msg==NULL || data==NULL || length==0 ||length>MSG_MAX_SIZE ) {
         return E_MB_INV_MSG;
     }
     msg->type = MSG_DATA;

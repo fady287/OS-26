@@ -41,7 +41,7 @@ struct MailboxHandle* allocate_mailbox_handle(struct Env* e);
 void free_mailbox_handle(struct Env* e, struct MailboxHandle* mailboxHandle);
 
 /*Kernel IPC Functions*/
-int ipc_create_env_mailbox(struct Env *e, uint32 size);
+int ipc_create_env_mailbox(struct Env *e, uint32 mailboxSize);
 int ipc_delete_env_mailbox(struct Env *e);
 int ipc_get_mailbox(uint32 mailboxHandle, struct Mailbox **mb, uint8 connectType);
 
