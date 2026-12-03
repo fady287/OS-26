@@ -135,7 +135,7 @@ int ipc_delete_env_mailbox(struct Env *e){
     }}
 
     if(queue_size(&(mb->blockedSenders.queue)) != 0){
-        wakeup_all(&(mb->blockedSenders)); 
+        wakeup_all(&(mb->blockedSenders));
     }
 
     while(n<MB_MAX_SENDERS){
@@ -208,7 +208,7 @@ int ipc_get_mailbox(uint32 mailboxHandle, struct Mailbox **mb, uint8 connectType
         for (int i = 0; i < MB_MAX_SENDERS; i++) {
           if (cur_proc->env_id == curr->senders[i]) {
             valid = 1;
-          }  
+          }
         }
 
         if (!valid) {
@@ -296,11 +296,11 @@ int sys_ipc_send(uint32 destMailboxHandle,struct Message *msg){
     return E_MB_NOT_EXIST;
   }
   LIST_INSERT_TAIL(&(mb->messages),new_msg);
-  mb->msgsCnt++; 
+  mb->msgsCnt++;
   release_kspinlock(&(mb->lk));
 
   if(queue_size(&(mb->blockedReceivers.queue))!= 0){
-    wakeup_one(&(mb->blockedReceivers)); 
+    wakeup_one(&(mb->blockedReceivers));
   }
   return 0;
 }
@@ -337,13 +337,13 @@ int sys_ipc_receive(uint32 srcMailboxHandle,struct Message *msg){
   }
   if (del_message->type == MSG_DATA) {
     msg->length = del_message->length;
-    for (int a; a < del_message->length; a++) {
-      del_message->data[a] = msg->data[a];
+    for (int a = 0; a < del_message->length; a++) {
+        msg->data[a] = del_message->data[a];
     }
   }
 
   LIST_REMOVE(&(mb->messages), del_message);
-  mb->msgsCnt--; 
+  mb->msgsCnt--;
   int jawn = mb->msgsCnt;
   release_kspinlock(&(mb->lk));
   free_block(del_message);
@@ -658,7 +658,7 @@ int sys_ipc_connect(uint32 ownerID, char *mailboxName, uint8 connectType)
       curr = it;
       break;
     }
-  } 
+  }
   release_kspinlock(&mailbox_list_lk);
 
   if (curr == NULL) {
@@ -781,7 +781,7 @@ int sys_ipc_disconnect(uint32 mailboxHandle)
         break;
       }
     }
-  } 
+  }
   release_kspinlock(&curr->lk);
 
   if (found == 0) {
@@ -807,7 +807,7 @@ int sys_ipc_broadcast(uint32 destMailboxHandle, struct Message *msg)
 
   if (msg->type == MSG_DATA && (msg->length == 0 || msg->length > MSG_MAX_SIZE)) {
     return E_MB_OPER_FAILED;
-  } 
+  }
 
 
   struct Mailbox* curr;
@@ -867,7 +867,7 @@ int sys_ipc_broadcast(uint32 destMailboxHandle, struct Message *msg)
       for (int j = 0; j < msg->length; j++) {
         kmsg->data[j] = msg->data[j];
       }
-    } 
+    }
 
     LIST_INSERT_TAIL(&(it->myMailBox->messages), kmsg);
     it->myMailBox->msgsCnt++;
