@@ -5,6 +5,9 @@ CON
 /obj/kern/bochs.img
 /obj/
 obj/
+comp/
+serial.log
+kern/cons/console.c
 Dockerfile.fos
 UpgradeLog.XML
 clean
