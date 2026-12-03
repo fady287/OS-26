@@ -37,12 +37,12 @@ int ipc_send(uint32 destMailboxHandle,struct Message *msg){
 }
 
 int ipc_receive(uint32 srcMailboxHandle,struct Message *msg){
-        if(msg==NULL || msg->length>MSG_MAX_SIZE || (msg->receiverID != sys_getenvid() && msg->receiverID != UINT_MAX)){
-        return E_MB_OPER_FAILED;
-    }
-    if(sys_ipc_receive(srcMailboxHandle,msg)!=0){
-        panic("Error");
-    }
+    if(msg==NULL || msg->length>MSG_MAX_SIZE || (msg->receiverID != sys_getenvid() && msg->receiverID != UINT_MAX)){
+    return E_MB_OPER_FAILED;
+     }
+     if(sys_ipc_receive(srcMailboxHandle,msg)!=0){
+    panic("Error");
+     }
     return 0;
 
 }

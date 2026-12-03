@@ -365,10 +365,6 @@ int sys_ipc_receive(uint32 srcMailboxHandle,struct Message *msg){
   struct Mailbox *mb = NULL;
   struct Env *cur = get_cpu_proc();
 
-  if (msg == NULL) {
-    return E_MB_OPER_FAILED;
-  }
-
   if (srcMailboxHandle==0){
     if(cur==NULL || cur->myMailBox==NULL){
       return E_MB_NOT_EXIST;
