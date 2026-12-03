@@ -143,7 +143,7 @@ void _main(void)
 
 		//int *Elements = malloc(sizeof(int) * NumOfElements) ;
 		int *Elements = __Elements;
-  800142:	c7 45 e8 c0 05 d1 00 	movl   $0xd105c0,-0x18(%ebp)
+  800142:	c7 45 e8 40 05 b1 00 	movl   $0xb10540,-0x18(%ebp)
 		int  i ;
 		switch (Chose)
   800149:	0f be 45 f7          	movsbl -0x9(%ebp),%eax
@@ -706,7 +706,7 @@ void Merge(int* A, int p, int q, int r)
 	int* Left = __Left ;
   800522:	c7 45 e0 40 30 80 00 	movl   $0x803040,-0x20(%ebp)
 	int* Right = __Right;
-  800529:	c7 45 dc c0 d9 01 01 	movl   $0x101d9c0,-0x24(%ebp)
+  800529:	c7 45 dc 40 d9 e1 00 	movl   $0xe1d940,-0x24(%ebp)
 
 	//	int Left[5000] ;
 	//	int Right[5000] ;
@@ -1260,11 +1260,11 @@ _panic(const char *file, int line, const char *fmt,...)
   80097d:	89 45 f4             	mov    %eax,-0xc(%ebp)
 	// Print the panic message
 	if (argv0)
-  800980:	a1 c4 ad 32 01       	mov    0x132adc4,%eax
+  800980:	a1 44 ad 12 01       	mov    0x112ad44,%eax
   800985:	85 c0                	test   %eax,%eax
   800987:	74 16                	je     80099f <_panic+0x2e>
 		cprintf("%s: ", argv0);
-  800989:	a1 c4 ad 32 01       	mov    0x132adc4,%eax
+  800989:	a1 44 ad 12 01       	mov    0x112ad44,%eax
   80098e:	83 ec 08             	sub    $0x8,%esp
   800991:	50                   	push   %eax
   800992:	68 e4 26 80 00       	push   $0x8026e4
@@ -1514,7 +1514,7 @@ static void putch(int ch, struct printbuf *b) {
   800b84:	3d ff 00 00 00       	cmp    $0xff,%eax
   800b89:	75 30                	jne    800bbb <putch+0x5c>
 		sys_cputs(b->buf, b->idx, printProgName, curTextClr);
-  800b8b:	8b 15 c8 ad 32 01    	mov    0x132adc8,%edx
+  800b8b:	8b 15 48 ad 12 01    	mov    0x112ad48,%edx
   800b91:	a0 40 04 b1 00       	mov    0xb10440,%al
   800b96:	0f b6 c0             	movzbl %al,%eax
   800b99:	8b 4d 0c             	mov    0xc(%ebp),%ecx
@@ -1567,7 +1567,7 @@ int vcprintf(const char *fmt, va_list ap) {
   800bff:	e8 5a 02 00 00       	call   800e5e <vprintfmt>
   800c04:	83 c4 10             	add    $0x10,%esp
 	sys_cputs(b.buf, b.idx, printProgName, curTextClr);
-  800c07:	8b 15 c8 ad 32 01    	mov    0x132adc8,%edx
+  800c07:	8b 15 48 ad 12 01    	mov    0x112ad48,%edx
   800c0d:	a0 40 04 b1 00       	mov    0xb10440,%al
   800c12:	0f b6 c0             	movzbl %al,%eax
   800c15:	8b 8d f0 fe ff ff    	mov    -0x110(%ebp),%ecx
@@ -1636,7 +1636,7 @@ int cprintf_colored(int textClr, const char *fmt, ...) {
 	curTextClr = (textClr << 8) ; //set text color by the given value
   800c79:	8b 45 08             	mov    0x8(%ebp),%eax
   800c7c:	c1 e0 08             	shl    $0x8,%eax
-  800c7f:	a3 c8 ad 32 01       	mov    %eax,0x132adc8
+  800c7f:	a3 48 ad 12 01       	mov    %eax,0x112ad48
 	va_start(ap, fmt);
   800c84:	8d 45 0c             	lea    0xc(%ebp),%eax
   800c87:	83 c0 04             	add    $0x4,%eax
@@ -1651,7 +1651,7 @@ int cprintf_colored(int textClr, const char *fmt, ...) {
   800c9f:	89 45 f0             	mov    %eax,-0x10(%ebp)
 	va_end(ap);
 	curTextClr = TEXT_DEFAULT_CLR; //restore default color
-  800ca2:	c7 05 c8 ad 32 01 00 	movl   $0x700,0x132adc8
+  800ca2:	c7 05 48 ad 12 01 00 	movl   $0x700,0x112ad48
   800ca9:	07 00 00 
 
 	return cnt;
@@ -4783,9 +4783,9 @@ uint32 sys_get_uheap_strategy()
   801f53:	6a 25                	push   $0x25
   801f55:	e8 ca fb ff ff       	call   801b24 <syscall>
   801f5a:	83 c4 18             	add    $0x18,%esp
-  801f5d:	a3 b8 04 c9 00       	mov    %eax,0xc904b8
+  801f5d:	a3 48 04 b1 00       	mov    %eax,0xb10448
 	return uheapPlaceStrategy ;
-  801f62:	a1 b8 04 c9 00       	mov    0xc904b8,%eax
+  801f62:	a1 48 04 b1 00       	mov    0xb10448,%eax
 }
   801f67:	c9                   	leave  
   801f68:	c3                   	ret    
@@ -4798,7 +4798,7 @@ void sys_set_uheap_strategy(uint32 heapStrategy)
   801f6a:	89 e5                	mov    %esp,%ebp
 	uheapPlaceStrategy = heapStrategy;
   801f6c:	8b 45 08             	mov    0x8(%ebp),%eax
-  801f6f:	a3 b8 04 c9 00       	mov    %eax,0xc904b8
+  801f6f:	a3 48 04 b1 00       	mov    %eax,0xb10448
 	syscall(SYS_set_heap_strategy, heapStrategy, 0, 0, 0, 0);
   801f74:	6a 00                	push   $0x0
   801f76:	6a 00                	push   $0x0

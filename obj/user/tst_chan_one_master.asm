@@ -623,11 +623,11 @@ _panic(const char *file, int line, const char *fmt,...)
   800532:	89 45 f4             	mov    %eax,-0xc(%ebp)
 	// Print the panic message
 	if (argv0)
-  800535:	a1 a8 31 a0 00       	mov    0xa031a8,%eax
+  800535:	a1 28 31 80 00       	mov    0x803128,%eax
   80053a:	85 c0                	test   %eax,%eax
   80053c:	74 16                	je     800554 <_panic+0x2e>
 		cprintf("%s: ", argv0);
-  80053e:	a1 a8 31 a0 00       	mov    0xa031a8,%eax
+  80053e:	a1 28 31 80 00       	mov    0x803128,%eax
   800543:	83 ec 08             	sub    $0x8,%esp
   800546:	50                   	push   %eax
   800547:	68 5c 24 80 00       	push   $0x80245c
@@ -877,7 +877,7 @@ static void putch(int ch, struct printbuf *b) {
   800739:	3d ff 00 00 00       	cmp    $0xff,%eax
   80073e:	75 30                	jne    800770 <putch+0x5c>
 		sys_cputs(b->buf, b->idx, printProgName, curTextClr);
-  800740:	8b 15 ac 31 a0 00    	mov    0xa031ac,%edx
+  800740:	8b 15 2c 31 80 00    	mov    0x80312c,%edx
   800746:	a0 40 30 80 00       	mov    0x803040,%al
   80074b:	0f b6 c0             	movzbl %al,%eax
   80074e:	8b 4d 0c             	mov    0xc(%ebp),%ecx
@@ -930,7 +930,7 @@ int vcprintf(const char *fmt, va_list ap) {
   8007b4:	e8 5a 02 00 00       	call   800a13 <vprintfmt>
   8007b9:	83 c4 10             	add    $0x10,%esp
 	sys_cputs(b.buf, b.idx, printProgName, curTextClr);
-  8007bc:	8b 15 ac 31 a0 00    	mov    0xa031ac,%edx
+  8007bc:	8b 15 2c 31 80 00    	mov    0x80312c,%edx
   8007c2:	a0 40 30 80 00       	mov    0x803040,%al
   8007c7:	0f b6 c0             	movzbl %al,%eax
   8007ca:	8b 8d f0 fe ff ff    	mov    -0x110(%ebp),%ecx
@@ -999,7 +999,7 @@ int cprintf_colored(int textClr, const char *fmt, ...) {
 	curTextClr = (textClr << 8) ; //set text color by the given value
   80082e:	8b 45 08             	mov    0x8(%ebp),%eax
   800831:	c1 e0 08             	shl    $0x8,%eax
-  800834:	a3 ac 31 a0 00       	mov    %eax,0xa031ac
+  800834:	a3 2c 31 80 00       	mov    %eax,0x80312c
 	va_start(ap, fmt);
   800839:	8d 45 0c             	lea    0xc(%ebp),%eax
   80083c:	83 c0 04             	add    $0x4,%eax
@@ -1014,7 +1014,7 @@ int cprintf_colored(int textClr, const char *fmt, ...) {
   800854:	89 45 f0             	mov    %eax,-0x10(%ebp)
 	va_end(ap);
 	curTextClr = TEXT_DEFAULT_CLR; //restore default color
-  800857:	c7 05 ac 31 a0 00 00 	movl   $0x700,0xa031ac
+  800857:	c7 05 2c 31 80 00 00 	movl   $0x700,0x80312c
   80085e:	07 00 00 
 
 	return cnt;
@@ -4146,9 +4146,9 @@ uint32 sys_get_uheap_strategy()
   801b08:	6a 25                	push   $0x25
   801b0a:	e8 ca fb ff ff       	call   8016d9 <syscall>
   801b0f:	83 c4 18             	add    $0x18,%esp
-  801b12:	a3 b8 30 98 00       	mov    %eax,0x9830b8
+  801b12:	a3 48 30 80 00       	mov    %eax,0x803048
 	return uheapPlaceStrategy ;
-  801b17:	a1 b8 30 98 00       	mov    0x9830b8,%eax
+  801b17:	a1 48 30 80 00       	mov    0x803048,%eax
 }
   801b1c:	c9                   	leave  
   801b1d:	c3                   	ret    
@@ -4161,7 +4161,7 @@ void sys_set_uheap_strategy(uint32 heapStrategy)
   801b1f:	89 e5                	mov    %esp,%ebp
 	uheapPlaceStrategy = heapStrategy;
   801b21:	8b 45 08             	mov    0x8(%ebp),%eax
-  801b24:	a3 b8 30 98 00       	mov    %eax,0x9830b8
+  801b24:	a3 48 30 80 00       	mov    %eax,0x803048
 	syscall(SYS_set_heap_strategy, heapStrategy, 0, 0, 0, 0);
   801b29:	6a 00                	push   $0x0
   801b2b:	6a 00                	push   $0x0

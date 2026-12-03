@@ -173,17 +173,13 @@ void fault_handler(struct Trapframe *tf)
 
 	           int permissions =  pt_get_page_permissions(faulted_env->env_page_directory, fault_va);
 
-	            //if pointing to kernel          	   --> rise a flag
 	            bool in_kernel = (fault_va >= USER_LIMIT);
 
-	            //if unmarked page in user heap (PERM_UHPAGE = 0)    --> rise a flag
 	            bool unmarked =  (fault_va >= USER_HEAP_START && fault_va < USER_HEAP_MAX)
 	            													&&	!(permissions & PERM_UHPAGE);
 
-	            //if its EXISTS and READ-ONLY page     --> rise a flag
 	            bool read_only = !(permissions & PERM_WRITEABLE) && (permissions & PERM_PRESENT);
 
-	            //if the flag is up then exit
 	            if (in_kernel || read_only || unmarked)
 	            {
 	                env_exit();
@@ -293,79 +289,62 @@ void page_fault_handler(struct Env * faulted_env, uint32 fault_va)
 			//Comment the following line
 			//panic("page_fault_handler().FIFO PLACEMENT is not implemented yet...!!");
 
-
-			//allocate space for the faulted page
             struct FrameInfo* f = NULL;
             allocate_frame(&f);
             map_frame(faulted_env->env_page_directory, f, fault_va, PERM_USER | PERM_WRITEABLE);
 
-            //read the faulted page from page file to memory
             int read_status = pf_read_env_page(faulted_env, (void*)fault_va);
 
-            //If the page does not exist on page file, then
             if (read_status == E_PAGE_NOT_EXIST_IN_PF)
             {
                 bool is_heap = (fault_va >= USER_HEAP_START && fault_va < USER_HEAP_MAX);
                 bool is_stack = (fault_va >= USTACKBOTTOM && fault_va < USTACKTOP);
-                //Not stack or heap
                 if (!is_stack && !is_heap)
                 {
-                    //exiting the process.
                     unmap_frame(faulted_env->env_page_directory, fault_va);
                     env_exit();
                     return;
                 }
             }
-
-            //If it is a stack or a heap page, then, it’s OK.
             struct WorkingSetElement *the_new_ws = env_page_ws_list_create_element(faulted_env, fault_va);
 
-            //Reflect the changes in the page working set list (i.e. add new element to the list tail) }
-            LIST_INSERT_TAIL (&(faulted_env->page_WS_active_list), the_new_ws);
-
-            if(LIST_SIZE(&(faulted_env->page_WS_active_list)) == faulted_env->page_WS_max_size)
-                faulted_env->page_last_WS_element = LIST_FIRST(&(faulted_env->page_WS_active_list));
-            else
-                faulted_env->page_last_WS_element = NULL;
+			if(faulted_env->page_last_WS_element != NULL)
+				LIST_INSERT_BEFORE(&(faulted_env->page_WS_active_list), faulted_env->page_last_WS_element, the_new_ws);
+			else
+			{
+				LIST_INSERT_TAIL (&(faulted_env->page_WS_active_list), the_new_ws);
+				faulted_env->page_last_WS_element = LIST_FIRST(&(faulted_env->page_WS_active_list));
+			}
 
 		}
 		else if(isPageReplacmentAlgorithmLRU(PG_REP_LRU_LISTS_APPROX))
 		{
 			//TODO: [PROJECT'26.IM#1] FAULT HANDLER II - [2] LRU Placement
 			//Your code is here
-			//1-----------------------------------------------------------------------------------------
-			//fill the active WS (FIFO) AKA same as FIFO placement
 
 			uint32 active_list_size = faulted_env->page_WS_max_size - faulted_env->page_2nd_WS_size;
 			if ( LIST_SIZE(&(faulted_env->page_WS_active_list)) < active_list_size)
 			{
-				//allocate space for the faulted page
 	            struct FrameInfo* f = NULL;
 	            allocate_frame(&f);
 	            map_frame(faulted_env->env_page_directory, f, fault_va, PERM_USER | PERM_WRITEABLE);
 
-	            //read the faulted page from page file to memory
 	            int read_status = pf_read_env_page(faulted_env, (void*)fault_va);
 
-	            //If the page does not exist on page file, then
 	            if (read_status == E_PAGE_NOT_EXIST_IN_PF)
 	            {
 	                bool is_heap = (fault_va >= USER_HEAP_START && fault_va < USER_HEAP_MAX);
 	                bool is_stack = (fault_va >= USTACKBOTTOM && fault_va < USTACKTOP);
-	                //Not stack or heap
 	                if (!is_stack && !is_heap)
 	                {
-	                    //exiting the process.
 	                    unmap_frame(faulted_env->env_page_directory, fault_va);
 	                    env_exit();
 	                    return;
 	                }
 	            }
 
-	            //If it is a stack or a heap page, then, it’s OK.
 	            struct WorkingSetElement *the_new_ws = env_page_ws_list_create_element(faulted_env, fault_va);
 
-	            //Reflect the changes in the page working set list (i.e. add new element to the list tail) }
 	            LIST_INSERT_HEAD (&(faulted_env->page_WS_active_list), the_new_ws);
 
 	            if(LIST_SIZE(&(faulted_env->page_WS_active_list)) == faulted_env->page_WS_max_size)
@@ -375,9 +354,6 @@ void page_fault_handler(struct Env * faulted_env, uint32 fault_va)
 
 			}
 
-			//2-----------------------------------------------------------------------------------------------
-			//else
-			//the active WS is full
 			else
 			{
 				struct WorkingSetElement *wse = NULL;
@@ -390,15 +366,10 @@ void page_fault_handler(struct Env * faulted_env, uint32 fault_va)
 						break;
 					}
 				}
-				//2.1-----------------------------------------------------------------------------------------
-				//the faulted page IS in the second WS
 				if (found)
 				{
 					struct WorkingSetElement *want_wse_active = wse;
 					struct WorkingSetElement *want_wse_second = LIST_LAST(&(faulted_env->page_WS_active_list));
-
-					//env_page_ws_invalidate(faulted_env, want_wse_active->virtual_address);
-					//env_page_ws_invalidate(faulted_env, want_wse_second->virtual_address);
 
 					LIST_REMOVE(&(faulted_env->page_WS_second_list), want_wse_active);
 					LIST_REMOVE(&(faulted_env->page_WS_active_list), want_wse_second);
@@ -410,49 +381,38 @@ void page_fault_handler(struct Env * faulted_env, uint32 fault_va)
 					pt_set_page_permissions(faulted_env->env_page_directory, want_wse_active->virtual_address, PERM_PRESENT, 0);
 					pt_set_page_permissions(faulted_env->env_page_directory, want_wse_second->virtual_address, 0, PERM_PRESENT);
 				}
-				//2.2----------------------------------------------------------------------------------------
-				//the faulted page is NOT in the second WS
 				else
 				{
+		            struct FrameInfo* f = NULL;
+		            allocate_frame(&f);
+		            map_frame(faulted_env->env_page_directory, f, fault_va, PERM_USER | PERM_WRITEABLE);
+
+		            int read_status = pf_read_env_page(faulted_env, (void*)fault_va);
+
+		            if (read_status == E_PAGE_NOT_EXIST_IN_PF)
+		            {
+		                bool is_heap = (fault_va >= USER_HEAP_START && fault_va < USER_HEAP_MAX);
+		                bool is_stack = (fault_va >= USTACKBOTTOM && fault_va < USTACKTOP);
+		                if (!is_stack && !is_heap)
+		                {
+		                    unmap_frame(faulted_env->env_page_directory, fault_va);
+		                    env_exit();
+		                    return;
+		                }
+		            }
 					struct WorkingSetElement *want_wse_second = LIST_LAST(&(faulted_env->page_WS_active_list));
 
 					LIST_REMOVE(&(faulted_env->page_WS_active_list), want_wse_second);
 					LIST_INSERT_HEAD(&(faulted_env->page_WS_second_list), want_wse_second);
 					pt_set_page_permissions(faulted_env->env_page_directory, want_wse_second->virtual_address, 0, PERM_PRESENT);
 
-					//allocate space for the faulted page
-		            struct FrameInfo* f = NULL;
-		            allocate_frame(&f);
-		            map_frame(faulted_env->env_page_directory, f, fault_va, PERM_USER | PERM_WRITEABLE);
-
-		            //read the faulted page from page file to memory
-		            int read_status = pf_read_env_page(faulted_env, (void*)fault_va);
-
-		            //If the page does not exist on page file, then
-		            if (read_status == E_PAGE_NOT_EXIST_IN_PF)
-		            {
-		                bool is_heap = (fault_va >= USER_HEAP_START && fault_va < USER_HEAP_MAX);
-		                bool is_stack = (fault_va >= USTACKBOTTOM && fault_va < USTACKTOP);
-		                //Not stack or heap
-		                if (!is_stack && !is_heap)
-		                {
-		                    //exiting the process.
-		                    unmap_frame(faulted_env->env_page_directory, fault_va);
-		                    env_exit();
-		                    return;
-		                }
-		            }
-
-		            //If it is a stack or a heap page, then, it’s OK.
 		            struct WorkingSetElement *the_new_ws = env_page_ws_list_create_element(faulted_env, fault_va);
 
-		            //Reflect the changes in the page working set list (i.e. add new element to the list tail) }
 		            LIST_INSERT_HEAD (&(faulted_env->page_WS_active_list), the_new_ws);
 
-		            if(LIST_SIZE(&(faulted_env->page_WS_active_list)) == faulted_env->page_WS_max_size)
-		                faulted_env->page_last_WS_element = LIST_FIRST(&(faulted_env->page_WS_active_list));
-		            else
-		                faulted_env->page_last_WS_element = NULL;
+		            faulted_env->page_last_WS_element = LIST_LAST(&(faulted_env->page_WS_active_list));
+
+
 				}
 			}
 			//Comment the following line
@@ -465,60 +425,41 @@ void page_fault_handler(struct Env * faulted_env, uint32 fault_va)
 		{
 			//TODO: [PROJECT'26.IM#1] FAULT HANDLER II - [1] FIFO Replacement
 			//Your code is here
-
-			//the victim is the page_last_WS_element (first in)
 			struct WorkingSetElement *victim = faulted_env->page_last_WS_element;
 
-			//check if it's modified to write it on the desk
 			uint32 victim_permissions = pt_get_page_permissions(faulted_env->env_page_directory, victim->virtual_address);
 			if (victim_permissions & PERM_MODIFIED)
 			{
-				//get the victim frame from disk
 				uint32 * ptrTable = NULL;
 				struct FrameInfo *victim_frame = get_frame_info(faulted_env->env_page_directory, victim->virtual_address, &ptrTable);
-				//update the victim on disk
 				pf_update_env_page(faulted_env, victim->virtual_address, victim_frame);
 			}
 
-			//remove the victim
-			//update the page_last_WS_element (new first in)
-			//all done in env_page_ws_invalidate
 			env_page_ws_invalidate(faulted_env, victim->virtual_address);
 			victim = NULL;
 
-			//---------------------------------------------------------------------
-			//same steps as PLACEMENT OF FIFO PAGE FAULT
-			//---------------------------------------------------------------------
-
-			//allocate space for the faulted page
 			struct FrameInfo* f = NULL;
 			allocate_frame(&f);
 			map_frame(faulted_env->env_page_directory, f, fault_va, PERM_USER | PERM_WRITEABLE);
 
-			//read the faulted page from page file to memory
 			int read_status = pf_read_env_page(faulted_env, (void*)fault_va);
 
-			//If the page does not exist on page file, then
 			if (read_status == E_PAGE_NOT_EXIST_IN_PF)
 			{
 				bool is_heap = (fault_va >= USER_HEAP_START && fault_va < USER_HEAP_MAX);
 				bool is_stack = (fault_va >= USTACKBOTTOM && fault_va < USTACKTOP);
-				//Not stack or heap
 				if (!is_stack && !is_heap)
 				{
-					//exiting the process.
 					unmap_frame(faulted_env->env_page_directory, fault_va);
 					env_exit();
 					return;
 				}
 			}
 
-			//If it is a stack or a heap page, then, it’s OK.
 			struct WorkingSetElement *the_new_ws = env_page_ws_list_create_element(faulted_env, fault_va);
 
 			if(faulted_env->page_last_WS_element != NULL)
 				LIST_INSERT_BEFORE(&(faulted_env->page_WS_active_list), faulted_env->page_last_WS_element, the_new_ws);
-			//the victim was the tail (the page_last_WS_element pointing to a null now)
 			else
 			{
 				LIST_INSERT_TAIL (&(faulted_env->page_WS_active_list), the_new_ws);
@@ -544,17 +485,10 @@ void page_fault_handler(struct Env * faulted_env, uint32 fault_va)
 				}
 			}
 
-			//1----------------------------------------------------------------------------
-			//if the WS is in the second list
-			//the same as placement when the WSE was in the second list
-
 			if (found)
 			{
 				struct WorkingSetElement *want_wse_active = wse;
 				struct WorkingSetElement *want_wse_second = LIST_LAST(&(faulted_env->page_WS_active_list));
-
-				//env_page_ws_invalidate(faulted_env, want_wse_active->virtual_address);
-				//env_page_ws_invalidate(faulted_env, want_wse_second->virtual_address);
 
 				LIST_REMOVE(&(faulted_env->page_WS_second_list), want_wse_active);
 				LIST_REMOVE(&(faulted_env->page_WS_active_list), want_wse_second);
@@ -567,21 +501,32 @@ void page_fault_handler(struct Env * faulted_env, uint32 fault_va)
 				pt_set_page_permissions(faulted_env->env_page_directory, want_wse_second->virtual_address, 0, PERM_PRESENT);
 			}
 
-			//2--------------------------------------------------------------------------------
-			//if the WS is not in the second list
-			//remove the victim from the second list
-			//then the same as placement when the WSE was not in the second list
-
 			else
 			{
+	            struct FrameInfo* f = NULL;
+	            allocate_frame(&f);
+	            map_frame(faulted_env->env_page_directory, f, fault_va, PERM_USER | PERM_WRITEABLE);
+
+	            int read_status = pf_read_env_page(faulted_env, (void*)fault_va);
+
+	            if (read_status == E_PAGE_NOT_EXIST_IN_PF)
+	            {
+	                bool is_heap = (fault_va >= USER_HEAP_START && fault_va < USER_HEAP_MAX);
+	                bool is_stack = (fault_va >= USTACKBOTTOM && fault_va < USTACKTOP);
+	                if (!is_stack && !is_heap)
+	                {
+	                    unmap_frame(faulted_env->env_page_directory, fault_va);
+	                    env_exit();
+	                    return;
+	                }
+	            }
+
 				struct WorkingSetElement *victim = LIST_LAST(&(faulted_env->page_WS_second_list));
 				uint32 perms = pt_get_page_permissions(faulted_env->env_page_directory, victim->virtual_address);
 				if (perms & PERM_MODIFIED)
 				{
-					//get the victim frame from disk
 					uint32 * ptrTable = NULL;
 					struct FrameInfo *victim_frame = get_frame_info(faulted_env->env_page_directory, victim->virtual_address, &ptrTable);
-					//update the victim on disk
 					pf_update_env_page(faulted_env, victim->virtual_address, victim_frame);
 				}
 				env_page_ws_invalidate(faulted_env, victim->virtual_address);
@@ -593,39 +538,12 @@ void page_fault_handler(struct Env * faulted_env, uint32 fault_va)
 				LIST_INSERT_HEAD(&(faulted_env->page_WS_second_list), want_wse_second);
 				pt_set_page_permissions(faulted_env->env_page_directory, want_wse_second->virtual_address, 0, PERM_PRESENT);
 
-				//allocate space for the faulted page
-	            struct FrameInfo* f = NULL;
-	            allocate_frame(&f);
-	            map_frame(faulted_env->env_page_directory, f, fault_va, PERM_USER | PERM_WRITEABLE);
-
-	            //read the faulted page from page file to memory
-	            int read_status = pf_read_env_page(faulted_env, (void*)fault_va);
-
-	            //If the page does not exist on page file, then
-	            if (read_status == E_PAGE_NOT_EXIST_IN_PF)
-	            {
-	                bool is_heap = (fault_va >= USER_HEAP_START && fault_va < USER_HEAP_MAX);
-	                bool is_stack = (fault_va >= USTACKBOTTOM && fault_va < USTACKTOP);
-	                //Not stack or heap
-	                if (!is_stack && !is_heap)
-	                {
-	                    //exiting the process.
-	                    unmap_frame(faulted_env->env_page_directory, fault_va);
-	                    env_exit();
-	                    return;
-	                }
-	            }
-
-	            //If it is a stack or a heap page, then, it’s OK.
 	            struct WorkingSetElement *the_new_ws = env_page_ws_list_create_element(faulted_env, fault_va);
 
-	            //Reflect the changes in the page working set list (i.e. add new element to the list tail) }
 	            LIST_INSERT_HEAD (&(faulted_env->page_WS_active_list), the_new_ws);
 
-	            if(LIST_SIZE(&(faulted_env->page_WS_active_list)) == faulted_env->page_WS_max_size)
-	                faulted_env->page_last_WS_element = LIST_FIRST(&(faulted_env->page_WS_active_list));
-	            else
-	                faulted_env->page_last_WS_element = NULL;
+	            faulted_env->page_last_WS_element = LIST_LAST(&(faulted_env->page_WS_active_list));
+
 			}
 			//Comment the following line
 			//panic("page_fault_handler().LRU REPLACEMENT is not implemented yet...!!");

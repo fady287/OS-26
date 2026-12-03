@@ -21,9 +21,4 @@ void* sget(int32 ownerEnvID, char *sharedVarName);
 void free(void* virtual_address);
 void sfree(void* virtual_address);
 
-uint32 unext[NUM_OF_UHEAP_PAGES+5];
-uint32 uprev[NUM_OF_UHEAP_PAGES+5];
-uint32 usz[NUM_OF_UHEAP_PAGES+5];
-uint32 ubuddy_system_block[NUM_OF_UHEAP_PAGES+5];
-
 #endif
