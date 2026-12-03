@@ -18,10 +18,7 @@
 //==================================================================================//
 //============================== GIVEN FUNCTIONS ===================================//
 //==================================================================================//
-//TODO: [PROJECT'26.GM#4] BLOCKING - [0] GIVEN FUNCTIONS
-//===============================
 // 1) INITIALIZE THE CHANNEL:
-//===============================
 // initialize its lock & queue
 void init_channel(struct Channel *chan, char *name)
 {
@@ -39,32 +36,30 @@ void init_channel(struct Channel *chan, char *name)
 // Atomically release lock and sleep on chan.
 // Reacquires lock when awakened.
 // Ref: xv6-x86 OS code
-void sleep(struct Channel *chan, struct kspinlock* lk)
+void sleep(struct Channel *chan, struct kspinlock *lk)
 {
-	//TODO: [PROJECT'26.GM#4] BLOCKING - [13] Channel sleep
+	struct Env *cur_proc = get_cpu_proc();
+	if (cur_proc == NULL)
+		return;
 
 	acquire_kspinlock(&ProcessQueues.qlock);
-  release_kspinlock(lk);
-  struct Env *cur_proc = get_cpu_proc();
-  
-  enqueue(&(chan->queue), cur_proc);
-  cur_proc->env_status = ENV_BLOCKED;
-  
-  sched();
+	release_kspinlock(lk);
 
-  release_kspinlock(&ProcessQueues.qlock);
-  acquire_kspinlock(lk);
+	enqueue(&(chan->queue), cur_proc);
+	cur_proc->env_status = ENV_BLOCKED;
 
-	// panic("sleep() is not implemented yet...!!");
+	sched();
+
+	release_kspinlock(&ProcessQueues.qlock);
+	acquire_kspinlock(lk);
 }
 
 //==================================================
 // 3) WAKEUP ONE BLOCKED PROCESS ON A GIVEN CHANNEL:
 //==================================================
 // Wake up ONE process sleeping on chan.
-// The qlock must be held.
-// Ref: xv6-x86 OS code
-// chan MUST be of type "struct Env_Queue" to hold the blocked processes
+// Safe (and cheap) to call when the channel is empty: it simply does nothing.
+// This is deliberate - callers must never pre-check the queue themselves.
 void wakeup_one(struct Channel *chan)
 {
 	//TODO: [PROJECT'26.GM#4] BLOCKING - [14] Channel wakeup_one
@@ -85,12 +80,14 @@ void wakeup_one(struct Channel *chan)
 // 4) WAKEUP ALL BLOCKED PROCESSES ON A GIVEN CHANNEL:
 //====================================================
 // Wake up all processes sleeping on chan.
-// The queues lock must be held.
-// Ref: xv6-x86 OS code
-// chan MUST be of type "struct Env_Queue" to hold the blocked processes
-void wakeup_all(struct Channel *chan){
-    while(queue_size(&(chan->queue))>0){
-        wakeup_one(chan);
-    }
+void wakeup_all(struct Channel *chan)
+{
+	acquire_kspinlock(&ProcessQueues.qlock);
+	while (queue_size(&(chan->queue)) > 0)
+	{
+		struct Env *cur_proc = dequeue(&(chan->queue));
+		cur_proc->env_status = ENV_READY;
+		sched_insert_ready(cur_proc);
+	}
+	release_kspinlock(&ProcessQueues.qlock);
 }
-

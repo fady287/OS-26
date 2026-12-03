@@ -1037,42 +1037,43 @@ void initialize_environment(struct Env* e, uint32* ptr_user_page_directory, unsi
 		}
 		init_kspinlock(&(e->shareHandles.handleslock), "sharesHandles lk");
 		init_kspinlock(&(e->mailboxHandles.handleslock), "mailboxHandles lk");
-	}
+    init_kspinlock(&mailbox_list_lk, "mailbox list lock");
+  }
 #endif
 
-	//initialize environment working set
-	for(i=0; i< __TWS_MAX_SIZE; i++)
-	{
-		e->__ptr_tws[i].virtual_address = 0;
-		e->__ptr_tws[i].empty = 1;
-		e->__ptr_tws[i].time_stamp = 0 ;
-	}
+  //initialize environment working set
+  for(i=0; i< __TWS_MAX_SIZE; i++)
+  {
+    e->__ptr_tws[i].virtual_address = 0;
+    e->__ptr_tws[i].empty = 1;
+    e->__ptr_tws[i].time_stamp = 0 ;
+  }
 
-	e->table_last_WS_index = 0;
+  e->table_last_WS_index = 0;
 
-	e->pageFaultsCounter=0;
-	e->tableFaultsCounter=0;
+  e->pageFaultsCounter=0;
+  e->tableFaultsCounter=0;
 
-	e->freeingFullWSCounter = 0;
-	e->freeingScarceMemCounter = 0;
+  e->freeingFullWSCounter = 0;
+  e->freeingScarceMemCounter = 0;
 
-	e->nModifiedPages=0;
-	e->nNotModifiedPages=0;
-	e->nClocks = 0;
-	e->nSysCalls = 0;
-	for (int cp = 0; cp < NCPUS; ++cp) {
-		e->nSchedPerCPU[cp] = 0;
-	}
+  e->nModifiedPages=0;
+  e->nNotModifiedPages=0;
+  e->nClocks = 0;
+  e->nSysCalls = 0;
+  for (int cp = 0; cp < NCPUS; ++cp) {
+    e->nSchedPerCPU[cp] = 0;
+  }
 
-	//2020
-	e->nPageIn = 0;
-	e->nPageOut = 0;
-	e->nNewPageAdded = 0;
+  //2020
+  e->nPageIn = 0;
+  e->nPageOut = 0;
+  e->nNewPageAdded = 0;
 
-	//e->shared_free_address = USER_SHARED_MEM_START;
+  //e->shared_free_address = USER_SHARED_MEM_START;
 
-	//Completes other environment initializations, (envID, status and most of registers)
-	complete_environment_initialization(e);
+  //Completes other environment initializations, (envID, status and most of registers)
+  complete_environment_initialization(e);
 }
 
 //========================================================
@@ -1080,63 +1081,63 @@ void initialize_environment(struct Env* e, uint32* ptr_user_page_directory, unsi
 //========================================================
 void complete_environment_initialization(struct Env* e)
 {
-	//VPT and UVPT map the env's own page table, with
-	//different permissions.
-	e->env_page_directory[PDX(VPT)]  = e->env_cr3 | PERM_PRESENT | PERM_WRITEABLE;
-	e->env_page_directory[PDX(UVPT)] = e->env_cr3 | PERM_PRESENT | PERM_USER;
+  //VPT and UVPT map the env's own page table, with
+  //different permissions.
+  e->env_page_directory[PDX(VPT)]  = e->env_cr3 | PERM_PRESENT | PERM_WRITEABLE;
+  e->env_page_directory[PDX(UVPT)] = e->env_cr3 | PERM_PRESENT | PERM_USER;
 
-	// page file directory initialization
-	e->disk_env_pgdir= 0;
-	e->disk_env_pgdir_PA= 0;
-	e->disk_env_tabledir = 0;
-	e->disk_env_tabledir_PA = 0;
+  // page file directory initialization
+  e->disk_env_pgdir= 0;
+  e->disk_env_pgdir_PA= 0;
+  e->disk_env_tabledir = 0;
+  e->disk_env_tabledir_PA = 0;
 
-	int32 generation;
-	// Generate an env_id for this environment.
-	/*2022: UPDATED*/generation = (e->env_id + (1 << ENVGENSHIFT)) & ~(NEARPOW2NENV - 1);
-	if (generation <= 0)	// Don't create a negative env_id.
-		generation = 1 << ENVGENSHIFT;
-	e->env_id = generation | (e - envs);
+  int32 generation;
+  // Generate an env_id for this environment.
+  /*2022: UPDATED*/generation = (e->env_id + (1 << ENVGENSHIFT)) & ~(NEARPOW2NENV - 1);
+  if (generation <= 0)	// Don't create a negative env_id.
+    generation = 1 << ENVGENSHIFT;
+  e->env_id = generation | (e - envs);
 
-	//cprintf("\n[%d] user kernel stack located in [%x,%x)\n", e->env_id, e->kstack, e->kstack + KERNEL_STACK_SIZE);
-	//cprintf("ENV_CREATE: envID = %d, orig index in envs = %d, calc index using ENVX = %d\n", e->env_id, (e - envs), ENVX(e->env_id));
+  //cprintf("\n[%d] user kernel stack located in [%x,%x)\n", e->env_id, e->kstack, e->kstack + KERNEL_STACK_SIZE);
+  //cprintf("ENV_CREATE: envID = %d, orig index in envs = %d, calc index using ENVX = %d\n", e->env_id, (e - envs), ENVX(e->env_id));
 
-	// Set the basic status variables.
-	//2017====================================================
-	struct Env* cur_env = get_cpu_proc();
-	if (cur_env == NULL)
-		e->env_parent_id = 0;//no parent;
-	else
-		e->env_parent_id = cur_env->env_id;//curenv is the parent;
-	//========================================================
-	e->env_status = ENV_NEW;
+  // Set the basic status variables.
+  //2017====================================================
+  struct Env* cur_env = get_cpu_proc();
+  if (cur_env == NULL)
+    e->env_parent_id = 0;//no parent;
+  else
+    e->env_parent_id = cur_env->env_id;//curenv is the parent;
+  //========================================================
+  e->env_status = ENV_NEW;
 
-	// Clear out all the saved register state,
-	// to prevent the register values
-	// of a prior environment inhabiting this Env structure
-	// from "leaking" into our new environment.
-	memset(e->env_tf, 0, sizeof(*(e->env_tf)));
+  // Clear out all the saved register state,
+  // to prevent the register values
+  // of a prior environment inhabiting this Env structure
+  // from "leaking" into our new environment.
+  memset(e->env_tf, 0, sizeof(*(e->env_tf)));
 
-	// Set up appropriate initial values for the segment registers.
-	// GD_UD is the user data segment selector in the GDT, and
-	// GD_UT is the user text segment selector (see inc/memlayout.h).
-	// The low 2 bits of each segment register contains the
-	// Requester Privilege Level (RPL); 3 means user mode.
+  // Set up appropriate initial values for the segment registers.
+  // GD_UD is the user data segment selector in the GDT, and
+  // GD_UT is the user text segment selector (see inc/memlayout.h).
+  // The low 2 bits of each segment register contains the
+  // Requester Privilege Level (RPL); 3 means user mode.
 
-	e->env_tf->tf_ds = GD_UD | 3;
-	e->env_tf->tf_es = GD_UD | 3;
-	e->env_tf->tf_ss = GD_UD | 3;
-	e->env_tf->tf_esp = (uint32*)USTACKTOP;
-	e->env_tf->tf_cs = GD_UT | 3;
-	// Enable interrupts while in user mode.
-	e->env_tf->tf_eflags |= FL_IF;
+  e->env_tf->tf_ds = GD_UD | 3;
+  e->env_tf->tf_es = GD_UD | 3;
+  e->env_tf->tf_ss = GD_UD | 3;
+  e->env_tf->tf_esp = (uint32*)USTACKTOP;
+  e->env_tf->tf_cs = GD_UT | 3;
+  // Enable interrupts while in user mode.
+  e->env_tf->tf_eflags |= FL_IF;
 
-	// You will set e->env_tf.tf_eip later.
+  // You will set e->env_tf.tf_eip later.
 
 
-	// commit the allocation
-	LIST_REMOVE(&env_free_list ,e);
-	return ;
+  // commit the allocation
+  LIST_REMOVE(&env_free_list ,e);
+  return ;
 }
 
 
@@ -1145,10 +1146,10 @@ void complete_environment_initialization(struct Env* e)
 //===============================================
 void set_environment_entry_point(struct Env* e, uint8* ptr_program_start)
 {
-	struct Elf * pELFHDR = (struct Elf *)ptr_program_start ;
-	if (pELFHDR->e_magic != ELF_MAGIC)
-		panic("Matafa2nash 3ala Keda");
-	e->env_tf->tf_eip = (uint32*)pELFHDR->e_entry ;
+  struct Elf * pELFHDR = (struct Elf *)ptr_program_start ;
+  if (pELFHDR->e_magic != ELF_MAGIC)
+    panic("Matafa2nash 3ala Keda");
+  e->env_tf->tf_eip = (uint32*)pELFHDR->e_entry ;
 }
 
 //===============================================
@@ -1156,26 +1157,26 @@ void set_environment_entry_point(struct Env* e, uint8* ptr_program_start)
 //===============================================
 struct ProgramSegment* PROGRAM_SEGMENT_NEXT(struct ProgramSegment* seg, uint8* ptr_program_start)
 {
-	int index = (*seg).segment_id++;
+  int index = (*seg).segment_id++;
 
-	struct Proghdr *ph, *eph;
-	struct Elf * pELFHDR = (struct Elf *)ptr_program_start ;
-	if (pELFHDR->e_magic != ELF_MAGIC)
-		panic("Matafa2nash 3ala Keda");
-	ph = (struct Proghdr *) ( ((uint8 *) ptr_program_start) + pELFHDR->e_phoff);
+  struct Proghdr *ph, *eph;
+  struct Elf * pELFHDR = (struct Elf *)ptr_program_start ;
+  if (pELFHDR->e_magic != ELF_MAGIC)
+    panic("Matafa2nash 3ala Keda");
+  ph = (struct Proghdr *) ( ((uint8 *) ptr_program_start) + pELFHDR->e_phoff);
 
-	while (ph[(*seg).segment_id].p_type != ELF_PROG_LOAD && ((*seg).segment_id < pELFHDR->e_phnum)) (*seg).segment_id++;
-	index = (*seg).segment_id;
+  while (ph[(*seg).segment_id].p_type != ELF_PROG_LOAD && ((*seg).segment_id < pELFHDR->e_phnum)) (*seg).segment_id++;
+  index = (*seg).segment_id;
 
-	if(index < pELFHDR->e_phnum)
-	{
-		(*seg).ptr_start = (uint8 *) ptr_program_start + ph[index].p_offset;
-		(*seg).size_in_memory =  ph[index].p_memsz;
-		(*seg).size_in_file = ph[index].p_filesz;
-		(*seg).virtual_address = (uint8*)ph[index].p_va;
-		return seg;
-	}
-	return 0;
+  if(index < pELFHDR->e_phnum)
+  {
+    (*seg).ptr_start = (uint8 *) ptr_program_start + ph[index].p_offset;
+    (*seg).size_in_memory =  ph[index].p_memsz;
+    (*seg).size_in_file = ph[index].p_filesz;
+    (*seg).virtual_address = (uint8*)ph[index].p_va;
+    return seg;
+  }
+  return 0;
 }
 
 //===============================================
@@ -1183,27 +1184,27 @@ struct ProgramSegment* PROGRAM_SEGMENT_NEXT(struct ProgramSegment* seg, uint8* p
 //===============================================
 struct ProgramSegment PROGRAM_SEGMENT_FIRST( uint8* ptr_program_start)
 {
-	struct ProgramSegment seg;
-	seg.segment_id = 0;
+  struct ProgramSegment seg;
+  seg.segment_id = 0;
 
-	struct Proghdr *ph, *eph;
-	struct Elf * pELFHDR = (struct Elf *)ptr_program_start ;
-	if (pELFHDR->e_magic != ELF_MAGIC)
-		panic("Matafa2nash 3ala Keda");
-	ph = (struct Proghdr *) ( ((uint8 *) ptr_program_start) + pELFHDR->e_phoff);
-	while (ph[(seg).segment_id].p_type != ELF_PROG_LOAD && ((seg).segment_id < pELFHDR->e_phnum)) (seg).segment_id++;
-	int index = (seg).segment_id;
+  struct Proghdr *ph, *eph;
+  struct Elf * pELFHDR = (struct Elf *)ptr_program_start ;
+  if (pELFHDR->e_magic != ELF_MAGIC)
+    panic("Matafa2nash 3ala Keda");
+  ph = (struct Proghdr *) ( ((uint8 *) ptr_program_start) + pELFHDR->e_phoff);
+  while (ph[(seg).segment_id].p_type != ELF_PROG_LOAD && ((seg).segment_id < pELFHDR->e_phnum)) (seg).segment_id++;
+  int index = (seg).segment_id;
 
-	if(index < pELFHDR->e_phnum)
-	{
-		(seg).ptr_start = (uint8 *) ptr_program_start + ph[index].p_offset;
-		(seg).size_in_memory =  ph[index].p_memsz;
-		(seg).size_in_file = ph[index].p_filesz;
-		(seg).virtual_address = (uint8*)ph[index].p_va;
-		return seg;
-	}
-	seg.segment_id = -1;
-	return seg;
+  if(index < pELFHDR->e_phnum)
+  {
+    (seg).ptr_start = (uint8 *) ptr_program_start + ph[index].p_offset;
+    (seg).size_in_memory =  ph[index].p_memsz;
+    (seg).size_in_file = ph[index].p_filesz;
+    (seg).virtual_address = (uint8*)ph[index].p_va;
+    return seg;
+  }
+  seg.segment_id = -1;
+  return seg;
 }
 
 
@@ -1213,7 +1214,7 @@ struct ProgramSegment PROGRAM_SEGMENT_FIRST( uint8* ptr_program_start)
 //===============================================================================
 void cleanup_buffers(struct Env* e)
 {
-	panic("Not implemented");
+  panic("Not implemented");
 }
 
 

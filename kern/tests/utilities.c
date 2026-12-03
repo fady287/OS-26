@@ -155,7 +155,7 @@ int __numOfSlaves = 0;
 #define __maxNumOfKSems (100)
 struct ksemaphore __ksems[NENV][__maxNumOfKSems];
 extern char __isKernPanic__ ;
-
+bool __stopOtherProc__ = 0;
 void sys_utilities(char* utilityName, int value)
 {
 	//Disable interrupts and pause clock
@@ -469,10 +469,10 @@ void sys_utilities(char* utilityName, int value)
 		bool* correct = (bool*) value ;
 		*correct = 1;
 		int number_of_tokens;
-		char *tokens[MAX_REF_CNT];
+		char *tokens[MAX_ARGUMENTS];
 		strsplit(utilityName, "@", tokens, &number_of_tokens) ;
 		int numOfRefs = strtol(tokens[1], NULL, 10);
-		assert(numOfRefs < MAX_REF_CNT);
+		assert(numOfRefs <= MAX_ARGUMENTS);
 		struct Env* env = get_cpu_proc() ;
 		if (numOfRefs != LIST_SIZE(&(env->referenceStreamList)))
 		{
@@ -511,7 +511,7 @@ void sys_utilities(char* utilityName, int value)
 		uint32* numOfSlaves = (uint32*) value ;
 
 		int number_of_tokens;
-		char *tokens[MAX_REF_CNT];
+		char *tokens[MAX_ARGUMENTS];
 		strsplit(utilityName, "@", tokens, &number_of_tokens) ;
 		if (strcmp(tokens[1], "Set") == 0)
 		{
@@ -526,7 +526,7 @@ void sys_utilities(char* utilityName, int value)
 	{
 //		cprintf("utilityName = %s\n", utilityName);
 		int number_of_tokens;
-		char *tokens[MAX_REF_CNT];
+		char *tokens[MAX_ARGUMENTS];
 		strsplit(utilityName, "@", tokens, &number_of_tokens) ;
 		int envIdx = 0;
 		int semNum = strtol(tokens[1], NULL, 10);
@@ -564,7 +564,7 @@ void sys_utilities(char* utilityName, int value)
 	{
 		uint32* va = (uint32*) value ;
 		int number_of_tokens;
-		char *tokens[MAX_REF_CNT];
+		char *tokens[MAX_ARGUMENTS];
 		strsplit(utilityName, "@", tokens, &number_of_tokens) ;
 		uint32 size = strtol(tokens[1], NULL, 10);
 		*va = (uint32)kmalloc(size);
@@ -579,7 +579,7 @@ void sys_utilities(char* utilityName, int value)
 		bool* check = (bool*) value ;
 		*check = 0;
 		int number_of_tokens;
-		char *tokens[MAX_REF_CNT];
+		char *tokens[MAX_ARGUMENTS];
 		strsplit(utilityName, "@", tokens, &number_of_tokens) ;
 		uint8* va = (uint8*)strtol(tokens[1], NULL, 10);
 		for (int i = 0; i < 256; ++i)
@@ -627,7 +627,7 @@ void sys_utilities(char* utilityName, int value)
 	{
 		bool* check = (bool*) value ;
 		int number_of_tokens;
-		char *tokens[MAX_REF_CNT];
+		char *tokens[MAX_ARGUMENTS];
 		strsplit(utilityName, "@", tokens, &number_of_tokens) ;
 		uint32 envID = strtol(tokens[1], NULL, 10);
 		struct Env* e;
