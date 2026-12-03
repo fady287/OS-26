@@ -31,7 +31,7 @@ int ipc_send(uint32 destMailboxHandle,struct Message *msg){
         return E_MB_OPER_FAILED;
     }
     if(sys_ipc_send(destMailboxHandle, msg) != 0){
-        panic("Error");
+        panic("Error: send syscall failed;");
     }
     return 0;
 }
@@ -41,7 +41,7 @@ int ipc_receive(uint32 srcMailboxHandle,struct Message *msg){
     return E_MB_OPER_FAILED;
      }
      if(sys_ipc_receive(srcMailboxHandle,msg)!=0){
-    panic("Error");
+    panic("Error: receive syscall failed.");
      }
     return 0;
 
@@ -49,19 +49,14 @@ int ipc_receive(uint32 srcMailboxHandle,struct Message *msg){
 
 int ipc_broadcast(uint32 destMailboxHandle, struct Message *msg)
 {
-  int ret;
-
-  if (msg == NULL || msg->senderID != sys_getenvid() || msg->receiverID != UINT_MAX)
+  if (msg->length > MSG_MAX_SIZE || msg->senderID != sys_getenvid() || msg->receiverID != UINT_MAX) {
     return E_MB_OPER_FAILED;
+  }
 
-  if (msg->type == MSG_DATA && (msg->length == 0 || msg->length > MSG_MAX_SIZE))
-    return E_MB_OPER_FAILED;
-
-  ret = sys_ipc_broadcast(destMailboxHandle, msg);
-  if (ret < 0)
-    return E_MB_OPER_FAILED;
-
-  return 0;
+  if (sys_ipc_broadcast(destMailboxHandle, msg) != 0) {
+    panic("Error: broadcast syscall failed.")
+  }
+    return 0;
 }
 
 /******************************************************************************/
