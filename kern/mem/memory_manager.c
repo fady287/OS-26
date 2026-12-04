@@ -26,7 +26,8 @@ FUNCTIONS:	to_physical_address, get_frame_info, tlb_invalidate
 #include <kern/disk/pagefile_manager.h>
 #include "kheap.h"
 
-
+#include <kern/mem/working_set_manager.h>
+#include <kern/trap/fault_handler.h>
 
 
 void tlb_invalidate(uint32 *ptr_page_directory, void *virtual_address)
@@ -163,8 +164,61 @@ int allocate_frame(struct FrameInfo **ptr_frame_info)
 		{
 			//TODO: [PROJECT'26.BONUS#2] FREE RAM WHEN FULL - krealloc
 			//Your code is here
+			static int flag = 0;
+			if (!flag)
+			{
+				flag = 1;
+
+				for (int i = 0 ; i < NENV; i++)
+				{
+					struct Env *currEnv = &envs[i];
+					if (currEnv->env_status == ENV_FREE || currEnv->env_status == ENV_EXIT ||
+						currEnv->env_status == ENV_KILLED || currEnv->env_page_directory == NULL)
+						continue;
+
+					if (isPageReplacmentAlgorithmFIFO())
+					{
+						struct WorkingSetElement *victim = currEnv->page_last_WS_element;
+
+						if (victim == NULL)
+							victim = LIST_FIRST(&(currEnv->page_WS_active_list));
+						if (victim == NULL)
+							continue;
+
+						uint32 victim_permissions = pt_get_page_permissions(currEnv->env_page_directory, victim->virtual_address);
+						if (victim_permissions & PERM_MODIFIED)
+						{
+							uint32 * ptrTable = NULL;
+							struct FrameInfo *victim_frame = get_frame_info(currEnv->env_page_directory, victim->virtual_address, &ptrTable);
+							pf_update_env_page(currEnv, victim->virtual_address, victim_frame);
+						}
+						env_page_ws_invalidate(currEnv, victim->virtual_address);
+					}
+
+					else if(isPageReplacmentAlgorithmLRU(PG_REP_LRU_LISTS_APPROX))
+					{
+						struct WorkingSetElement *victim = LIST_LAST(&(currEnv->page_WS_second_list));
+						if (victim == NULL)
+							continue;
+						uint32 victim_permissions = pt_get_page_permissions(currEnv->env_page_directory, victim->virtual_address);
+						if (victim_permissions & PERM_MODIFIED)
+						{
+							uint32 * ptrTable = NULL;
+							struct FrameInfo *victim_frame = get_frame_info(currEnv->env_page_directory, victim->virtual_address, &ptrTable);
+							pf_update_env_page(currEnv, victim->virtual_address, victim_frame);
+						}
+						env_page_ws_invalidate(currEnv, victim->virtual_address);
+					}
+				}
+				flag = 0;
+			}
+
+			*ptr_frame_info = LIST_FIRST(&MemFrameLists.free_frame_list);
+
+			if (*ptr_frame_info == NULL)
+				panic("ERROR: Kernel run out of memory... allocate_frame cannot find a free frame.\n");
+
 			//Comment the following line
-			panic("ERROR: Kernel run out of memory... allocate_frame cannot find a free frame.\n");
 		}
 
 		LIST_REMOVE(&MemFrameLists.free_frame_list,*ptr_frame_info);

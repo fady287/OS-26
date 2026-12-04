@@ -339,14 +339,13 @@ struct Env* fos_scheduler_MLFQ()
 	//panic("fos_scheduler_MLFQ() is not implemented yet...!!");
 	struct Env *proc = get_cpu_proc();
 	if(proc!=NULL){
-		if(proc->priority ==0 && quantums[0]==0) return proc;
-		if(proc->priority > 0) proc->priority--;
+		if(proc->priority ==num_of_ready_queues-1 && quantums[num_of_ready_queues-1]==0) return proc;
+		if(proc->priority < num_of_ready_queues-1) proc->priority++;
 		sched_insert_ready(proc);
 	}
-	for(int i =num_of_ready_queues-1;i>=0;i--){
+	for(int i =0;i<num_of_ready_queues;i++){
 		if(queue_size(&(ProcessQueues.env_ready_queues[i]))>0){
-			if(quantums[i]!=0)
-				cpuclk_set_counter(quantums[i]);
+			if(quantums[i]!=0) cpuclk_set_counter(quantums[i]);
 			struct Env *ret=dequeue(&(ProcessQueues.env_ready_queues[i]));
 			return ret;
 		}
@@ -391,12 +390,12 @@ void clock_interrupt_handler(struct Trapframe* tf)
 		//Comment the following line
 		//panic("clock_interrupt_handler() is not implemented yet...!!");
 		acquire_kspinlock(&ProcessQueues.qlock);
-		for(int i=0;i<num_of_ready_queues-1;i++){
+		for(int i=num_of_ready_queues-1;i>0;i--){
 			while(queue_size(&(ProcessQueues.env_ready_queues[i]))){
 			struct Env *tmp = LIST_LAST(&(ProcessQueues.env_ready_queues[i]));
-			if(timer_ticks()-tmp->tick_num>ProcessQueues.starvation_tresh){
+			if(read_tsc()-tmp->tm>ProcessQueues.starvation_tresh){
 				dequeue(&(ProcessQueues.env_ready_queues[i]));
-				tmp->priority++;
+				tmp->priority--;
 				sched_insert_ready(tmp);
 			}
 			else break;
