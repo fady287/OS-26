@@ -515,14 +515,17 @@ void page_fault_handler(struct Env * faulted_env, uint32 fault_va)
 	            }
 
 				struct WorkingSetElement *victim = LIST_LAST(&(faulted_env->page_WS_second_list));
-				uint32 perms = pt_get_page_permissions(faulted_env->env_page_directory, victim->virtual_address);
-				if (perms & PERM_MODIFIED)
+				if (victim != NULL)
 				{
-					uint32 * ptrTable = NULL;
-					struct FrameInfo *victim_frame = get_frame_info(faulted_env->env_page_directory, victim->virtual_address, &ptrTable);
-					pf_update_env_page(faulted_env, victim->virtual_address, victim_frame);
-				}
+					uint32 perms = pt_get_page_permissions(faulted_env->env_page_directory, victim->virtual_address);
+					if (perms & PERM_MODIFIED)
+					{
+						uint32 * ptrTable = NULL;
+						struct FrameInfo *victim_frame = get_frame_info(faulted_env->env_page_directory, victim->virtual_address, &ptrTable);
+						pf_update_env_page(faulted_env, victim->virtual_address, victim_frame);
+					}
 				env_page_ws_invalidate(faulted_env, victim->virtual_address);
+				}
 				victim = NULL;
 
 				struct WorkingSetElement *want_wse_second = LIST_LAST(&(faulted_env->page_WS_active_list));

@@ -8,4 +8,5 @@ obj/kern/mem/memory_manager.o: kern/mem/memory_manager.c \
  inc/ipc.h kern/mem/chunk_operations.h kern/trap/trap.h \
  kern/trap/fault_handler.h kern/proc/user_environment.h \
  kern/proc/user_programs.h kern/cpu/sched_helpers.h kern/cpu/cpu.h \
- kern/cpu/sched.h kern/disk/pagefile_manager.h kern/mem/kheap.h
+ kern/cpu/sched.h kern/disk/pagefile_manager.h kern/mem/kheap.h \
+ kern/mem/working_set_manager.h
