@@ -14,6 +14,10 @@
 
 uint32 FirstGap = MAXXING;
 uint32 LastGap  = MAXXING;
+uint32 next[NUM_OF_KHEAP_PAGES+5];
+uint32 prev[NUM_OF_KHEAP_PAGES+5];
+uint32 sz[NUM_OF_KHEAP_PAGES+5];
+uint32 buddy_system_block[NUM_OF_KHEAP_PAGES+5];
 
 /************************************************************************************/
 //==================================================================================//

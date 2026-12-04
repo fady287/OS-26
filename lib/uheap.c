@@ -4,7 +4,10 @@
 
 uint32 UFirstGap = UMAXXING;
 uint32 ULastGap  = UMAXXING;
-
+uint32 unext[NUM_OF_UHEAP_PAGES+5];
+uint32 uprev[NUM_OF_UHEAP_PAGES+5];
+uint32 usz[NUM_OF_UHEAP_PAGES+5];
+uint32 ubuddy_system_block[NUM_OF_UHEAP_PAGES+5];
 /************************************************************************************/
 //==================================================================================//
 //============================== GIVEN FUNCTIONS ===================================//

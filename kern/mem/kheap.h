@@ -41,9 +41,6 @@ unsigned int kheap_physical_address(unsigned int virtual_address);
 
 int numOfKheapVACalls;
 
-uint32 next[NUM_OF_KHEAP_PAGES+5];
-uint32 prev[NUM_OF_KHEAP_PAGES+5];
-uint32 sz[NUM_OF_KHEAP_PAGES+5];
-uint32 buddy_system_block[NUM_OF_KHEAP_PAGES+5];
+
 
 #endif // FOS_KERN_KHEAP_H_
