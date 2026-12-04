@@ -158,7 +158,11 @@ int ipc_get_mailbox(uint32 mailboxHandle, struct Mailbox **mb, uint8 connectType
 {
   struct Env* cur_proc = get_cpu_proc();
 
-  if (cur_proc == NULL || mb == NULL || mailboxHandle == 0) {
+  if (mailboxHandle == 0) {
+    return E_MB_NOT_EXIST;
+  }
+
+  if (cur_proc == NULL || mb == NULL) {
     return E_MB_INV_REQUEST;
   }
 
@@ -166,11 +170,13 @@ int ipc_get_mailbox(uint32 mailboxHandle, struct Mailbox **mb, uint8 connectType
 
   struct Mailbox* curr = NULL;
   uint8 ct = 0;
+  bool found = 0;
   struct MailboxHandle* it;
 
   acquire_kspinlock(&(cur_proc->mailboxHandles.handleslock));
   LIST_FOREACH(it, &(cur_proc->mailboxHandles.mailbox_handles_list), MailboxHandle) {
     if (it == mbh) {
+      found = 1;
       curr = (struct Mailbox*) it->mailboxVA;
       ct = it->connectionType;
       break;
@@ -178,7 +184,7 @@ int ipc_get_mailbox(uint32 mailboxHandle, struct Mailbox **mb, uint8 connectType
   }
   release_kspinlock(&(cur_proc->mailboxHandles.handleslock));
 
-  if (curr == NULL) {
+  if (found == 0) {
     return E_MB_NOT_EXIST;
   }
 
