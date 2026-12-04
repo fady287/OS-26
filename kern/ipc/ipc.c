@@ -150,7 +150,7 @@ int ipc_delete_env_mailbox(struct Env *e){
     mb->prev_next_info.le_prev = NULL;
     release_kspinlock(&(mb->lk));
 
-    free_block(mb);
+    kfree(mb);
     return 0;
 }
 
@@ -158,7 +158,7 @@ int ipc_get_mailbox(uint32 mailboxHandle, struct Mailbox **mb, uint8 connectType
 {
   struct Env* cur_proc = get_cpu_proc();
 
-  if (cur_proc == NULL || mb == NULL || mailboxHandle == 0) {
+  if (mb == NULL || mailboxHandle == 0) {
     return E_MB_INV_REQUEST;
   }
 
@@ -361,7 +361,7 @@ int sys_ipc_create_mailbox(char *mailboxName)
 {
   struct Env* cur_proc = get_cpu_proc();
 
-  if (cur_proc== NULL || mailboxName == NULL) {
+  if (mailboxName == NULL) {
     return E_MB_INV_REQUEST;
   }
 
@@ -382,11 +382,9 @@ int sys_ipc_create_mailbox(char *mailboxName)
       break;
     }
   }
-
   if (d== 0 && LIST_SIZE(&mailbox_list) >= MB_MAX_LIST_SIZE) {
     full = 1;
   }
-
   release_kspinlock(&mailbox_list_lk);
 
   if (d == 1) {
@@ -441,7 +439,7 @@ int sys_ipc_delete_mailbox(uint32 mailboxHandle)
 {
   struct Env* cur_proc = get_cpu_proc();
 
-  if (cur_proc == NULL || mailboxHandle == 0) {
+  if (mailboxHandle == 0) {
     return E_MB_INV_REQUEST;
   }
 
@@ -631,7 +629,7 @@ int sys_ipc_connect(uint32 ownerID, char *mailboxName, uint8 connectType)
 {
   struct Env* cur_proc = get_cpu_proc();
 
-  if (cur_proc == NULL || mailboxName == NULL) {
+  if (mailboxName == NULL) {
     return E_MB_INV_REQUEST;
   }
 
@@ -681,6 +679,7 @@ int sys_ipc_connect(uint32 ownerID, char *mailboxName, uint8 connectType)
     }
   }
 
+  bool full = 0;
   if (connectType == MB_SENDER) {
     int i;
     for (i = 0; i < MB_MAX_SENDERS; i++) {
@@ -690,9 +689,7 @@ int sys_ipc_connect(uint32 ownerID, char *mailboxName, uint8 connectType)
       }
     }
     if (i == MB_MAX_SENDERS) {
-      release_kspinlock(&curr->lk);
-      free_mailbox_handle(cur_proc, mbh);
-      return E_MB_LIST_FULL;
+      full = 1;
     }
   } else if (connectType == MB_RECEIVER) {
     int i;
@@ -703,13 +700,15 @@ int sys_ipc_connect(uint32 ownerID, char *mailboxName, uint8 connectType)
       }
     }
     if (i == MB_MAX_RECEIVERS) {
-      release_kspinlock(&(curr->lk));
-      free_mailbox_handle(cur_proc, mbh);
-      return E_MB_LIST_FULL;
+      full = 1;
     }
   }
   release_kspinlock(&(curr->lk));
 
+  if (full) {
+    free_mailbox_handle(cur_proc, mbh);
+    return E_MB_LIST_FULL;
+  }
   mbh->mailboxVA = (uint32)curr;
   mbh->connectionType = connectType;
 
@@ -725,7 +724,7 @@ int sys_ipc_disconnect(uint32 mailboxHandle)
 {
   struct Env* cur_proc = get_cpu_proc();
 
-  if (cur_proc == NULL || mailboxHandle == 0) {
+  if (mailboxHandle == 0) {
     return E_MB_INV_REQUEST;
   }
 
@@ -739,10 +738,6 @@ int sys_ipc_disconnect(uint32 mailboxHandle)
   }
 
   if (s != 0) {
-    return s;
-  }
-
-  if (curr == NULL) {
     return E_MB_NOT_EXIST;
   }
 
@@ -790,15 +785,6 @@ int sys_ipc_broadcast(uint32 destMailboxHandle, struct Message *msg)
 {
   struct Env* cur_proc = get_cpu_proc();
 
-  if (cur_proc == NULL || msg == NULL) {
-    return E_MB_INV_REQUEST;
-  }
-
-  if (msg->type == MSG_DATA && (msg->length == 0 || msg->length > MSG_MAX_SIZE)) {
-    return E_MB_OPER_FAILED;
-  }
-
-
   struct Mailbox* curr;
   int s = ipc_get_mailbox(destMailboxHandle, &curr, MB_SENDER);
 
@@ -806,46 +792,38 @@ int sys_ipc_broadcast(uint32 destMailboxHandle, struct Message *msg)
     return s;
   }
 
-  if (curr == NULL) {
-    return E_MB_NOT_EXIST;
+  bool valid = 0;
+  for (int i = 0; i < MB_MAX_SENDERS; i++) {
+    if (curr->senders[i] == cur_proc->env_id) {
+      valid = 1;
+    }
+  }
+
+  if (!valid) {
+    return E_MB_INV_REQUEST;
   }
 
   int cnt = 0;
-  int lol[MB_MAX_RECEIVERS];
-
-  acquire_kspinlock(&curr->lk);
+  acquire_kspinlock(&(curr->lk));
   for (int i = 0; i < MB_MAX_RECEIVERS; i++) {
-    lol[i] = curr->receivers[i];
-  }
-  release_kspinlock(&curr->lk);
-
-  for (int i = 0; i < MB_MAX_RECEIVERS; i++) {
-    if (lol[i] == 0) {
+    if (curr->receivers[i] == 0) {
       continue;
     }
     struct Env* it = NULL;
-    int x = envid2env(lol[i], &it, 0);
+    int x = envid2env(curr->receivers[i], &it, 0);
 
-    if (x != 0 || it == NULL || it->myMailBox == NULL) {
-      cnt++;
-      continue;
-    }
-
-    struct Message* kmsg = alloc_block(sizeof(struct Message));
-
-    if (kmsg == NULL) {
+    if (x != 0) {
       cnt++;
       continue;
     }
 
     acquire_kspinlock(&(it->myMailBox->lk));
-
     if (it->myMailBox->msgsCnt >= it->myMailBox->msgsMaxCnt) {
       release_kspinlock(&(it->myMailBox->lk));
-      free_block(kmsg);
       cnt++;
       continue;
     }
+    struct Message* kmsg = alloc_block(sizeof(struct Message));
     kmsg->senderID = cur_proc->env_id;
     kmsg->receiverID = it->env_id;
     kmsg->type = msg->type;
@@ -858,12 +836,15 @@ int sys_ipc_broadcast(uint32 destMailboxHandle, struct Message *msg)
       }
     }
 
-    LIST_INSERT_TAIL(&(it->myMailBox->messages), kmsg);
+    LIST_INSERT_HEAD(&(it->myMailBox->messages), kmsg);
     it->myMailBox->msgsCnt++;
     release_kspinlock(&(it->myMailBox->lk));
-    wakeup_one(&(it->myMailBox->blockedReceivers));
 
+    if (it->env_status == ENV_BLOCKED) {
+      wakeup_one(&(it->myMailBox->blockedReceivers));
+    }
   }
+  release_kspinlock(&(curr->lk));
 
   return cnt;
 }
