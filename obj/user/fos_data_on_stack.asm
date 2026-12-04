@@ -80,9 +80,9 @@ libmain(int argc, char **argv)
   80006b:	89 d0                	mov    %edx,%eax
   80006d:	c1 e0 03             	shl    $0x3,%eax
   800070:	01 d0                	add    %edx,%eax
-  800072:	c1 e0 05             	shl    $0x5,%eax
+  800072:	c1 e0 07             	shl    $0x7,%eax
   800075:	01 d0                	add    %edx,%eax
-  800077:	c1 e0 04             	shl    $0x4,%eax
+  800077:	c1 e0 02             	shl    $0x2,%eax
   80007a:	05 00 00 c0 ee       	add    $0xeec00000,%eax
   80007f:	a3 20 30 80 00       	mov    %eax,0x803020
 
@@ -195,9 +195,9 @@ libmain(int argc, char **argv)
 			{
 				cprintf("%~	> Num of PAGE faults = %d, modif = %d\n", myEnv->pageFaultsCounter, myEnv->nModifiedPages);
   800185:	a1 20 30 80 00       	mov    0x803020,%eax
-  80018a:	8b 90 08 12 00 00    	mov    0x1208(%eax),%edx
+  80018a:	8b 90 fc 11 00 00    	mov    0x11fc(%eax),%edx
   800190:	a1 20 30 80 00       	mov    0x803020,%eax
-  800195:	8b 80 ec 11 00 00    	mov    0x11ec(%eax),%eax
+  800195:	8b 80 e0 11 00 00    	mov    0x11e0(%eax),%eax
   80019b:	83 ec 04             	sub    $0x4,%esp
   80019e:	52                   	push   %edx
   80019f:	50                   	push   %eax
@@ -206,11 +206,11 @@ libmain(int argc, char **argv)
   8001aa:	83 c4 10             	add    $0x10,%esp
 				cprintf("%~	> # PAGE IN (from disk) = %d, # PAGE OUT (on disk) = %d, # NEW PAGE ADDED (on disk) = %d\n", myEnv->nPageIn, myEnv->nPageOut,myEnv->nNewPageAdded);
   8001ad:	a1 20 30 80 00       	mov    0x803020,%eax
-  8001b2:	8b 88 f8 11 00 00    	mov    0x11f8(%eax),%ecx
+  8001b2:	8b 88 ec 11 00 00    	mov    0x11ec(%eax),%ecx
   8001b8:	a1 20 30 80 00       	mov    0x803020,%eax
-  8001bd:	8b 90 f4 11 00 00    	mov    0x11f4(%eax),%edx
+  8001bd:	8b 90 e8 11 00 00    	mov    0x11e8(%eax),%edx
   8001c3:	a1 20 30 80 00       	mov    0x803020,%eax
-  8001c8:	8b 80 f0 11 00 00    	mov    0x11f0(%eax),%eax
+  8001c8:	8b 80 e4 11 00 00    	mov    0x11e4(%eax),%eax
   8001ce:	51                   	push   %ecx
   8001cf:	52                   	push   %edx
   8001d0:	50                   	push   %eax
@@ -253,7 +253,7 @@ libmain(int argc, char **argv)
 			cprintf("%~	> Num of schedules/CPU: ");
 			for (int cp = 0; cp < NCPUS; ++cp) {
   800239:	ff 45 e4             	incl   -0x1c(%ebp)
-  80023c:	83 7d e4 03          	cmpl   $0x3,-0x1c(%ebp)
+  80023c:	83 7d e4 00          	cmpl   $0x0,-0x1c(%ebp)
   800240:	7e d1                	jle    800213 <libmain+0x1bf>
 				cprintf("%~CPU[%d]: %d ", cp, myEnv->nSchedPerCPU[cp]);
 			}
@@ -264,7 +264,7 @@ libmain(int argc, char **argv)
   80024f:	83 c4 10             	add    $0x10,%esp
 			cprintf("%~	> Num of system calls = %d\n", myEnv->nSysCalls);
   800252:	a1 20 30 80 00       	mov    0x803020,%eax
-  800257:	8b 80 e8 11 00 00    	mov    0x11e8(%eax),%eax
+  800257:	8b 80 dc 11 00 00    	mov    0x11dc(%eax),%eax
   80025d:	83 ec 08             	sub    $0x8,%esp
   800260:	50                   	push   %eax
   800261:	68 bc 1d 80 00       	push   $0x801dbc
