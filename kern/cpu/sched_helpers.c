@@ -140,7 +140,11 @@ void sched_insert_ready(struct Env* env)
 	{
 		//cprintf("\nInserting %d into ready queue 0\n", env->env_id);
 		env->env_status = ENV_READY ;
+<<<<<<< Updated upstream
 		env->tick_num=timer_ticks();
+=======
+		env->tm=read_tsc();
+>>>>>>> Stashed changes
 		enqueue(&(ProcessQueues.env_ready_queues[env->priority]), env);
 	}
 }
@@ -686,6 +690,7 @@ void sched_set_starv_thresh(uint32 starvThresh)
 	//Your code is here
 	//Comment the following line
 	//panic("sched_set_starv_thresh() is not implemented yet...!!");
+
 	acquire_kspinlock(&(ProcessQueues.qlock));
 	ProcessQueues.starvation_tresh= starvThresh;
 	release_kspinlock(&(ProcessQueues.qlock));

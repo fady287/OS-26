@@ -1,7 +1,13 @@
 00200010 R __STAB_BEGIN__
+<<<<<<< Updated upstream
 00204c3c R __STAB_END__
 00204c3d R __STABSTR_BEGIN__
 00208828 R __STABSTR_END__
+=======
+00204af8 R __STAB_END__
+00204af9 R __STABSTR_BEGIN__
+00208549 R __STABSTR_END__
+>>>>>>> Stashed changes
 00800020 T _start
 00800031 t args_exist
 00800038 T _main
