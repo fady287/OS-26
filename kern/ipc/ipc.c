@@ -154,15 +154,12 @@ int ipc_delete_env_mailbox(struct Env *e){
   return 0;
 }
 
+
 int ipc_get_mailbox(uint32 mailboxHandle, struct Mailbox **mb, uint8 connectType)
 {
   struct Env* cur_proc = get_cpu_proc();
 
-  if (mailboxHandle == 0) {
-    return E_MB_NOT_EXIST;
-  }
-
-  if (cur_proc == NULL || mb == NULL) {
+  if (cur_proc == NULL || mb == NULL || mailboxHandle == 0) {
     return E_MB_INV_REQUEST;
   }
 
@@ -170,13 +167,11 @@ int ipc_get_mailbox(uint32 mailboxHandle, struct Mailbox **mb, uint8 connectType
 
   struct Mailbox* curr = NULL;
   uint8 ct = 0;
-  bool found = 0;
   struct MailboxHandle* it;
 
   acquire_kspinlock(&(cur_proc->mailboxHandles.handleslock));
   LIST_FOREACH(it, &(cur_proc->mailboxHandles.mailbox_handles_list), MailboxHandle) {
     if (it == mbh) {
-      found = 1;
       curr = (struct Mailbox*) it->mailboxVA;
       ct = it->connectionType;
       break;
@@ -184,7 +179,7 @@ int ipc_get_mailbox(uint32 mailboxHandle, struct Mailbox **mb, uint8 connectType
   }
   release_kspinlock(&(cur_proc->mailboxHandles.handleslock));
 
-  if (found == 0) {
+  if (curr == NULL) {
     return E_MB_NOT_EXIST;
   }
 
@@ -265,7 +260,6 @@ int ipc_get_mailbox(uint32 mailboxHandle, struct Mailbox **mb, uint8 connectType
 /*Kernel IPC System Calls*/
 /*************************/
 int sys_ipc_send(uint32 destMailboxHandle,struct Message *msg){
-  // Not necessary?
   if (msg == NULL){
     return E_MB_OPER_FAILED;  }
   struct Mailbox *mb = NULL;
@@ -288,7 +282,20 @@ int sys_ipc_send(uint32 destMailboxHandle,struct Message *msg){
     return E_NO_MEM;
   }
 
-  *new_msg = *msg;
+  new_msg->type = msg->type;
+  new_msg->senderID = msg->senderID;
+  new_msg->receiverID = msg->receiverID;
+  new_msg->length = 0;
+  for (int i = 0; i < MSG_MAX_SIZE; i++) {
+    new_msg->data[i] = 0;
+  }
+
+  if (new_msg->type == MSG_DATA) {
+    new_msg->length = msg->length;
+    for (int i = 0; i < new_msg->length; i++) {
+      new_msg->data[i] = msg->data[i];
+    }
+  }
   new_msg->prev_next_info.le_next = NULL;
   new_msg->prev_next_info.le_prev = NULL;
 
@@ -379,9 +386,6 @@ int sys_ipc_create_mailbox(char *mailboxName)
     return E_MB_HANDLES_FULL;
   }
 
-  // bool d = 0;
-  // bool full = 0;
-
   // loop over mailbox list to see if mailbox exists.
   struct Mailbox* it;
   acquire_kspinlock(&mailbox_list_lk);
@@ -465,7 +469,7 @@ int sys_ipc_delete_mailbox(uint32 mailboxHandle)
     if (!LIST_EMPTY(&(curr->messages))) {
       struct Message* msg = LIST_FIRST(&(curr->messages));
       LIST_REMOVE(&(curr->messages), msg);
-      free_block(msg);
+      kfree(msg);
     }
   }
   curr->msgsCnt = 0;
@@ -627,15 +631,7 @@ int sys_ipc_connect(uint32 ownerID, char *mailboxName, uint8 connectType)
 {
   struct Env* cur_proc = get_cpu_proc();
 
-  if (cur_proc == NULL) {
-    return E_MB_INV_REQUEST;
-  }
-
-  if (mailboxName == NULL) {
-    return E_MB_INV_REQUEST;
-  }
-
-  if (connectType != MB_SENDER && connectType != MB_RECEIVER) {
+  if (cur_proc == NULL || mailboxName == NULL || (connectType != MB_SENDER && connectType != MB_RECEIVER)) {
     return E_MB_INV_REQUEST;
   }
 
