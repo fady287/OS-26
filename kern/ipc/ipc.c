@@ -259,7 +259,6 @@ int ipc_get_mailbox(uint32 mailboxHandle, struct Mailbox **mb, uint8 connectType
 /*Kernel IPC System Calls*/
 /*************************/
 int sys_ipc_send(uint32 destMailboxHandle,struct Message *msg){
-  // Not necessary?
   if (msg == NULL){
     return E_MB_OPER_FAILED;  }
   struct Mailbox *mb = NULL;
@@ -466,7 +465,8 @@ int sys_ipc_delete_mailbox(uint32 mailboxHandle)
 
   //delete msgs in queue
   acquire_kspinlock(&(curr->lk));
-  for (int i = 0; i < curr->msgsCnt; i++) {
+  int ml = curr->msgsCnt;
+  for (int i = 0; i < ml; i++) {
     if (!LIST_EMPTY(&(curr->messages))) {
       struct Message* msg = LIST_FIRST(&(curr->messages));
       LIST_REMOVE(&(curr->messages), msg);
@@ -523,7 +523,8 @@ int sys_ipc_delete_mailbox(uint32 mailboxHandle)
   
   acquire_kspinlock(&ProcessQueues.qlock);
   int i = 0;
-  while (queue_size(&(curr->blockedSenders.queue)) != 0) {
+  int n = queue_size(&(curr->blockedSenders.queue));
+  while (i < n) {
     struct Env* p = dequeue(&(curr->blockedSenders.queue));
     // int x = envid2env(pid, &p, 0);
     // if (x != 0) {
@@ -560,7 +561,8 @@ int sys_ipc_delete_mailbox(uint32 mailboxHandle)
 
   acquire_kspinlock(&ProcessQueues.qlock);
   i = 0;
-  while (queue_size(&(curr->blockedReceivers.queue)) != 0) {
+  n = queue_size(&(curr->blockedReceivers.queue));
+  while (i < n) {
     struct Env* p = dequeue(&(curr->blockedReceivers.queue));
     // int x = envid2env(pid, &p, 0);
     // if (x != 0) {
