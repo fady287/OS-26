@@ -168,46 +168,69 @@ int allocate_frame(struct FrameInfo **ptr_frame_info)
 			if (!flag)
 			{
 				flag = 1;
-
-				for (int i = 0 ; i < NENV; i++)
+				for (int round = 1 ; round <= 2 ; round++)
 				{
-					struct Env *currEnv = &envs[i];
-					if (currEnv->env_status == ENV_FREE || currEnv->env_status == ENV_EXIT ||
-						currEnv->env_status == ENV_KILLED || currEnv->env_page_directory == NULL)
-						continue;
 
-					if (isPageReplacmentAlgorithmFIFO())
+					for (int i = 0 ; i < NENV; i++)
 					{
-						struct WorkingSetElement *victim = currEnv->page_last_WS_element;
+						struct Env *currEnv = &envs[i];
 
-						if (victim == NULL)
-							victim = LIST_FIRST(&(currEnv->page_WS_active_list));
-						if (victim == NULL)
+						if (!(currEnv->env_status == ENV_READY   || currEnv->env_status == ENV_RUNNING ||
+							  currEnv->env_status == ENV_BLOCKED || currEnv->env_status == ENV_NEW)
+							|| currEnv->env_page_directory == NULL)
 							continue;
 
-						uint32 victim_permissions = pt_get_page_permissions(currEnv->env_page_directory, victim->virtual_address);
-						if (victim_permissions & PERM_MODIFIED)
-						{
-							uint32 * ptrTable = NULL;
-							struct FrameInfo *victim_frame = get_frame_info(currEnv->env_page_directory, victim->virtual_address, &ptrTable);
-							pf_update_env_page(currEnv, victim->virtual_address, victim_frame);
-						}
-						env_page_ws_invalidate(currEnv, victim->virtual_address);
-					}
-
-					else if(isPageReplacmentAlgorithmLRU(PG_REP_LRU_LISTS_APPROX))
-					{
-						struct WorkingSetElement *victim = LIST_LAST(&(currEnv->page_WS_second_list));
-						if (victim == NULL)
+						if (currEnv->env_status == ENV_NEW &&
+							find_env_in_queue(&ProcessQueues.env_new_queue, currEnv->env_id) == NULL)
 							continue;
-						uint32 victim_permissions = pt_get_page_permissions(currEnv->env_page_directory, victim->virtual_address);
-						if (victim_permissions & PERM_MODIFIED)
+
+						if (isPageReplacmentAlgorithmFIFO())
 						{
-							uint32 * ptrTable = NULL;
-							struct FrameInfo *victim_frame = get_frame_info(currEnv->env_page_directory, victim->virtual_address, &ptrTable);
-							pf_update_env_page(currEnv, victim->virtual_address, victim_frame);
+							struct WorkingSetElement *victim = currEnv->page_last_WS_element;
+
+							if (victim == NULL)
+								victim = LIST_FIRST(&(currEnv->page_WS_active_list));
+							if (victim == NULL)
+								continue;
+
+							uint32 victim_permissions = pt_get_page_permissions(currEnv->env_page_directory, victim->virtual_address);
+							if (round == 1 && (victim_permissions & PERM_MODIFIED))
+								continue;
+							if (round == 2 && !(victim_permissions & PERM_MODIFIED))
+								continue;
+							if ((victim_permissions & PERM_MODIFIED) && round == 2)
+							{
+								uint32 * ptrTable = NULL;
+								struct FrameInfo *victim_frame = get_frame_info(currEnv->env_page_directory, victim->virtual_address, &ptrTable);
+								uint32 old_cr3 = rcr3();
+								lcr3(currEnv->env_cr3);
+								pf_update_env_page(currEnv, victim->virtual_address, victim_frame);
+								lcr3(old_cr3);
+							}
+							env_page_ws_invalidate(currEnv, victim->virtual_address);
 						}
-						env_page_ws_invalidate(currEnv, victim->virtual_address);
+
+						else if(isPageReplacmentAlgorithmLRU(PG_REP_LRU_LISTS_APPROX))
+						{
+							struct WorkingSetElement *victim = LIST_LAST(&(currEnv->page_WS_second_list));
+							if (victim == NULL)
+								continue;
+							uint32 victim_permissions = pt_get_page_permissions(currEnv->env_page_directory, victim->virtual_address);
+							if (round == 1 && (victim_permissions & PERM_MODIFIED))
+								continue;
+							if (round == 2 && !(victim_permissions & PERM_MODIFIED))
+								continue;
+							if ((victim_permissions & PERM_MODIFIED) && round == 2)
+							{
+								uint32 * ptrTable = NULL;
+								struct FrameInfo *victim_frame = get_frame_info(currEnv->env_page_directory, victim->virtual_address, &ptrTable);
+								uint32 old_cr3 = rcr3();
+								lcr3(currEnv->env_cr3);
+								pf_update_env_page(currEnv, victim->virtual_address, victim_frame);
+								lcr3(old_cr3);
+							}
+							env_page_ws_invalidate(currEnv, victim->virtual_address);
+						}
 					}
 				}
 				flag = 0;
