@@ -17,6 +17,7 @@
 #define KHP_PLACE_NEXTFIT 	0x3
 #define KHP_PLACE_WORSTFIT 	0x4
 #define KHP_PLACE_CUSTOMFIT 0x5
+#define MAXXING KERNEL_HEAP_MAX
 
 /******************************************************************************/
 //TODO: [PROJECT'26.GM#2] KERNEL HEAP - [0] GIVEN DATA
@@ -40,7 +41,9 @@ unsigned int kheap_virtual_address(unsigned int physical_address);
 unsigned int kheap_physical_address(unsigned int virtual_address);
 
 int numOfKheapVACalls;
-
+uint32 FirstGap;
+uint32 LastGap;
+struct kspinlock KHeapLock;
 uint32 next[NUM_OF_KHEAP_PAGES+5];
 uint32 prev[NUM_OF_KHEAP_PAGES+5];
 uint32 sz[NUM_OF_KHEAP_PAGES+5];

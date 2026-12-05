@@ -153,5 +153,63 @@ void *realloc_block(void* va, uint32 newSize)
 	//TODO: [PROJECT'26.BONUS#1] KERNEL REALLOC - realloc_block
 	//Your code is here
 	//Comment the following line
-	panic("realloc_block() Not implemented yet");
+	//panic("realloc_block() Not implemented yet");
+	uint32 address = (uint32) va - META_DATA_SIZE;
+	struct BlockMetaData *cur =(struct BlockMetaData*) address;
+	uint32 real_size= newSize+META_DATA_SIZE;
+	int needed_level;
+	for(int i=BUDDY_LOWER_LEVEL;i<=BUDDY_UPPER_LEVEL;i++){
+		if(BLOCK_SIZE(i)>=real_size){
+			needed_level=i;
+			break;
+		}
+	}
+	if(needed_level<=cur->level){
+		while(cur->level>needed_level){
+			uint32 baddress= (address^BLOCK_SIZE(((cur->level)-1)));
+			struct BlockMetaData *buddy=(struct BlockMetaData *)baddress;
+			cur->level--;
+			buddy->level=cur->level;
+			buddy->is_free=1;
+			LIST_INSERT_HEAD(&freeBlockLists[buddy->level],buddy);
+		}
+		return va;
+	}
+	uint32 check_address=address;
+	int check_level=cur->level;
+	while(check_level<needed_level){
+		uint32 buddy_address= (check_address^BLOCK_SIZE(check_level));
+		struct BlockMetaData *buddy=(struct BlockMetaData *)buddy_address;
+		if(buddy->is_free==1 && buddy->level==check_level){
+			if(buddy_address<check_address) check_address=buddy_address;
+			check_level++;
+		}
+		else break;
+
+	}
+	if(check_level==needed_level){
+		check_address=address;
+		check_level=cur->level;
+		while(check_level<needed_level){
+			uint32 buddy_address= (check_address^BLOCK_SIZE(check_level));
+			struct BlockMetaData *buddy=(struct BlockMetaData *)buddy_address;
+			LIST_REMOVE(&freeBlockLists[buddy->level], buddy);
+			if(buddy_address<check_address) check_address=buddy_address;
+			check_level++;
+		}
+		void *ret_address= (void *)(check_address+META_DATA_SIZE);
+		if(va!=ret_address) memmove(ret_address,va,get_block_size(va)-META_DATA_SIZE);
+		struct BlockMetaData *final = (struct BlockMetaData *) check_address;
+		final->level=needed_level;
+		final->is_free=0;
+		return ret_address;
+	}
+	void *ret_address=alloc_block(newSize);
+	if(ret_address!=NULL){
+		memcpy(ret_address,va,get_block_size(va)-META_DATA_SIZE);
+		free_block(va);
+		return ret_address;
+	}
+	return NULL;
+
 }
