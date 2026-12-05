@@ -1,7 +1,7 @@
 00200010 R __STAB_BEGIN__
-00208380 R __STAB_END__
-00208381 R __STABSTR_BEGIN__
-0020c82e R __STABSTR_END__
+002087f4 R __STAB_END__
+002087f5 R __STABSTR_BEGIN__
+0020cd3b R __STABSTR_END__
 00800020 T _start
 00800031 t args_exist
 00800038 T inRange
@@ -113,9 +113,9 @@
 00803ee2 T alloc_block
 00804398 T free_block
 008045b7 T realloc_block
-008045d4 T __udivdi3
-008046e4 T __umoddi3
-008058a0 r error_string
+00804934 T __udivdi3
+00804a44 T __umoddi3
+00805c00 r error_string
 00806000 D printStats
 00806004 D binaryname
 00806008 D UFirstGap
