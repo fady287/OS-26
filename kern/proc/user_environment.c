@@ -942,8 +942,11 @@ void delete_user_kern_stack(struct Env* e)
 	//TODO: [PROJECT'26.BONUS#3] EXIT #1 - [2] delete_user_kern_stack
 	//TODO: [PROJECT'26.BONUS#4] EXIT #2 - [2] delete_user_kern_stack
 	// Write your code here, remove the panic and write your code
-	panic("delete_user_kern_stack() is not implemented yet...!!");
-
+	//panic("delete_user_kern_stack() is not implemented yet...!!");
+	if(USE_KHEAP && e != NULL && e->kstack != NULL){
+		kfree(e->kstack);
+		e->kstack=NULL;
+	}
 	//Delete the allocated space for the user kernel stack of this process "e"
 	//remember to delete the bottom GUARD PAGE (i.e. not mapped)
 	//NEED TO FIND THE CORRECT PLACE TO CALL IT!
