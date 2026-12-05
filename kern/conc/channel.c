@@ -68,7 +68,6 @@ void wakeup_one(struct Channel *chan)
   acquire_kspinlock(&ProcessQueues.qlock);
   if ((queue_size(&(chan->queue)) > 0)) {
     struct Env *cur_proc = dequeue(&(chan->queue));
-    cur_proc->env_status = ENV_READY;
     sched_insert_ready(cur_proc);
   }
   release_kspinlock(&ProcessQueues.qlock);
@@ -86,7 +85,6 @@ void wakeup_all(struct Channel *chan)
 	while (queue_size(&(chan->queue)) > 0)
 	{
 		struct Env *cur_proc = dequeue(&(chan->queue));
-		cur_proc->env_status = ENV_READY;
 		sched_insert_ready(cur_proc);
 	}
 	release_kspinlock(&ProcessQueues.qlock);
