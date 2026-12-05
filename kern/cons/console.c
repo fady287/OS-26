@@ -473,7 +473,6 @@ cons_putc(int c)
 {
 	lpt_putc(c);
 	cga_putc(c);
-	outb(0xE9, c & 0xFF);	// mirror to the Bochs console window (needs port_e9_hack in .bochsrc)
 }
 
 // initialize the console devices
