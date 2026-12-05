@@ -130,7 +130,8 @@ void  delete_buddy_space(void *va)
 /**************************************************/
 void* kmalloc(unsigned int size)
 {
-	if(size <= DYN_ALLOC_MAX_BLOCK_SIZE) return alloc_block(size);
+	if(size+META_DATA_SIZE <= DYN_ALLOC_MAX_BLOCK_SIZE) return alloc_block(size);
+	if(size > KERNEL_HEAP_MAX-KERNEL_HEAP_START) return NULL;
 	size = ROUNDUP(size, PAGE_SIZE);
 	if(size > KERNEL_HEAP_MAX-KERNEL_HEAP_START) return NULL;
 	acquire_kspinlock(&KHeapLock);
