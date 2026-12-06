@@ -154,19 +154,25 @@ void *realloc_block(void* va, uint32 newSize)
 	//Your code is here
 	//Comment the following line
 	//panic("realloc_block() Not implemented yet");
+	if(va==NULL) return alloc_block(newSize);
+	if(newSize==0){
+		free_block(va);
+		return NULL;
+	}
 	uint32 address = (uint32) va - META_DATA_SIZE;
 	struct BlockMetaData *cur =(struct BlockMetaData*) address;
 	uint32 real_size= newSize+META_DATA_SIZE;
-	int needed_level;
+	int needed_level=-1;
 	for(int i=BUDDY_LOWER_LEVEL;i<=BUDDY_UPPER_LEVEL;i++){
 		if(BLOCK_SIZE(i)>=real_size){
 			needed_level=i;
 			break;
 		}
 	}
+	if(needed_level==-1) return NULL;
 	if(needed_level<=cur->level){
 		while(cur->level>needed_level){
-			uint32 baddress= (address^BLOCK_SIZE(((cur->level)-1)));
+			uint32 baddress= (address^BLOCK_SIZE((cur->level-1)));
 			struct BlockMetaData *buddy=(struct BlockMetaData *)baddress;
 			cur->level--;
 			buddy->level=cur->level;

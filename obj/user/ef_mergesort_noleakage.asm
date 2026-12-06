@@ -53,33 +53,33 @@ void _main(void)
 
 		cprintf("\n");
   800046:	83 ec 0c             	sub    $0xc,%esp
-  800049:	68 60 36 80 00       	push   $0x803660
+  800049:	68 c0 36 80 00       	push   $0x8036c0
   80004e:	e8 63 0c 00 00       	call   800cb6 <cprintf>
   800053:	83 c4 10             	add    $0x10,%esp
 		cprintf("!!!!!!!!!!!!!!!!!!!!\n");
   800056:	83 ec 0c             	sub    $0xc,%esp
-  800059:	68 62 36 80 00       	push   $0x803662
+  800059:	68 c2 36 80 00       	push   $0x8036c2
   80005e:	e8 53 0c 00 00       	call   800cb6 <cprintf>
   800063:	83 c4 10             	add    $0x10,%esp
 		cprintf("!!!! MERGE SORT !!!!\n");
   800066:	83 ec 0c             	sub    $0xc,%esp
-  800069:	68 78 36 80 00       	push   $0x803678
+  800069:	68 d8 36 80 00       	push   $0x8036d8
   80006e:	e8 43 0c 00 00       	call   800cb6 <cprintf>
   800073:	83 c4 10             	add    $0x10,%esp
 		cprintf("!!!!!!!!!!!!!!!!!!!!\n");
   800076:	83 ec 0c             	sub    $0xc,%esp
-  800079:	68 62 36 80 00       	push   $0x803662
+  800079:	68 c2 36 80 00       	push   $0x8036c2
   80007e:	e8 33 0c 00 00       	call   800cb6 <cprintf>
   800083:	83 c4 10             	add    $0x10,%esp
 		cprintf("\n");
   800086:	83 ec 0c             	sub    $0xc,%esp
-  800089:	68 60 36 80 00       	push   $0x803660
+  800089:	68 c0 36 80 00       	push   $0x8036c0
   80008e:	e8 23 0c 00 00       	call   800cb6 <cprintf>
   800093:	83 c4 10             	add    $0x10,%esp
 		//readline("Enter the number of elements: ", Line);
 		cprintf("Enter the number of elements: ");
   800096:	83 ec 0c             	sub    $0xc,%esp
-  800099:	68 90 36 80 00       	push   $0x803690
+  800099:	68 f0 36 80 00       	push   $0x8036f0
   80009e:	e8 13 0c 00 00       	call   800cb6 <cprintf>
   8000a3:	83 c4 10             	add    $0x10,%esp
 		int NumOfElements = 2000 ;
@@ -87,7 +87,7 @@ void _main(void)
 		cprintf("%d\n", NumOfElements) ;
   8000ad:	83 ec 08             	sub    $0x8,%esp
   8000b0:	ff 75 f0             	pushl  -0x10(%ebp)
-  8000b3:	68 af 36 80 00       	push   $0x8036af
+  8000b3:	68 0f 37 80 00       	push   $0x80370f
   8000b8:	e8 f9 0b 00 00       	call   800cb6 <cprintf>
   8000bd:	83 c4 10             	add    $0x10,%esp
 
@@ -101,29 +101,29 @@ void _main(void)
   8000d2:	89 45 ec             	mov    %eax,-0x14(%ebp)
 		cprintf("Chose the initialization method:\n") ;
   8000d5:	83 ec 0c             	sub    $0xc,%esp
-  8000d8:	68 b4 36 80 00       	push   $0x8036b4
+  8000d8:	68 14 37 80 00       	push   $0x803714
   8000dd:	e8 d4 0b 00 00       	call   800cb6 <cprintf>
   8000e2:	83 c4 10             	add    $0x10,%esp
 		cprintf("a) Ascending\n") ;
   8000e5:	83 ec 0c             	sub    $0xc,%esp
-  8000e8:	68 d6 36 80 00       	push   $0x8036d6
+  8000e8:	68 36 37 80 00       	push   $0x803736
   8000ed:	e8 c4 0b 00 00       	call   800cb6 <cprintf>
   8000f2:	83 c4 10             	add    $0x10,%esp
 		cprintf("b) Descending\n") ;
   8000f5:	83 ec 0c             	sub    $0xc,%esp
-  8000f8:	68 e4 36 80 00       	push   $0x8036e4
+  8000f8:	68 44 37 80 00       	push   $0x803744
   8000fd:	e8 b4 0b 00 00       	call   800cb6 <cprintf>
   800102:	83 c4 10             	add    $0x10,%esp
 		cprintf("c) Semi random\n");
   800105:	83 ec 0c             	sub    $0xc,%esp
-  800108:	68 f3 36 80 00       	push   $0x8036f3
+  800108:	68 53 37 80 00       	push   $0x803753
   80010d:	e8 a4 0b 00 00       	call   800cb6 <cprintf>
   800112:	83 c4 10             	add    $0x10,%esp
 		do
 		{
 			cprintf("Select: ") ;
   800115:	83 ec 0c             	sub    $0xc,%esp
-  800118:	68 03 37 80 00       	push   $0x803703
+  800118:	68 63 37 80 00       	push   $0x803763
   80011d:	e8 94 0b 00 00       	call   800cb6 <cprintf>
   800122:	83 c4 10             	add    $0x10,%esp
 			//Chose = getchar() ;
@@ -210,7 +210,7 @@ void _main(void)
   8001cd:	e8 15 22 00 00       	call   8023e7 <sys_lock_cons>
 		cprintf("Sorting is Finished!!!!it'll be checked now....\n") ;
   8001d2:	83 ec 0c             	sub    $0xc,%esp
-  8001d5:	68 0c 37 80 00       	push   $0x80370c
+  8001d5:	68 6c 37 80 00       	push   $0x80376c
   8001da:	e8 d7 0a 00 00       	call   800cb6 <cprintf>
   8001df:	83 c4 10             	add    $0x10,%esp
 		//PrintElements(Elements, NumOfElements);
@@ -229,9 +229,9 @@ void _main(void)
   8001fb:	83 7d e8 00          	cmpl   $0x0,-0x18(%ebp)
   8001ff:	75 14                	jne    800215 <_main+0x1dd>
   800201:	83 ec 04             	sub    $0x4,%esp
-  800204:	68 40 37 80 00       	push   $0x803740
+  800204:	68 a0 37 80 00       	push   $0x8037a0
   800209:	6a 4e                	push   $0x4e
-  80020b:	68 62 37 80 00       	push   $0x803762
+  80020b:	68 c2 37 80 00       	push   $0x8037c2
   800210:	e8 d3 07 00 00       	call   8009e8 <_panic>
 		else
 		{
@@ -239,17 +239,17 @@ void _main(void)
   800215:	e8 cd 21 00 00       	call   8023e7 <sys_lock_cons>
 			cprintf("===============================================\n") ;
   80021a:	83 ec 0c             	sub    $0xc,%esp
-  80021d:	68 80 37 80 00       	push   $0x803780
+  80021d:	68 e0 37 80 00       	push   $0x8037e0
   800222:	e8 8f 0a 00 00       	call   800cb6 <cprintf>
   800227:	83 c4 10             	add    $0x10,%esp
 			cprintf("Congratulations!! The array is sorted correctly\n") ;
   80022a:	83 ec 0c             	sub    $0xc,%esp
-  80022d:	68 b4 37 80 00       	push   $0x8037b4
+  80022d:	68 14 38 80 00       	push   $0x803814
   800232:	e8 7f 0a 00 00       	call   800cb6 <cprintf>
   800237:	83 c4 10             	add    $0x10,%esp
 			cprintf("===============================================\n\n") ;
   80023a:	83 ec 0c             	sub    $0xc,%esp
-  80023d:	68 e8 37 80 00       	push   $0x8037e8
+  80023d:	68 48 38 80 00       	push   $0x803848
   800242:	e8 6f 0a 00 00       	call   800cb6 <cprintf>
   800247:	83 c4 10             	add    $0x10,%esp
 			sys_unlock_cons();
@@ -271,7 +271,7 @@ void _main(void)
 			{
 				cprintf("Do you want to repeat (y/n): ") ;
   800268:	83 ec 0c             	sub    $0xc,%esp
-  80026b:	68 1a 38 80 00       	push   $0x80381a
+  80026b:	68 7a 38 80 00       	push   $0x80387a
   800270:	e8 41 0a 00 00       	call   800cb6 <cprintf>
   800275:	83 c4 10             	add    $0x10,%esp
 				Chose = 'n' ;
@@ -575,7 +575,7 @@ void PrintElements(int *Elements, int NumOfElements)
   800453:	75 10                	jne    800465 <PrintElements+0x33>
 			cprintf("\n");
   800455:	83 ec 0c             	sub    $0xc,%esp
-  800458:	68 60 36 80 00       	push   $0x803660
+  800458:	68 c0 36 80 00       	push   $0x8036c0
   80045d:	e8 54 08 00 00       	call   800cb6 <cprintf>
   800462:	83 c4 10             	add    $0x10,%esp
 		cprintf("%d, ",Elements[i]);
@@ -586,7 +586,7 @@ void PrintElements(int *Elements, int NumOfElements)
   800474:	8b 00                	mov    (%eax),%eax
   800476:	83 ec 08             	sub    $0x8,%esp
   800479:	50                   	push   %eax
-  80047a:	68 38 38 80 00       	push   $0x803838
+  80047a:	68 98 38 80 00       	push   $0x803898
   80047f:	e8 32 08 00 00       	call   800cb6 <cprintf>
   800484:	83 c4 10             	add    $0x10,%esp
 
@@ -613,7 +613,7 @@ void PrintElements(int *Elements, int NumOfElements)
   8004a2:	8b 00                	mov    (%eax),%eax
   8004a4:	83 ec 08             	sub    $0x8,%esp
   8004a7:	50                   	push   %eax
-  8004a8:	68 af 36 80 00       	push   $0x8036af
+  8004a8:	68 0f 37 80 00       	push   $0x80370f
   8004ad:	e8 04 08 00 00       	call   800cb6 <cprintf>
   8004b2:	83 c4 10             	add    $0x10,%esp
 
@@ -1072,7 +1072,7 @@ libmain(int argc, char **argv)
 	{
 		char isOPTReplCmd[100] = "__IsOPTRepl__" ;
   8007e2:	8d 85 10 ff ff ff    	lea    -0xf0(%ebp),%eax
-  8007e8:	bb bb 39 80 00       	mov    $0x8039bb,%ebx
+  8007e8:	bb 1b 3a 80 00       	mov    $0x803a1b,%ebx
   8007ed:	ba 0e 00 00 00       	mov    $0xe,%edx
   8007f2:	89 c7                	mov    %eax,%edi
   8007f4:	89 de                	mov    %ebx,%esi
@@ -1099,7 +1099,7 @@ libmain(int argc, char **argv)
 		{
 			cprintf("**************************************\n");
   80082d:	83 ec 0c             	sub    $0xc,%esp
-  800830:	68 58 38 80 00       	push   $0x803858
+  800830:	68 b8 38 80 00       	push   $0x8038b8
   800835:	e8 7c 04 00 00       	call   800cb6 <cprintf>
   80083a:	83 c4 10             	add    $0x10,%esp
 			if (isOPTRepl)
@@ -1112,7 +1112,7 @@ libmain(int argc, char **argv)
   800849:	89 45 dc             	mov    %eax,-0x24(%ebp)
 				char setOPTFaultsCmd[100] = "__SetOptFaults__" ;
   80084c:	8d 85 74 ff ff ff    	lea    -0x8c(%ebp),%eax
-  800852:	bb 1f 3a 80 00       	mov    $0x803a1f,%ebx
+  800852:	bb 7f 3a 80 00       	mov    $0x803a7f,%ebx
   800857:	ba 11 00 00 00       	mov    $0x11,%edx
   80085c:	89 c7                	mov    %eax,%edi
   80085e:	89 de                	mov    %ebx,%esi
@@ -1134,7 +1134,7 @@ libmain(int argc, char **argv)
 				cprintf("OPTIMAL number of page faults = %d\n", optNumOfFaults);
   800887:	83 ec 08             	sub    $0x8,%esp
   80088a:	ff 75 dc             	pushl  -0x24(%ebp)
-  80088d:	68 80 38 80 00       	push   $0x803880
+  80088d:	68 e0 38 80 00       	push   $0x8038e0
   800892:	e8 1f 04 00 00       	call   800cb6 <cprintf>
   800897:	83 c4 10             	add    $0x10,%esp
   80089a:	eb 59                	jmp    8008f5 <libmain+0x18a>
@@ -1149,7 +1149,7 @@ libmain(int argc, char **argv)
   8008b2:	83 ec 04             	sub    $0x4,%esp
   8008b5:	52                   	push   %edx
   8008b6:	50                   	push   %eax
-  8008b7:	68 a4 38 80 00       	push   $0x8038a4
+  8008b7:	68 04 39 80 00       	push   $0x803904
   8008bc:	e8 f5 03 00 00       	call   800cb6 <cprintf>
   8008c1:	83 c4 10             	add    $0x10,%esp
 				cprintf("%~	> # PAGE IN (from disk) = %d, # PAGE OUT (on disk) = %d, # NEW PAGE ADDED (on disk) = %d\n", myEnv->nPageIn, myEnv->nPageOut,myEnv->nNewPageAdded);
@@ -1162,7 +1162,7 @@ libmain(int argc, char **argv)
   8008e5:	51                   	push   %ecx
   8008e6:	52                   	push   %edx
   8008e7:	50                   	push   %eax
-  8008e8:	68 d0 38 80 00       	push   $0x8038d0
+  8008e8:	68 30 39 80 00       	push   $0x803930
   8008ed:	e8 c4 03 00 00       	call   800cb6 <cprintf>
   8008f2:	83 c4 10             	add    $0x10,%esp
 			}
@@ -1172,12 +1172,12 @@ libmain(int argc, char **argv)
   8008fa:	8b 80 d4 11 00 00    	mov    0x11d4(%eax),%eax
   800900:	83 ec 08             	sub    $0x8,%esp
   800903:	50                   	push   %eax
-  800904:	68 2d 39 80 00       	push   $0x80392d
+  800904:	68 8d 39 80 00       	push   $0x80398d
   800909:	e8 a8 03 00 00       	call   800cb6 <cprintf>
   80090e:	83 c4 10             	add    $0x10,%esp
 			cprintf("%~	> Num of schedules/CPU: ");
   800911:	83 ec 0c             	sub    $0xc,%esp
-  800914:	68 46 39 80 00       	push   $0x803946
+  800914:	68 a6 39 80 00       	push   $0x8039a6
   800919:	e8 98 03 00 00       	call   800cb6 <cprintf>
   80091e:	83 c4 10             	add    $0x10,%esp
 			for (int cp = 0; cp < NCPUS; ++cp) {
@@ -1191,7 +1191,7 @@ libmain(int argc, char **argv)
   80093c:	83 ec 04             	sub    $0x4,%esp
   80093f:	50                   	push   %eax
   800940:	ff 75 e4             	pushl  -0x1c(%ebp)
-  800943:	68 62 39 80 00       	push   $0x803962
+  800943:	68 c2 39 80 00       	push   $0x8039c2
   800948:	e8 69 03 00 00       	call   800cb6 <cprintf>
   80094d:	83 c4 10             	add    $0x10,%esp
 				cprintf("%~	> # PAGE IN (from disk) = %d, # PAGE OUT (on disk) = %d, # NEW PAGE ADDED (on disk) = %d\n", myEnv->nPageIn, myEnv->nPageOut,myEnv->nNewPageAdded);
@@ -1207,7 +1207,7 @@ libmain(int argc, char **argv)
 			}
 			cprintf("%~\n");
   800959:	83 ec 0c             	sub    $0xc,%esp
-  80095c:	68 71 39 80 00       	push   $0x803971
+  80095c:	68 d1 39 80 00       	push   $0x8039d1
   800961:	e8 50 03 00 00       	call   800cb6 <cprintf>
   800966:	83 c4 10             	add    $0x10,%esp
 			cprintf("%~	> Num of system calls = %d\n", myEnv->nSysCalls);
@@ -1215,7 +1215,7 @@ libmain(int argc, char **argv)
   80096e:	8b 80 dc 11 00 00    	mov    0x11dc(%eax),%eax
   800974:	83 ec 08             	sub    $0x8,%esp
   800977:	50                   	push   %eax
-  800978:	68 78 39 80 00       	push   $0x803978
+  800978:	68 d8 39 80 00       	push   $0x8039d8
   80097d:	e8 34 03 00 00       	call   800cb6 <cprintf>
   800982:	83 c4 10             	add    $0x10,%esp
 			cprintf("%~	> finished from R.Q. number %d\n", myEnv->isExpandedBefore);
@@ -1223,12 +1223,12 @@ libmain(int argc, char **argv)
   80098a:	8b 80 8c 05 00 00    	mov    0x58c(%eax),%eax
   800990:	83 ec 08             	sub    $0x8,%esp
   800993:	50                   	push   %eax
-  800994:	68 98 39 80 00       	push   $0x803998
+  800994:	68 f8 39 80 00       	push   $0x8039f8
   800999:	e8 18 03 00 00       	call   800cb6 <cprintf>
   80099e:	83 c4 10             	add    $0x10,%esp
 			cprintf("**************************************\n");
   8009a1:	83 ec 0c             	sub    $0xc,%esp
-  8009a4:	68 58 38 80 00       	push   $0x803858
+  8009a4:	68 b8 38 80 00       	push   $0x8038b8
   8009a9:	e8 08 03 00 00       	call   800cb6 <cprintf>
   8009ae:	83 c4 10             	add    $0x10,%esp
 		}
@@ -1307,7 +1307,7 @@ _panic(const char *file, int line, const char *fmt,...)
   800a00:	a1 28 51 80 00       	mov    0x805128,%eax
   800a05:	83 ec 08             	sub    $0x8,%esp
   800a08:	50                   	push   %eax
-  800a09:	68 84 3a 80 00       	push   $0x803a84
+  800a09:	68 e4 3a 80 00       	push   $0x803ae4
   800a0e:	e8 a3 02 00 00       	call   800cb6 <cprintf>
   800a13:	83 c4 10             	add    $0x10,%esp
 	cprintf_colored(TEXT_PANIC_CLR, "user [EVAL_FINAL]panic in %s at %s:%d: ", binaryname, file, line);
@@ -1316,7 +1316,7 @@ _panic(const char *file, int line, const char *fmt,...)
   800a1e:	ff 75 0c             	pushl  0xc(%ebp)
   800a21:	ff 75 08             	pushl  0x8(%ebp)
   800a24:	50                   	push   %eax
-  800a25:	68 8c 3a 80 00       	push   $0x803a8c
+  800a25:	68 ec 3a 80 00       	push   $0x803aec
   800a2a:	6a 74                	push   $0x74
   800a2c:	e8 b2 02 00 00       	call   800ce3 <cprintf_colored>
   800a31:	83 c4 20             	add    $0x20,%esp
@@ -1330,7 +1330,7 @@ _panic(const char *file, int line, const char *fmt,...)
 	vcprintf("\n", NULL);
   800a46:	83 ec 08             	sub    $0x8,%esp
   800a49:	6a 00                	push   $0x0
-  800a4b:	68 b4 3a 80 00       	push   $0x803ab4
+  800a4b:	68 14 3b 80 00       	push   $0x803b14
   800a50:	e8 f2 01 00 00       	call   800c47 <vcprintf>
   800a55:	83 c4 10             	add    $0x10,%esp
 	// Cause a breakpoint exception
@@ -1362,9 +1362,9 @@ void CheckWSArrayWithoutLastIndex(uint32 *expectedPages, int arraySize)
 	{
 		panic("number of expected pages SHOULD BE EQUAL to max WS size... review your TA!!");
   800a77:	83 ec 04             	sub    $0x4,%esp
-  800a7a:	68 b8 3a 80 00       	push   $0x803ab8
+  800a7a:	68 18 3b 80 00       	push   $0x803b18
   800a7f:	6a 26                	push   $0x26
-  800a81:	68 04 3b 80 00       	push   $0x803b04
+  800a81:	68 64 3b 80 00       	push   $0x803b64
   800a86:	e8 5d ff ff ff       	call   8009e8 <_panic>
 	}
 	int expectedNumOfEmptyLocs = 0;
@@ -1457,9 +1457,9 @@ void CheckWSArrayWithoutLastIndex(uint32 *expectedPages, int arraySize)
   800b4a:	75 14                	jne    800b60 <CheckWSArrayWithoutLastIndex+0x101>
 			panic(
   800b4c:	83 ec 04             	sub    $0x4,%esp
-  800b4f:	68 10 3b 80 00       	push   $0x803b10
+  800b4f:	68 70 3b 80 00       	push   $0x803b70
   800b54:	6a 3a                	push   $0x3a
-  800b56:	68 04 3b 80 00       	push   $0x803b04
+  800b56:	68 64 3b 80 00       	push   $0x803b64
   800b5b:	e8 88 fe ff ff       	call   8009e8 <_panic>
 	if (arraySize != myEnv->page_WS_max_size)
 	{
@@ -1517,9 +1517,9 @@ void CheckWSArrayWithoutLastIndex(uint32 *expectedPages, int arraySize)
   800bbd:	74 14                	je     800bd3 <CheckWSArrayWithoutLastIndex+0x174>
 		panic(
   800bbf:	83 ec 04             	sub    $0x4,%esp
-  800bc2:	68 64 3b 80 00       	push   $0x803b64
+  800bc2:	68 c4 3b 80 00       	push   $0x803bc4
   800bc7:	6a 44                	push   $0x44
-  800bc9:	68 04 3b 80 00       	push   $0x803b04
+  800bc9:	68 64 3b 80 00       	push   $0x803b64
   800bce:	e8 15 fe ff ff       	call   8009e8 <_panic>
 				"PAGE WS entry checking failed... number of empty locations is not correct");
 }
@@ -1769,7 +1769,7 @@ printnum(void (*putch)(int, void*), void *putdat,
   800d91:	50                   	push   %eax
   800d92:	ff 75 f4             	pushl  -0xc(%ebp)
   800d95:	ff 75 f0             	pushl  -0x10(%ebp)
-  800d98:	e8 57 26 00 00       	call   8033f4 <__udivdi3>
+  800d98:	e8 a7 26 00 00       	call   803444 <__udivdi3>
   800d9d:	83 c4 10             	add    $0x10,%esp
   800da0:	83 ec 04             	sub    $0x4,%esp
   800da3:	ff 75 20             	pushl  0x20(%ebp)
@@ -1814,9 +1814,9 @@ printnum(void (*putch)(int, void*), void *putdat,
   800de5:	51                   	push   %ecx
   800de6:	52                   	push   %edx
   800de7:	50                   	push   %eax
-  800de8:	e8 17 27 00 00       	call   803504 <__umoddi3>
+  800de8:	e8 67 27 00 00       	call   803554 <__umoddi3>
   800ded:	83 c4 10             	add    $0x10,%esp
-  800df0:	05 d4 3d 80 00       	add    $0x803dd4,%eax
+  800df0:	05 34 3e 80 00       	add    $0x803e34,%eax
   800df5:	8a 00                	mov    (%eax),%al
   800df7:	0f be c0             	movsbl %al,%eax
   800dfa:	83 ec 08             	sub    $0x8,%esp
@@ -2009,7 +2009,7 @@ vprintfmt(void (*putch)(int, void*), void *putdat, const char *fmt, va_list ap)
   800f37:	8d 43 dd             	lea    -0x23(%ebx),%eax
   800f3a:	83 f8 5b             	cmp    $0x5b,%eax
   800f3d:	0f 87 3d 03 00 00    	ja     801280 <vprintfmt+0x3ab>
-  800f43:	8b 04 85 f8 3d 80 00 	mov    0x803df8(,%eax,4),%eax
+  800f43:	8b 04 85 58 3e 80 00 	mov    0x803e58(,%eax,4),%eax
   800f4a:	ff e0                	jmp    *%eax
 
 		// flag to pad on the right
@@ -2155,12 +2155,12 @@ vprintfmt(void (*putch)(int, void*), void *putdat, const char *fmt, va_list ap)
 			if (err > MAXERROR || (p = error_string[err]) == NULL)
   80101f:	83 fb 64             	cmp    $0x64,%ebx
   801022:	7f 0b                	jg     80102f <vprintfmt+0x15a>
-  801024:	8b 34 9d 40 3c 80 00 	mov    0x803c40(,%ebx,4),%esi
+  801024:	8b 34 9d a0 3c 80 00 	mov    0x803ca0(,%ebx,4),%esi
   80102b:	85 f6                	test   %esi,%esi
   80102d:	75 19                	jne    801048 <vprintfmt+0x173>
 				printfmt(putch, putdat, "error %d", err);
   80102f:	53                   	push   %ebx
-  801030:	68 e5 3d 80 00       	push   $0x803de5
+  801030:	68 45 3e 80 00       	push   $0x803e45
   801035:	ff 75 0c             	pushl  0xc(%ebp)
   801038:	ff 75 08             	pushl  0x8(%ebp)
   80103b:	e8 70 02 00 00       	call   8012b0 <printfmt>
@@ -2176,7 +2176,7 @@ vprintfmt(void (*putch)(int, void*), void *putdat, const char *fmt, va_list ap)
 			else
 				printfmt(putch, putdat, "%s", p);
   801048:	56                   	push   %esi
-  801049:	68 ee 3d 80 00       	push   $0x803dee
+  801049:	68 4e 3e 80 00       	push   $0x803e4e
   80104e:	ff 75 0c             	pushl  0xc(%ebp)
   801051:	ff 75 08             	pushl  0x8(%ebp)
   801054:	e8 57 02 00 00       	call   8012b0 <printfmt>
@@ -2196,7 +2196,7 @@ vprintfmt(void (*putch)(int, void*), void *putdat, const char *fmt, va_list ap)
   801072:	85 f6                	test   %esi,%esi
   801074:	75 05                	jne    80107b <vprintfmt+0x1a6>
 				p = "(null)";
-  801076:	be f1 3d 80 00       	mov    $0x803df1,%esi
+  801076:	be 51 3e 80 00       	mov    $0x803e51,%esi
 			if (width > 0 && padc != '-')
   80107b:	83 7d e4 00          	cmpl   $0x0,-0x1c(%ebp)
   80107f:	7e 6d                	jle    8010ee <vprintfmt+0x219>
@@ -4320,24 +4320,24 @@ void* malloc(uint32 size)
   801dd6:	e8 ca 0b 00 00       	call   8029a5 <alloc_block>
   801ddb:	83 c4 10             	add    $0x10,%esp
   801dde:	e9 0d 02 00 00       	jmp    801ff0 <malloc+0x248>
-	if(size > USER_HEAP_MAX-USER_HEAP_START) return NULL;
-  801de3:	81 7d 08 00 00 00 20 	cmpl   $0x20000000,0x8(%ebp)
-  801dea:	76 0a                	jbe    801df6 <malloc+0x4e>
-  801dec:	b8 00 00 00 00       	mov    $0x0,%eax
-  801df1:	e9 fa 01 00 00       	jmp    801ff0 <malloc+0x248>
 	size = ROUNDUP(size, PAGE_SIZE);
-  801df6:	c7 45 ec 00 10 00 00 	movl   $0x1000,-0x14(%ebp)
-  801dfd:	8b 55 08             	mov    0x8(%ebp),%edx
-  801e00:	8b 45 ec             	mov    -0x14(%ebp),%eax
-  801e03:	01 d0                	add    %edx,%eax
-  801e05:	48                   	dec    %eax
-  801e06:	89 45 e8             	mov    %eax,-0x18(%ebp)
-  801e09:	8b 45 e8             	mov    -0x18(%ebp),%eax
-  801e0c:	ba 00 00 00 00       	mov    $0x0,%edx
-  801e11:	f7 75 ec             	divl   -0x14(%ebp)
-  801e14:	8b 45 e8             	mov    -0x18(%ebp),%eax
-  801e17:	29 d0                	sub    %edx,%eax
-  801e19:	89 45 08             	mov    %eax,0x8(%ebp)
+  801de3:	c7 45 ec 00 10 00 00 	movl   $0x1000,-0x14(%ebp)
+  801dea:	8b 55 08             	mov    0x8(%ebp),%edx
+  801ded:	8b 45 ec             	mov    -0x14(%ebp),%eax
+  801df0:	01 d0                	add    %edx,%eax
+  801df2:	48                   	dec    %eax
+  801df3:	89 45 e8             	mov    %eax,-0x18(%ebp)
+  801df6:	8b 45 e8             	mov    -0x18(%ebp),%eax
+  801df9:	ba 00 00 00 00       	mov    $0x0,%edx
+  801dfe:	f7 75 ec             	divl   -0x14(%ebp)
+  801e01:	8b 45 e8             	mov    -0x18(%ebp),%eax
+  801e04:	29 d0                	sub    %edx,%eax
+  801e06:	89 45 08             	mov    %eax,0x8(%ebp)
+	if(size > USER_HEAP_MAX-USER_HEAP_START) return NULL;
+  801e09:	81 7d 08 00 00 00 20 	cmpl   $0x20000000,0x8(%ebp)
+  801e10:	76 0a                	jbe    801e1c <malloc+0x74>
+  801e12:	b8 00 00 00 00       	mov    $0x0,%eax
+  801e17:	e9 d4 01 00 00       	jmp    801ff0 <malloc+0x248>
 	uint32 cur, mx = UMAXXING;
   801e1c:	c7 45 f0 00 00 00 a0 	movl   $0xa0000000,-0x10(%ebp)
 	for(cur = UFirstGap; cur != UMAXXING; cur = unext[cur])
@@ -4369,8 +4369,8 @@ void* malloc(uint32 size)
   801e68:	89 45 f0             	mov    %eax,-0x10(%ebp)
 	//panic("malloc() is not implemented yet...!!");
 	if(size+META_DATA_SIZE <= DYN_ALLOC_MAX_BLOCK_SIZE) return alloc_block(size);
-	if(size > USER_HEAP_MAX-USER_HEAP_START) return NULL;
 	size = ROUNDUP(size, PAGE_SIZE);
+	if(size > USER_HEAP_MAX-USER_HEAP_START) return NULL;
 	uint32 cur, mx = UMAXXING;
 	for(cur = UFirstGap; cur != UMAXXING; cur = unext[cur])
   801e6b:	8b 45 f4             	mov    -0xc(%ebp),%eax
@@ -4913,9 +4913,9 @@ void sfree(void* virtual_address)
 	//Comment the following line
 	panic("sfree() is not implemented yet...!!");
   802361:	83 ec 04             	sub    $0x4,%esp
-  802364:	68 68 3f 80 00       	push   $0x803f68
+  802364:	68 c8 3f 80 00       	push   $0x803fc8
   802369:	68 0f 01 00 00       	push   $0x10f
-  80236e:	68 8c 3f 80 00       	push   $0x803f8c
+  80236e:	68 ec 3f 80 00       	push   $0x803fec
   802373:	e8 70 e6 ff ff       	call   8009e8 <_panic>
 
 00802378 <syscall>:
@@ -5879,9 +5879,9 @@ void* sys_sbrk(int numOfPages)
   802899:	83 ec 08             	sub    $0x8,%esp
 	panic("not implemented");
   80289c:	83 ec 04             	sub    $0x4,%esp
-  80289f:	68 98 3f 80 00       	push   $0x803f98
+  80289f:	68 f8 3f 80 00       	push   $0x803ff8
   8028a4:	68 0a 01 00 00       	push   $0x10a
-  8028a9:	68 a8 3f 80 00       	push   $0x803fa8
+  8028a9:	68 08 40 80 00       	push   $0x804008
   8028ae:	e8 35 e1 ff ff       	call   8009e8 <_panic>
 
 008028b3 <sys_free_user_mem>:
@@ -5994,7 +5994,7 @@ void PrintFreeBlockLists()
   802955:	83 ec 04             	sub    $0x4,%esp
   802958:	50                   	push   %eax
   802959:	ff 75 f4             	pushl  -0xc(%ebp)
-  80295c:	68 b8 3f 80 00       	push   $0x803fb8
+  80295c:	68 18 40 80 00       	push   $0x804018
   802961:	e8 50 e3 ff ff       	call   800cb6 <cprintf>
   802966:	83 c4 10             	add    $0x10,%esp
 //====================================
@@ -6172,9 +6172,9 @@ void *alloc_block(uint32 requiredSize)
   802a82:	83 7d cc 00          	cmpl   $0x0,-0x34(%ebp)
   802a86:	75 14                	jne    802a9c <alloc_block+0xf7>
   802a88:	83 ec 04             	sub    $0x4,%esp
-  802a8b:	68 c8 3f 80 00       	push   $0x803fc8
+  802a8b:	68 28 40 80 00       	push   $0x804028
   802a90:	6a 5a                	push   $0x5a
-  802a92:	68 eb 3f 80 00       	push   $0x803feb
+  802a92:	68 4b 40 80 00       	push   $0x80404b
   802a97:	e8 4c df ff ff       	call   8009e8 <_panic>
   802a9c:	8b 15 10 51 80 00    	mov    0x805110,%edx
   802aa2:	8b 45 cc             	mov    -0x34(%ebp),%eax
@@ -6200,9 +6200,9 @@ void *alloc_block(uint32 requiredSize)
   802ae4:	83 7d d4 00          	cmpl   $0x0,-0x2c(%ebp)
   802ae8:	75 14                	jne    802afe <alloc_block+0x159>
   802aea:	83 ec 04             	sub    $0x4,%esp
-  802aed:	68 c8 3f 80 00       	push   $0x803fc8
+  802aed:	68 28 40 80 00       	push   $0x804028
   802af2:	6a 5b                	push   $0x5b
-  802af4:	68 eb 3f 80 00       	push   $0x803feb
+  802af4:	68 4b 40 80 00       	push   $0x80404b
   802af9:	e8 ea de ff ff       	call   8009e8 <_panic>
   802afe:	8b 15 10 51 80 00    	mov    0x805110,%edx
   802b04:	8b 45 d4             	mov    -0x2c(%ebp),%eax
@@ -6241,9 +6241,9 @@ void *alloc_block(uint32 requiredSize)
   802b62:	83 7d c8 00          	cmpl   $0x0,-0x38(%ebp)
   802b66:	75 14                	jne    802b7c <alloc_block+0x1d7>
   802b68:	83 ec 04             	sub    $0x4,%esp
-  802b6b:	68 03 40 80 00       	push   $0x804003
+  802b6b:	68 63 40 80 00       	push   $0x804063
   802b70:	6a 62                	push   $0x62
-  802b72:	68 eb 3f 80 00       	push   $0x803feb
+  802b72:	68 4b 40 80 00       	push   $0x80404b
   802b77:	e8 6c de ff ff       	call   8009e8 <_panic>
   802b7c:	8b 45 c8             	mov    -0x38(%ebp),%eax
   802b7f:	8b 40 02             	mov    0x2(%eax),%eax
@@ -6324,9 +6324,9 @@ void *alloc_block(uint32 requiredSize)
   802c4e:	83 7d c0 00          	cmpl   $0x0,-0x40(%ebp)
   802c52:	75 14                	jne    802c68 <alloc_block+0x2c3>
   802c54:	83 ec 04             	sub    $0x4,%esp
-  802c57:	68 c8 3f 80 00       	push   $0x803fc8
+  802c57:	68 28 40 80 00       	push   $0x804028
   802c5c:	6a 69                	push   $0x69
-  802c5e:	68 eb 3f 80 00       	push   $0x803feb
+  802c5e:	68 4b 40 80 00       	push   $0x80404b
   802c63:	e8 80 dd ff ff       	call   8009e8 <_panic>
   802c68:	8b 45 ec             	mov    -0x14(%ebp),%eax
   802c6b:	48                   	dec    %eax
@@ -6375,9 +6375,9 @@ void *alloc_block(uint32 requiredSize)
   802ce6:	83 7d c8 00          	cmpl   $0x0,-0x38(%ebp)
   802cea:	75 14                	jne    802d00 <alloc_block+0x35b>
   802cec:	83 ec 04             	sub    $0x4,%esp
-  802cef:	68 c8 3f 80 00       	push   $0x803fc8
+  802cef:	68 28 40 80 00       	push   $0x804028
   802cf4:	6a 6a                	push   $0x6a
-  802cf6:	68 eb 3f 80 00       	push   $0x803feb
+  802cf6:	68 4b 40 80 00       	push   $0x80404b
   802cfb:	e8 e8 dc ff ff       	call   8009e8 <_panic>
   802d00:	8b 45 ec             	mov    -0x14(%ebp),%eax
   802d03:	48                   	dec    %eax
@@ -6448,9 +6448,9 @@ void *alloc_block(uint32 requiredSize)
   802d9d:	83 7d bc 00          	cmpl   $0x0,-0x44(%ebp)
   802da1:	75 14                	jne    802db7 <alloc_block+0x412>
   802da3:	83 ec 04             	sub    $0x4,%esp
-  802da6:	68 03 40 80 00       	push   $0x804003
+  802da6:	68 63 40 80 00       	push   $0x804063
   802dab:	6a 6e                	push   $0x6e
-  802dad:	68 eb 3f 80 00       	push   $0x803feb
+  802dad:	68 4b 40 80 00       	push   $0x80404b
   802db2:	e8 31 dc ff ff       	call   8009e8 <_panic>
   802db7:	8b 45 bc             	mov    -0x44(%ebp),%eax
   802dba:	8b 40 02             	mov    0x2(%eax),%eax
@@ -6567,9 +6567,9 @@ void free_block(void *va)
   802eca:	83 7d e4 00          	cmpl   $0x0,-0x1c(%ebp)
   802ece:	75 17                	jne    802ee7 <free_block+0x8c>
   802ed0:	83 ec 04             	sub    $0x4,%esp
-  802ed3:	68 03 40 80 00       	push   $0x804003
+  802ed3:	68 63 40 80 00       	push   $0x804063
   802ed8:	68 83 00 00 00       	push   $0x83
-  802edd:	68 eb 3f 80 00       	push   $0x803feb
+  802edd:	68 4b 40 80 00       	push   $0x80404b
   802ee2:	e8 01 db ff ff       	call   8009e8 <_panic>
   802ee7:	8b 45 e4             	mov    -0x1c(%ebp),%eax
   802eea:	8b 40 02             	mov    0x2(%eax),%eax
@@ -6673,9 +6673,9 @@ void free_block(void *va)
   802fc8:	83 7d f0 00          	cmpl   $0x0,-0x10(%ebp)
   802fcc:	75 17                	jne    802fe5 <free_block+0x18a>
   802fce:	83 ec 04             	sub    $0x4,%esp
-  802fd1:	68 c8 3f 80 00       	push   $0x803fc8
+  802fd1:	68 28 40 80 00       	push   $0x804028
   802fd6:	68 8d 00 00 00       	push   $0x8d
-  802fdb:	68 eb 3f 80 00       	push   $0x803feb
+  802fdb:	68 4b 40 80 00       	push   $0x80404b
   802fe0:	e8 03 da ff ff       	call   8009e8 <_panic>
   802fe5:	8b 45 f0             	mov    -0x10(%ebp),%eax
   802fe8:	8a 00                	mov    (%eax),%al
@@ -6744,651 +6744,678 @@ void *realloc_block(void* va, uint32 newSize)
 	//Your code is here
 	//Comment the following line
 	//panic("realloc_block() Not implemented yet");
+	if(va==NULL) return alloc_block(newSize);
+  803080:	83 7d 08 00          	cmpl   $0x0,0x8(%ebp)
+  803084:	75 13                	jne    803099 <realloc_block+0x1f>
+  803086:	83 ec 0c             	sub    $0xc,%esp
+  803089:	ff 75 0c             	pushl  0xc(%ebp)
+  80308c:	e8 14 f9 ff ff       	call   8029a5 <alloc_block>
+  803091:	83 c4 10             	add    $0x10,%esp
+  803094:	e9 a7 03 00 00       	jmp    803440 <realloc_block+0x3c6>
+	if(newSize==0){
+  803099:	83 7d 0c 00          	cmpl   $0x0,0xc(%ebp)
+  80309d:	75 18                	jne    8030b7 <realloc_block+0x3d>
+		free_block(va);
+  80309f:	83 ec 0c             	sub    $0xc,%esp
+  8030a2:	ff 75 08             	pushl  0x8(%ebp)
+  8030a5:	e8 b1 fd ff ff       	call   802e5b <free_block>
+  8030aa:	83 c4 10             	add    $0x10,%esp
+		return NULL;
+  8030ad:	b8 00 00 00 00       	mov    $0x0,%eax
+  8030b2:	e9 89 03 00 00       	jmp    803440 <realloc_block+0x3c6>
+	}
 	uint32 address = (uint32) va - META_DATA_SIZE;
-  803080:	8b 45 08             	mov    0x8(%ebp),%eax
-  803083:	83 e8 0a             	sub    $0xa,%eax
-  803086:	89 45 e4             	mov    %eax,-0x1c(%ebp)
+  8030b7:	8b 45 08             	mov    0x8(%ebp),%eax
+  8030ba:	83 e8 0a             	sub    $0xa,%eax
+  8030bd:	89 45 e4             	mov    %eax,-0x1c(%ebp)
 	struct BlockMetaData *cur =(struct BlockMetaData*) address;
-  803089:	8b 45 e4             	mov    -0x1c(%ebp),%eax
-  80308c:	89 45 e0             	mov    %eax,-0x20(%ebp)
+  8030c0:	8b 45 e4             	mov    -0x1c(%ebp),%eax
+  8030c3:	89 45 e0             	mov    %eax,-0x20(%ebp)
 	uint32 real_size= newSize+META_DATA_SIZE;
-  80308f:	8b 45 0c             	mov    0xc(%ebp),%eax
-  803092:	83 c0 0a             	add    $0xa,%eax
-  803095:	89 45 dc             	mov    %eax,-0x24(%ebp)
-	int needed_level;
+  8030c6:	8b 45 0c             	mov    0xc(%ebp),%eax
+  8030c9:	83 c0 0a             	add    $0xa,%eax
+  8030cc:	89 45 dc             	mov    %eax,-0x24(%ebp)
+	int needed_level=-1;
+  8030cf:	c7 45 f4 ff ff ff ff 	movl   $0xffffffff,-0xc(%ebp)
 	for(int i=BUDDY_LOWER_LEVEL;i<=BUDDY_UPPER_LEVEL;i++){
-  803098:	c7 45 f0 04 00 00 00 	movl   $0x4,-0x10(%ebp)
-  80309f:	eb 1e                	jmp    8030bf <realloc_block+0x45>
+  8030d6:	c7 45 f0 04 00 00 00 	movl   $0x4,-0x10(%ebp)
+  8030dd:	eb 1e                	jmp    8030fd <realloc_block+0x83>
 		if(BLOCK_SIZE(i)>=real_size){
-  8030a1:	8b 45 f0             	mov    -0x10(%ebp),%eax
-  8030a4:	ba 01 00 00 00       	mov    $0x1,%edx
-  8030a9:	88 c1                	mov    %al,%cl
-  8030ab:	d3 e2                	shl    %cl,%edx
-  8030ad:	89 d0                	mov    %edx,%eax
-  8030af:	3b 45 dc             	cmp    -0x24(%ebp),%eax
-  8030b2:	72 08                	jb     8030bc <realloc_block+0x42>
+  8030df:	8b 45 f0             	mov    -0x10(%ebp),%eax
+  8030e2:	ba 01 00 00 00       	mov    $0x1,%edx
+  8030e7:	88 c1                	mov    %al,%cl
+  8030e9:	d3 e2                	shl    %cl,%edx
+  8030eb:	89 d0                	mov    %edx,%eax
+  8030ed:	3b 45 dc             	cmp    -0x24(%ebp),%eax
+  8030f0:	72 08                	jb     8030fa <realloc_block+0x80>
 			needed_level=i;
-  8030b4:	8b 45 f0             	mov    -0x10(%ebp),%eax
-  8030b7:	89 45 f4             	mov    %eax,-0xc(%ebp)
+  8030f2:	8b 45 f0             	mov    -0x10(%ebp),%eax
+  8030f5:	89 45 f4             	mov    %eax,-0xc(%ebp)
 			break;
-  8030ba:	eb 09                	jmp    8030c5 <realloc_block+0x4b>
-	//panic("realloc_block() Not implemented yet");
+  8030f8:	eb 09                	jmp    803103 <realloc_block+0x89>
+	}
 	uint32 address = (uint32) va - META_DATA_SIZE;
 	struct BlockMetaData *cur =(struct BlockMetaData*) address;
 	uint32 real_size= newSize+META_DATA_SIZE;
-	int needed_level;
+	int needed_level=-1;
 	for(int i=BUDDY_LOWER_LEVEL;i<=BUDDY_UPPER_LEVEL;i++){
-  8030bc:	ff 45 f0             	incl   -0x10(%ebp)
-  8030bf:	83 7d f0 0b          	cmpl   $0xb,-0x10(%ebp)
-  8030c3:	7e dc                	jle    8030a1 <realloc_block+0x27>
+  8030fa:	ff 45 f0             	incl   -0x10(%ebp)
+  8030fd:	83 7d f0 0b          	cmpl   $0xb,-0x10(%ebp)
+  803101:	7e dc                	jle    8030df <realloc_block+0x65>
 		if(BLOCK_SIZE(i)>=real_size){
 			needed_level=i;
 			break;
 		}
 	}
+	if(needed_level==-1) return NULL;
+  803103:	83 7d f4 ff          	cmpl   $0xffffffff,-0xc(%ebp)
+  803107:	75 0a                	jne    803113 <realloc_block+0x99>
+  803109:	b8 00 00 00 00       	mov    $0x0,%eax
+  80310e:	e9 2d 03 00 00       	jmp    803440 <realloc_block+0x3c6>
 	if(needed_level<=cur->level){
-  8030c5:	8b 45 e0             	mov    -0x20(%ebp),%eax
-  8030c8:	8a 00                	mov    (%eax),%al
-  8030ca:	0f b6 c0             	movzbl %al,%eax
-  8030cd:	3b 45 f4             	cmp    -0xc(%ebp),%eax
-  8030d0:	0f 8c 0b 01 00 00    	jl     8031e1 <realloc_block+0x167>
+  803113:	8b 45 e0             	mov    -0x20(%ebp),%eax
+  803116:	8a 00                	mov    (%eax),%al
+  803118:	0f b6 c0             	movzbl %al,%eax
+  80311b:	3b 45 f4             	cmp    -0xc(%ebp),%eax
+  80311e:	0f 8c 0b 01 00 00    	jl     80322f <realloc_block+0x1b5>
 		while(cur->level>needed_level){
-  8030d6:	e9 ed 00 00 00       	jmp    8031c8 <realloc_block+0x14e>
-			uint32 baddress= (address^BLOCK_SIZE(((cur->level)-1)));
-  8030db:	8b 45 e0             	mov    -0x20(%ebp),%eax
-  8030de:	8a 00                	mov    (%eax),%al
-  8030e0:	0f b6 c0             	movzbl %al,%eax
-  8030e3:	48                   	dec    %eax
-  8030e4:	ba 01 00 00 00       	mov    $0x1,%edx
-  8030e9:	88 c1                	mov    %al,%cl
-  8030eb:	d3 e2                	shl    %cl,%edx
-  8030ed:	89 d0                	mov    %edx,%eax
-  8030ef:	33 45 e4             	xor    -0x1c(%ebp),%eax
-  8030f2:	89 45 d8             	mov    %eax,-0x28(%ebp)
+  803124:	e9 ed 00 00 00       	jmp    803216 <realloc_block+0x19c>
+			uint32 baddress= (address^BLOCK_SIZE((cur->level-1)));
+  803129:	8b 45 e0             	mov    -0x20(%ebp),%eax
+  80312c:	8a 00                	mov    (%eax),%al
+  80312e:	0f b6 c0             	movzbl %al,%eax
+  803131:	48                   	dec    %eax
+  803132:	ba 01 00 00 00       	mov    $0x1,%edx
+  803137:	88 c1                	mov    %al,%cl
+  803139:	d3 e2                	shl    %cl,%edx
+  80313b:	89 d0                	mov    %edx,%eax
+  80313d:	33 45 e4             	xor    -0x1c(%ebp),%eax
+  803140:	89 45 d8             	mov    %eax,-0x28(%ebp)
 			struct BlockMetaData *buddy=(struct BlockMetaData *)baddress;
-  8030f5:	8b 45 d8             	mov    -0x28(%ebp),%eax
-  8030f8:	89 45 d4             	mov    %eax,-0x2c(%ebp)
+  803143:	8b 45 d8             	mov    -0x28(%ebp),%eax
+  803146:	89 45 d4             	mov    %eax,-0x2c(%ebp)
 			cur->level--;
-  8030fb:	8b 45 e0             	mov    -0x20(%ebp),%eax
-  8030fe:	8a 00                	mov    (%eax),%al
-  803100:	8d 50 ff             	lea    -0x1(%eax),%edx
-  803103:	8b 45 e0             	mov    -0x20(%ebp),%eax
-  803106:	88 10                	mov    %dl,(%eax)
+  803149:	8b 45 e0             	mov    -0x20(%ebp),%eax
+  80314c:	8a 00                	mov    (%eax),%al
+  80314e:	8d 50 ff             	lea    -0x1(%eax),%edx
+  803151:	8b 45 e0             	mov    -0x20(%ebp),%eax
+  803154:	88 10                	mov    %dl,(%eax)
 			buddy->level=cur->level;
-  803108:	8b 45 e0             	mov    -0x20(%ebp),%eax
-  80310b:	8a 10                	mov    (%eax),%dl
-  80310d:	8b 45 d4             	mov    -0x2c(%ebp),%eax
-  803110:	88 10                	mov    %dl,(%eax)
+  803156:	8b 45 e0             	mov    -0x20(%ebp),%eax
+  803159:	8a 10                	mov    (%eax),%dl
+  80315b:	8b 45 d4             	mov    -0x2c(%ebp),%eax
+  80315e:	88 10                	mov    %dl,(%eax)
 			buddy->is_free=1;
-  803112:	8b 45 d4             	mov    -0x2c(%ebp),%eax
-  803115:	c6 40 01 01          	movb   $0x1,0x1(%eax)
+  803160:	8b 45 d4             	mov    -0x2c(%ebp),%eax
+  803163:	c6 40 01 01          	movb   $0x1,0x1(%eax)
 			LIST_INSERT_HEAD(&freeBlockLists[buddy->level],buddy);
-  803119:	83 7d d4 00          	cmpl   $0x0,-0x2c(%ebp)
-  80311d:	75 17                	jne    803136 <realloc_block+0xbc>
-  80311f:	83 ec 04             	sub    $0x4,%esp
-  803122:	68 c8 3f 80 00       	push   $0x803fc8
-  803127:	68 ae 00 00 00       	push   $0xae
-  80312c:	68 eb 3f 80 00       	push   $0x803feb
-  803131:	e8 b2 d8 ff ff       	call   8009e8 <_panic>
-  803136:	8b 45 d4             	mov    -0x2c(%ebp),%eax
-  803139:	8a 00                	mov    (%eax),%al
-  80313b:	0f b6 c0             	movzbl %al,%eax
-  80313e:	c1 e0 04             	shl    $0x4,%eax
-  803141:	05 60 50 80 00       	add    $0x805060,%eax
-  803146:	8b 10                	mov    (%eax),%edx
-  803148:	8b 45 d4             	mov    -0x2c(%ebp),%eax
-  80314b:	89 50 02             	mov    %edx,0x2(%eax)
-  80314e:	8b 45 d4             	mov    -0x2c(%ebp),%eax
-  803151:	8b 40 02             	mov    0x2(%eax),%eax
-  803154:	85 c0                	test   %eax,%eax
-  803156:	74 1a                	je     803172 <realloc_block+0xf8>
-  803158:	8b 45 d4             	mov    -0x2c(%ebp),%eax
-  80315b:	8a 00                	mov    (%eax),%al
-  80315d:	0f b6 c0             	movzbl %al,%eax
-  803160:	c1 e0 04             	shl    $0x4,%eax
-  803163:	05 60 50 80 00       	add    $0x805060,%eax
-  803168:	8b 00                	mov    (%eax),%eax
-  80316a:	8b 55 d4             	mov    -0x2c(%ebp),%edx
-  80316d:	89 50 06             	mov    %edx,0x6(%eax)
-  803170:	eb 16                	jmp    803188 <realloc_block+0x10e>
-  803172:	8b 45 d4             	mov    -0x2c(%ebp),%eax
-  803175:	8a 00                	mov    (%eax),%al
-  803177:	0f b6 c0             	movzbl %al,%eax
-  80317a:	c1 e0 04             	shl    $0x4,%eax
-  80317d:	8d 90 64 50 80 00    	lea    0x805064(%eax),%edx
-  803183:	8b 45 d4             	mov    -0x2c(%ebp),%eax
-  803186:	89 02                	mov    %eax,(%edx)
-  803188:	8b 45 d4             	mov    -0x2c(%ebp),%eax
-  80318b:	8a 00                	mov    (%eax),%al
-  80318d:	0f b6 c0             	movzbl %al,%eax
-  803190:	c1 e0 04             	shl    $0x4,%eax
-  803193:	8d 90 60 50 80 00    	lea    0x805060(%eax),%edx
-  803199:	8b 45 d4             	mov    -0x2c(%ebp),%eax
-  80319c:	89 02                	mov    %eax,(%edx)
-  80319e:	8b 45 d4             	mov    -0x2c(%ebp),%eax
-  8031a1:	c7 40 06 00 00 00 00 	movl   $0x0,0x6(%eax)
-  8031a8:	8b 45 d4             	mov    -0x2c(%ebp),%eax
-  8031ab:	8a 00                	mov    (%eax),%al
-  8031ad:	0f b6 c0             	movzbl %al,%eax
-  8031b0:	89 c2                	mov    %eax,%edx
-  8031b2:	c1 e2 04             	shl    $0x4,%edx
-  8031b5:	81 c2 6c 50 80 00    	add    $0x80506c,%edx
-  8031bb:	8b 12                	mov    (%edx),%edx
-  8031bd:	42                   	inc    %edx
-  8031be:	c1 e0 04             	shl    $0x4,%eax
-  8031c1:	05 6c 50 80 00       	add    $0x80506c,%eax
-  8031c6:	89 10                	mov    %edx,(%eax)
-			needed_level=i;
+  803167:	83 7d d4 00          	cmpl   $0x0,-0x2c(%ebp)
+  80316b:	75 17                	jne    803184 <realloc_block+0x10a>
+  80316d:	83 ec 04             	sub    $0x4,%esp
+  803170:	68 28 40 80 00       	push   $0x804028
+  803175:	68 b4 00 00 00       	push   $0xb4
+  80317a:	68 4b 40 80 00       	push   $0x80404b
+  80317f:	e8 64 d8 ff ff       	call   8009e8 <_panic>
+  803184:	8b 45 d4             	mov    -0x2c(%ebp),%eax
+  803187:	8a 00                	mov    (%eax),%al
+  803189:	0f b6 c0             	movzbl %al,%eax
+  80318c:	c1 e0 04             	shl    $0x4,%eax
+  80318f:	05 60 50 80 00       	add    $0x805060,%eax
+  803194:	8b 10                	mov    (%eax),%edx
+  803196:	8b 45 d4             	mov    -0x2c(%ebp),%eax
+  803199:	89 50 02             	mov    %edx,0x2(%eax)
+  80319c:	8b 45 d4             	mov    -0x2c(%ebp),%eax
+  80319f:	8b 40 02             	mov    0x2(%eax),%eax
+  8031a2:	85 c0                	test   %eax,%eax
+  8031a4:	74 1a                	je     8031c0 <realloc_block+0x146>
+  8031a6:	8b 45 d4             	mov    -0x2c(%ebp),%eax
+  8031a9:	8a 00                	mov    (%eax),%al
+  8031ab:	0f b6 c0             	movzbl %al,%eax
+  8031ae:	c1 e0 04             	shl    $0x4,%eax
+  8031b1:	05 60 50 80 00       	add    $0x805060,%eax
+  8031b6:	8b 00                	mov    (%eax),%eax
+  8031b8:	8b 55 d4             	mov    -0x2c(%ebp),%edx
+  8031bb:	89 50 06             	mov    %edx,0x6(%eax)
+  8031be:	eb 16                	jmp    8031d6 <realloc_block+0x15c>
+  8031c0:	8b 45 d4             	mov    -0x2c(%ebp),%eax
+  8031c3:	8a 00                	mov    (%eax),%al
+  8031c5:	0f b6 c0             	movzbl %al,%eax
+  8031c8:	c1 e0 04             	shl    $0x4,%eax
+  8031cb:	8d 90 64 50 80 00    	lea    0x805064(%eax),%edx
+  8031d1:	8b 45 d4             	mov    -0x2c(%ebp),%eax
+  8031d4:	89 02                	mov    %eax,(%edx)
+  8031d6:	8b 45 d4             	mov    -0x2c(%ebp),%eax
+  8031d9:	8a 00                	mov    (%eax),%al
+  8031db:	0f b6 c0             	movzbl %al,%eax
+  8031de:	c1 e0 04             	shl    $0x4,%eax
+  8031e1:	8d 90 60 50 80 00    	lea    0x805060(%eax),%edx
+  8031e7:	8b 45 d4             	mov    -0x2c(%ebp),%eax
+  8031ea:	89 02                	mov    %eax,(%edx)
+  8031ec:	8b 45 d4             	mov    -0x2c(%ebp),%eax
+  8031ef:	c7 40 06 00 00 00 00 	movl   $0x0,0x6(%eax)
+  8031f6:	8b 45 d4             	mov    -0x2c(%ebp),%eax
+  8031f9:	8a 00                	mov    (%eax),%al
+  8031fb:	0f b6 c0             	movzbl %al,%eax
+  8031fe:	89 c2                	mov    %eax,%edx
+  803200:	c1 e2 04             	shl    $0x4,%edx
+  803203:	81 c2 6c 50 80 00    	add    $0x80506c,%edx
+  803209:	8b 12                	mov    (%edx),%edx
+  80320b:	42                   	inc    %edx
+  80320c:	c1 e0 04             	shl    $0x4,%eax
+  80320f:	05 6c 50 80 00       	add    $0x80506c,%eax
+  803214:	89 10                	mov    %edx,(%eax)
 			break;
 		}
 	}
+	if(needed_level==-1) return NULL;
 	if(needed_level<=cur->level){
 		while(cur->level>needed_level){
-  8031c8:	8b 45 e0             	mov    -0x20(%ebp),%eax
-  8031cb:	8a 00                	mov    (%eax),%al
-  8031cd:	0f b6 c0             	movzbl %al,%eax
-  8031d0:	3b 45 f4             	cmp    -0xc(%ebp),%eax
-  8031d3:	0f 8f 02 ff ff ff    	jg     8030db <realloc_block+0x61>
+  803216:	8b 45 e0             	mov    -0x20(%ebp),%eax
+  803219:	8a 00                	mov    (%eax),%al
+  80321b:	0f b6 c0             	movzbl %al,%eax
+  80321e:	3b 45 f4             	cmp    -0xc(%ebp),%eax
+  803221:	0f 8f 02 ff ff ff    	jg     803129 <realloc_block+0xaf>
 			cur->level--;
 			buddy->level=cur->level;
 			buddy->is_free=1;
 			LIST_INSERT_HEAD(&freeBlockLists[buddy->level],buddy);
 		}
 		return va;
-  8031d9:	8b 45 08             	mov    0x8(%ebp),%eax
-  8031dc:	e9 11 02 00 00       	jmp    8033f2 <realloc_block+0x378>
+  803227:	8b 45 08             	mov    0x8(%ebp),%eax
+  80322a:	e9 11 02 00 00       	jmp    803440 <realloc_block+0x3c6>
 	}
 	uint32 check_address=address;
-  8031e1:	8b 45 e4             	mov    -0x1c(%ebp),%eax
-  8031e4:	89 45 ec             	mov    %eax,-0x14(%ebp)
+  80322f:	8b 45 e4             	mov    -0x1c(%ebp),%eax
+  803232:	89 45 ec             	mov    %eax,-0x14(%ebp)
 	int check_level=cur->level;
-  8031e7:	8b 45 e0             	mov    -0x20(%ebp),%eax
-  8031ea:	8a 00                	mov    (%eax),%al
-  8031ec:	0f b6 c0             	movzbl %al,%eax
-  8031ef:	89 45 e8             	mov    %eax,-0x18(%ebp)
+  803235:	8b 45 e0             	mov    -0x20(%ebp),%eax
+  803238:	8a 00                	mov    (%eax),%al
+  80323a:	0f b6 c0             	movzbl %al,%eax
+  80323d:	89 45 e8             	mov    %eax,-0x18(%ebp)
 	while(check_level<needed_level){
-  8031f2:	eb 42                	jmp    803236 <realloc_block+0x1bc>
+  803240:	eb 42                	jmp    803284 <realloc_block+0x20a>
 		uint32 buddy_address= (check_address^BLOCK_SIZE(check_level));
-  8031f4:	8b 45 e8             	mov    -0x18(%ebp),%eax
-  8031f7:	ba 01 00 00 00       	mov    $0x1,%edx
-  8031fc:	88 c1                	mov    %al,%cl
-  8031fe:	d3 e2                	shl    %cl,%edx
-  803200:	89 d0                	mov    %edx,%eax
-  803202:	33 45 ec             	xor    -0x14(%ebp),%eax
-  803205:	89 45 d0             	mov    %eax,-0x30(%ebp)
+  803242:	8b 45 e8             	mov    -0x18(%ebp),%eax
+  803245:	ba 01 00 00 00       	mov    $0x1,%edx
+  80324a:	88 c1                	mov    %al,%cl
+  80324c:	d3 e2                	shl    %cl,%edx
+  80324e:	89 d0                	mov    %edx,%eax
+  803250:	33 45 ec             	xor    -0x14(%ebp),%eax
+  803253:	89 45 d0             	mov    %eax,-0x30(%ebp)
 		struct BlockMetaData *buddy=(struct BlockMetaData *)buddy_address;
-  803208:	8b 45 d0             	mov    -0x30(%ebp),%eax
-  80320b:	89 45 cc             	mov    %eax,-0x34(%ebp)
+  803256:	8b 45 d0             	mov    -0x30(%ebp),%eax
+  803259:	89 45 cc             	mov    %eax,-0x34(%ebp)
 		if(buddy->is_free==1 && buddy->level==check_level){
-  80320e:	8b 45 cc             	mov    -0x34(%ebp),%eax
-  803211:	8a 40 01             	mov    0x1(%eax),%al
-  803214:	3c 01                	cmp    $0x1,%al
-  803216:	75 26                	jne    80323e <realloc_block+0x1c4>
-  803218:	8b 45 cc             	mov    -0x34(%ebp),%eax
-  80321b:	8a 00                	mov    (%eax),%al
-  80321d:	0f b6 c0             	movzbl %al,%eax
-  803220:	3b 45 e8             	cmp    -0x18(%ebp),%eax
-  803223:	75 19                	jne    80323e <realloc_block+0x1c4>
+  80325c:	8b 45 cc             	mov    -0x34(%ebp),%eax
+  80325f:	8a 40 01             	mov    0x1(%eax),%al
+  803262:	3c 01                	cmp    $0x1,%al
+  803264:	75 26                	jne    80328c <realloc_block+0x212>
+  803266:	8b 45 cc             	mov    -0x34(%ebp),%eax
+  803269:	8a 00                	mov    (%eax),%al
+  80326b:	0f b6 c0             	movzbl %al,%eax
+  80326e:	3b 45 e8             	cmp    -0x18(%ebp),%eax
+  803271:	75 19                	jne    80328c <realloc_block+0x212>
 			if(buddy_address<check_address) check_address=buddy_address;
-  803225:	8b 45 d0             	mov    -0x30(%ebp),%eax
-  803228:	3b 45 ec             	cmp    -0x14(%ebp),%eax
-  80322b:	73 06                	jae    803233 <realloc_block+0x1b9>
-  80322d:	8b 45 d0             	mov    -0x30(%ebp),%eax
-  803230:	89 45 ec             	mov    %eax,-0x14(%ebp)
+  803273:	8b 45 d0             	mov    -0x30(%ebp),%eax
+  803276:	3b 45 ec             	cmp    -0x14(%ebp),%eax
+  803279:	73 06                	jae    803281 <realloc_block+0x207>
+  80327b:	8b 45 d0             	mov    -0x30(%ebp),%eax
+  80327e:	89 45 ec             	mov    %eax,-0x14(%ebp)
 			check_level++;
-  803233:	ff 45 e8             	incl   -0x18(%ebp)
+  803281:	ff 45 e8             	incl   -0x18(%ebp)
 		}
 		return va;
 	}
 	uint32 check_address=address;
 	int check_level=cur->level;
 	while(check_level<needed_level){
-  803236:	8b 45 e8             	mov    -0x18(%ebp),%eax
-  803239:	3b 45 f4             	cmp    -0xc(%ebp),%eax
-  80323c:	7c b6                	jl     8031f4 <realloc_block+0x17a>
+  803284:	8b 45 e8             	mov    -0x18(%ebp),%eax
+  803287:	3b 45 f4             	cmp    -0xc(%ebp),%eax
+  80328a:	7c b6                	jl     803242 <realloc_block+0x1c8>
 			check_level++;
 		}
 		else break;
 
 	}
 	if(check_level==needed_level){
-  80323e:	8b 45 e8             	mov    -0x18(%ebp),%eax
-  803241:	3b 45 f4             	cmp    -0xc(%ebp),%eax
-  803244:	0f 85 56 01 00 00    	jne    8033a0 <realloc_block+0x326>
+  80328c:	8b 45 e8             	mov    -0x18(%ebp),%eax
+  80328f:	3b 45 f4             	cmp    -0xc(%ebp),%eax
+  803292:	0f 85 56 01 00 00    	jne    8033ee <realloc_block+0x374>
 		check_address=address;
-  80324a:	8b 45 e4             	mov    -0x1c(%ebp),%eax
-  80324d:	89 45 ec             	mov    %eax,-0x14(%ebp)
+  803298:	8b 45 e4             	mov    -0x1c(%ebp),%eax
+  80329b:	89 45 ec             	mov    %eax,-0x14(%ebp)
 		check_level=cur->level;
-  803250:	8b 45 e0             	mov    -0x20(%ebp),%eax
-  803253:	8a 00                	mov    (%eax),%al
-  803255:	0f b6 c0             	movzbl %al,%eax
-  803258:	89 45 e8             	mov    %eax,-0x18(%ebp)
+  80329e:	8b 45 e0             	mov    -0x20(%ebp),%eax
+  8032a1:	8a 00                	mov    (%eax),%al
+  8032a3:	0f b6 c0             	movzbl %al,%eax
+  8032a6:	89 45 e8             	mov    %eax,-0x18(%ebp)
 		while(check_level<needed_level){
-  80325b:	e9 e4 00 00 00       	jmp    803344 <realloc_block+0x2ca>
+  8032a9:	e9 e4 00 00 00       	jmp    803392 <realloc_block+0x318>
 			uint32 buddy_address= (check_address^BLOCK_SIZE(check_level));
-  803260:	8b 45 e8             	mov    -0x18(%ebp),%eax
-  803263:	ba 01 00 00 00       	mov    $0x1,%edx
-  803268:	88 c1                	mov    %al,%cl
-  80326a:	d3 e2                	shl    %cl,%edx
-  80326c:	89 d0                	mov    %edx,%eax
-  80326e:	33 45 ec             	xor    -0x14(%ebp),%eax
-  803271:	89 45 c8             	mov    %eax,-0x38(%ebp)
+  8032ae:	8b 45 e8             	mov    -0x18(%ebp),%eax
+  8032b1:	ba 01 00 00 00       	mov    $0x1,%edx
+  8032b6:	88 c1                	mov    %al,%cl
+  8032b8:	d3 e2                	shl    %cl,%edx
+  8032ba:	89 d0                	mov    %edx,%eax
+  8032bc:	33 45 ec             	xor    -0x14(%ebp),%eax
+  8032bf:	89 45 c8             	mov    %eax,-0x38(%ebp)
 			struct BlockMetaData *buddy=(struct BlockMetaData *)buddy_address;
-  803274:	8b 45 c8             	mov    -0x38(%ebp),%eax
-  803277:	89 45 c4             	mov    %eax,-0x3c(%ebp)
+  8032c2:	8b 45 c8             	mov    -0x38(%ebp),%eax
+  8032c5:	89 45 c4             	mov    %eax,-0x3c(%ebp)
 			LIST_REMOVE(&freeBlockLists[buddy->level], buddy);
-  80327a:	83 7d c4 00          	cmpl   $0x0,-0x3c(%ebp)
-  80327e:	75 17                	jne    803297 <realloc_block+0x21d>
-  803280:	83 ec 04             	sub    $0x4,%esp
-  803283:	68 03 40 80 00       	push   $0x804003
-  803288:	68 c4 00 00 00       	push   $0xc4
-  80328d:	68 eb 3f 80 00       	push   $0x803feb
-  803292:	e8 51 d7 ff ff       	call   8009e8 <_panic>
-  803297:	8b 45 c4             	mov    -0x3c(%ebp),%eax
-  80329a:	8b 40 02             	mov    0x2(%eax),%eax
-  80329d:	85 c0                	test   %eax,%eax
-  80329f:	74 11                	je     8032b2 <realloc_block+0x238>
-  8032a1:	8b 45 c4             	mov    -0x3c(%ebp),%eax
-  8032a4:	8b 40 02             	mov    0x2(%eax),%eax
-  8032a7:	8b 55 c4             	mov    -0x3c(%ebp),%edx
-  8032aa:	8b 52 06             	mov    0x6(%edx),%edx
-  8032ad:	89 50 06             	mov    %edx,0x6(%eax)
-  8032b0:	eb 19                	jmp    8032cb <realloc_block+0x251>
-  8032b2:	8b 45 c4             	mov    -0x3c(%ebp),%eax
-  8032b5:	8a 00                	mov    (%eax),%al
-  8032b7:	0f b6 d0             	movzbl %al,%edx
-  8032ba:	8b 45 c4             	mov    -0x3c(%ebp),%eax
-  8032bd:	8b 40 06             	mov    0x6(%eax),%eax
-  8032c0:	c1 e2 04             	shl    $0x4,%edx
-  8032c3:	81 c2 64 50 80 00    	add    $0x805064,%edx
-  8032c9:	89 02                	mov    %eax,(%edx)
-  8032cb:	8b 45 c4             	mov    -0x3c(%ebp),%eax
-  8032ce:	8b 40 06             	mov    0x6(%eax),%eax
-  8032d1:	85 c0                	test   %eax,%eax
-  8032d3:	74 11                	je     8032e6 <realloc_block+0x26c>
-  8032d5:	8b 45 c4             	mov    -0x3c(%ebp),%eax
-  8032d8:	8b 40 06             	mov    0x6(%eax),%eax
-  8032db:	8b 55 c4             	mov    -0x3c(%ebp),%edx
-  8032de:	8b 52 02             	mov    0x2(%edx),%edx
-  8032e1:	89 50 02             	mov    %edx,0x2(%eax)
-  8032e4:	eb 19                	jmp    8032ff <realloc_block+0x285>
-  8032e6:	8b 45 c4             	mov    -0x3c(%ebp),%eax
-  8032e9:	8a 00                	mov    (%eax),%al
-  8032eb:	0f b6 d0             	movzbl %al,%edx
-  8032ee:	8b 45 c4             	mov    -0x3c(%ebp),%eax
-  8032f1:	8b 40 02             	mov    0x2(%eax),%eax
-  8032f4:	c1 e2 04             	shl    $0x4,%edx
-  8032f7:	81 c2 60 50 80 00    	add    $0x805060,%edx
-  8032fd:	89 02                	mov    %eax,(%edx)
-  8032ff:	8b 45 c4             	mov    -0x3c(%ebp),%eax
-  803302:	c7 40 02 00 00 00 00 	movl   $0x0,0x2(%eax)
-  803309:	8b 45 c4             	mov    -0x3c(%ebp),%eax
-  80330c:	c7 40 06 00 00 00 00 	movl   $0x0,0x6(%eax)
-  803313:	8b 45 c4             	mov    -0x3c(%ebp),%eax
-  803316:	8a 00                	mov    (%eax),%al
-  803318:	0f b6 c0             	movzbl %al,%eax
-  80331b:	89 c2                	mov    %eax,%edx
-  80331d:	c1 e2 04             	shl    $0x4,%edx
-  803320:	81 c2 6c 50 80 00    	add    $0x80506c,%edx
-  803326:	8b 12                	mov    (%edx),%edx
-  803328:	4a                   	dec    %edx
-  803329:	c1 e0 04             	shl    $0x4,%eax
-  80332c:	05 6c 50 80 00       	add    $0x80506c,%eax
-  803331:	89 10                	mov    %edx,(%eax)
+  8032c8:	83 7d c4 00          	cmpl   $0x0,-0x3c(%ebp)
+  8032cc:	75 17                	jne    8032e5 <realloc_block+0x26b>
+  8032ce:	83 ec 04             	sub    $0x4,%esp
+  8032d1:	68 63 40 80 00       	push   $0x804063
+  8032d6:	68 ca 00 00 00       	push   $0xca
+  8032db:	68 4b 40 80 00       	push   $0x80404b
+  8032e0:	e8 03 d7 ff ff       	call   8009e8 <_panic>
+  8032e5:	8b 45 c4             	mov    -0x3c(%ebp),%eax
+  8032e8:	8b 40 02             	mov    0x2(%eax),%eax
+  8032eb:	85 c0                	test   %eax,%eax
+  8032ed:	74 11                	je     803300 <realloc_block+0x286>
+  8032ef:	8b 45 c4             	mov    -0x3c(%ebp),%eax
+  8032f2:	8b 40 02             	mov    0x2(%eax),%eax
+  8032f5:	8b 55 c4             	mov    -0x3c(%ebp),%edx
+  8032f8:	8b 52 06             	mov    0x6(%edx),%edx
+  8032fb:	89 50 06             	mov    %edx,0x6(%eax)
+  8032fe:	eb 19                	jmp    803319 <realloc_block+0x29f>
+  803300:	8b 45 c4             	mov    -0x3c(%ebp),%eax
+  803303:	8a 00                	mov    (%eax),%al
+  803305:	0f b6 d0             	movzbl %al,%edx
+  803308:	8b 45 c4             	mov    -0x3c(%ebp),%eax
+  80330b:	8b 40 06             	mov    0x6(%eax),%eax
+  80330e:	c1 e2 04             	shl    $0x4,%edx
+  803311:	81 c2 64 50 80 00    	add    $0x805064,%edx
+  803317:	89 02                	mov    %eax,(%edx)
+  803319:	8b 45 c4             	mov    -0x3c(%ebp),%eax
+  80331c:	8b 40 06             	mov    0x6(%eax),%eax
+  80331f:	85 c0                	test   %eax,%eax
+  803321:	74 11                	je     803334 <realloc_block+0x2ba>
+  803323:	8b 45 c4             	mov    -0x3c(%ebp),%eax
+  803326:	8b 40 06             	mov    0x6(%eax),%eax
+  803329:	8b 55 c4             	mov    -0x3c(%ebp),%edx
+  80332c:	8b 52 02             	mov    0x2(%edx),%edx
+  80332f:	89 50 02             	mov    %edx,0x2(%eax)
+  803332:	eb 19                	jmp    80334d <realloc_block+0x2d3>
+  803334:	8b 45 c4             	mov    -0x3c(%ebp),%eax
+  803337:	8a 00                	mov    (%eax),%al
+  803339:	0f b6 d0             	movzbl %al,%edx
+  80333c:	8b 45 c4             	mov    -0x3c(%ebp),%eax
+  80333f:	8b 40 02             	mov    0x2(%eax),%eax
+  803342:	c1 e2 04             	shl    $0x4,%edx
+  803345:	81 c2 60 50 80 00    	add    $0x805060,%edx
+  80334b:	89 02                	mov    %eax,(%edx)
+  80334d:	8b 45 c4             	mov    -0x3c(%ebp),%eax
+  803350:	c7 40 02 00 00 00 00 	movl   $0x0,0x2(%eax)
+  803357:	8b 45 c4             	mov    -0x3c(%ebp),%eax
+  80335a:	c7 40 06 00 00 00 00 	movl   $0x0,0x6(%eax)
+  803361:	8b 45 c4             	mov    -0x3c(%ebp),%eax
+  803364:	8a 00                	mov    (%eax),%al
+  803366:	0f b6 c0             	movzbl %al,%eax
+  803369:	89 c2                	mov    %eax,%edx
+  80336b:	c1 e2 04             	shl    $0x4,%edx
+  80336e:	81 c2 6c 50 80 00    	add    $0x80506c,%edx
+  803374:	8b 12                	mov    (%edx),%edx
+  803376:	4a                   	dec    %edx
+  803377:	c1 e0 04             	shl    $0x4,%eax
+  80337a:	05 6c 50 80 00       	add    $0x80506c,%eax
+  80337f:	89 10                	mov    %edx,(%eax)
 			if(buddy_address<check_address) check_address=buddy_address;
-  803333:	8b 45 c8             	mov    -0x38(%ebp),%eax
-  803336:	3b 45 ec             	cmp    -0x14(%ebp),%eax
-  803339:	73 06                	jae    803341 <realloc_block+0x2c7>
-  80333b:	8b 45 c8             	mov    -0x38(%ebp),%eax
-  80333e:	89 45 ec             	mov    %eax,-0x14(%ebp)
+  803381:	8b 45 c8             	mov    -0x38(%ebp),%eax
+  803384:	3b 45 ec             	cmp    -0x14(%ebp),%eax
+  803387:	73 06                	jae    80338f <realloc_block+0x315>
+  803389:	8b 45 c8             	mov    -0x38(%ebp),%eax
+  80338c:	89 45 ec             	mov    %eax,-0x14(%ebp)
 			check_level++;
-  803341:	ff 45 e8             	incl   -0x18(%ebp)
+  80338f:	ff 45 e8             	incl   -0x18(%ebp)
 
 	}
 	if(check_level==needed_level){
 		check_address=address;
 		check_level=cur->level;
 		while(check_level<needed_level){
-  803344:	8b 45 e8             	mov    -0x18(%ebp),%eax
-  803347:	3b 45 f4             	cmp    -0xc(%ebp),%eax
-  80334a:	0f 8c 10 ff ff ff    	jl     803260 <realloc_block+0x1e6>
+  803392:	8b 45 e8             	mov    -0x18(%ebp),%eax
+  803395:	3b 45 f4             	cmp    -0xc(%ebp),%eax
+  803398:	0f 8c 10 ff ff ff    	jl     8032ae <realloc_block+0x234>
 			struct BlockMetaData *buddy=(struct BlockMetaData *)buddy_address;
 			LIST_REMOVE(&freeBlockLists[buddy->level], buddy);
 			if(buddy_address<check_address) check_address=buddy_address;
 			check_level++;
 		}
 		void *ret_address= (void *)(check_address+META_DATA_SIZE);
-  803350:	8b 45 ec             	mov    -0x14(%ebp),%eax
-  803353:	83 c0 0a             	add    $0xa,%eax
-  803356:	89 45 c0             	mov    %eax,-0x40(%ebp)
+  80339e:	8b 45 ec             	mov    -0x14(%ebp),%eax
+  8033a1:	83 c0 0a             	add    $0xa,%eax
+  8033a4:	89 45 c0             	mov    %eax,-0x40(%ebp)
 		if(va!=ret_address) memmove(ret_address,va,get_block_size(va)-META_DATA_SIZE);
-  803359:	8b 45 08             	mov    0x8(%ebp),%eax
-  80335c:	3b 45 c0             	cmp    -0x40(%ebp),%eax
-  80335f:	74 23                	je     803384 <realloc_block+0x30a>
-  803361:	83 ec 0c             	sub    $0xc,%esp
-  803364:	ff 75 08             	pushl  0x8(%ebp)
-  803367:	e8 09 f6 ff ff       	call   802975 <get_block_size>
-  80336c:	83 c4 10             	add    $0x10,%esp
-  80336f:	83 e8 0a             	sub    $0xa,%eax
-  803372:	83 ec 04             	sub    $0x4,%esp
-  803375:	50                   	push   %eax
-  803376:	ff 75 08             	pushl  0x8(%ebp)
-  803379:	ff 75 c0             	pushl  -0x40(%ebp)
-  80337c:	e8 17 e3 ff ff       	call   801698 <memmove>
-  803381:	83 c4 10             	add    $0x10,%esp
+  8033a7:	8b 45 08             	mov    0x8(%ebp),%eax
+  8033aa:	3b 45 c0             	cmp    -0x40(%ebp),%eax
+  8033ad:	74 23                	je     8033d2 <realloc_block+0x358>
+  8033af:	83 ec 0c             	sub    $0xc,%esp
+  8033b2:	ff 75 08             	pushl  0x8(%ebp)
+  8033b5:	e8 bb f5 ff ff       	call   802975 <get_block_size>
+  8033ba:	83 c4 10             	add    $0x10,%esp
+  8033bd:	83 e8 0a             	sub    $0xa,%eax
+  8033c0:	83 ec 04             	sub    $0x4,%esp
+  8033c3:	50                   	push   %eax
+  8033c4:	ff 75 08             	pushl  0x8(%ebp)
+  8033c7:	ff 75 c0             	pushl  -0x40(%ebp)
+  8033ca:	e8 c9 e2 ff ff       	call   801698 <memmove>
+  8033cf:	83 c4 10             	add    $0x10,%esp
 		struct BlockMetaData *final = (struct BlockMetaData *) check_address;
-  803384:	8b 45 ec             	mov    -0x14(%ebp),%eax
-  803387:	89 45 bc             	mov    %eax,-0x44(%ebp)
+  8033d2:	8b 45 ec             	mov    -0x14(%ebp),%eax
+  8033d5:	89 45 bc             	mov    %eax,-0x44(%ebp)
 		final->level=needed_level;
-  80338a:	8b 45 f4             	mov    -0xc(%ebp),%eax
-  80338d:	88 c2                	mov    %al,%dl
-  80338f:	8b 45 bc             	mov    -0x44(%ebp),%eax
-  803392:	88 10                	mov    %dl,(%eax)
+  8033d8:	8b 45 f4             	mov    -0xc(%ebp),%eax
+  8033db:	88 c2                	mov    %al,%dl
+  8033dd:	8b 45 bc             	mov    -0x44(%ebp),%eax
+  8033e0:	88 10                	mov    %dl,(%eax)
 		final->is_free=0;
-  803394:	8b 45 bc             	mov    -0x44(%ebp),%eax
-  803397:	c6 40 01 00          	movb   $0x0,0x1(%eax)
+  8033e2:	8b 45 bc             	mov    -0x44(%ebp),%eax
+  8033e5:	c6 40 01 00          	movb   $0x0,0x1(%eax)
 		return ret_address;
-  80339b:	8b 45 c0             	mov    -0x40(%ebp),%eax
-  80339e:	eb 52                	jmp    8033f2 <realloc_block+0x378>
+  8033e9:	8b 45 c0             	mov    -0x40(%ebp),%eax
+  8033ec:	eb 52                	jmp    803440 <realloc_block+0x3c6>
 	}
 	void *ret_address=alloc_block(newSize);
-  8033a0:	83 ec 0c             	sub    $0xc,%esp
-  8033a3:	ff 75 0c             	pushl  0xc(%ebp)
-  8033a6:	e8 fa f5 ff ff       	call   8029a5 <alloc_block>
-  8033ab:	83 c4 10             	add    $0x10,%esp
-  8033ae:	89 45 b8             	mov    %eax,-0x48(%ebp)
+  8033ee:	83 ec 0c             	sub    $0xc,%esp
+  8033f1:	ff 75 0c             	pushl  0xc(%ebp)
+  8033f4:	e8 ac f5 ff ff       	call   8029a5 <alloc_block>
+  8033f9:	83 c4 10             	add    $0x10,%esp
+  8033fc:	89 45 b8             	mov    %eax,-0x48(%ebp)
 	if(ret_address!=NULL){
-  8033b1:	83 7d b8 00          	cmpl   $0x0,-0x48(%ebp)
-  8033b5:	74 36                	je     8033ed <realloc_block+0x373>
+  8033ff:	83 7d b8 00          	cmpl   $0x0,-0x48(%ebp)
+  803403:	74 36                	je     80343b <realloc_block+0x3c1>
 		memcpy(ret_address,va,get_block_size(va)-META_DATA_SIZE);
-  8033b7:	83 ec 0c             	sub    $0xc,%esp
-  8033ba:	ff 75 08             	pushl  0x8(%ebp)
-  8033bd:	e8 b3 f5 ff ff       	call   802975 <get_block_size>
-  8033c2:	83 c4 10             	add    $0x10,%esp
-  8033c5:	83 e8 0a             	sub    $0xa,%eax
-  8033c8:	83 ec 04             	sub    $0x4,%esp
-  8033cb:	50                   	push   %eax
-  8033cc:	ff 75 08             	pushl  0x8(%ebp)
-  8033cf:	ff 75 b8             	pushl  -0x48(%ebp)
-  8033d2:	e8 49 e2 ff ff       	call   801620 <memcpy>
-  8033d7:	83 c4 10             	add    $0x10,%esp
+  803405:	83 ec 0c             	sub    $0xc,%esp
+  803408:	ff 75 08             	pushl  0x8(%ebp)
+  80340b:	e8 65 f5 ff ff       	call   802975 <get_block_size>
+  803410:	83 c4 10             	add    $0x10,%esp
+  803413:	83 e8 0a             	sub    $0xa,%eax
+  803416:	83 ec 04             	sub    $0x4,%esp
+  803419:	50                   	push   %eax
+  80341a:	ff 75 08             	pushl  0x8(%ebp)
+  80341d:	ff 75 b8             	pushl  -0x48(%ebp)
+  803420:	e8 fb e1 ff ff       	call   801620 <memcpy>
+  803425:	83 c4 10             	add    $0x10,%esp
 		free_block(va);
-  8033da:	83 ec 0c             	sub    $0xc,%esp
-  8033dd:	ff 75 08             	pushl  0x8(%ebp)
-  8033e0:	e8 76 fa ff ff       	call   802e5b <free_block>
-  8033e5:	83 c4 10             	add    $0x10,%esp
+  803428:	83 ec 0c             	sub    $0xc,%esp
+  80342b:	ff 75 08             	pushl  0x8(%ebp)
+  80342e:	e8 28 fa ff ff       	call   802e5b <free_block>
+  803433:	83 c4 10             	add    $0x10,%esp
 		return ret_address;
-  8033e8:	8b 45 b8             	mov    -0x48(%ebp),%eax
-  8033eb:	eb 05                	jmp    8033f2 <realloc_block+0x378>
+  803436:	8b 45 b8             	mov    -0x48(%ebp),%eax
+  803439:	eb 05                	jmp    803440 <realloc_block+0x3c6>
 	}
 	return NULL;
-  8033ed:	b8 00 00 00 00       	mov    $0x0,%eax
+  80343b:	b8 00 00 00 00       	mov    $0x0,%eax
 
 }
-  8033f2:	c9                   	leave  
-  8033f3:	c3                   	ret    
+  803440:	c9                   	leave  
+  803441:	c3                   	ret    
+  803442:	66 90                	xchg   %ax,%ax
 
-008033f4 <__udivdi3>:
-  8033f4:	55                   	push   %ebp
-  8033f5:	57                   	push   %edi
-  8033f6:	56                   	push   %esi
-  8033f7:	53                   	push   %ebx
-  8033f8:	83 ec 1c             	sub    $0x1c,%esp
-  8033fb:	8b 5c 24 30          	mov    0x30(%esp),%ebx
-  8033ff:	8b 4c 24 34          	mov    0x34(%esp),%ecx
-  803403:	8b 7c 24 38          	mov    0x38(%esp),%edi
-  803407:	89 5c 24 08          	mov    %ebx,0x8(%esp)
-  80340b:	89 ca                	mov    %ecx,%edx
-  80340d:	89 f8                	mov    %edi,%eax
-  80340f:	8b 74 24 3c          	mov    0x3c(%esp),%esi
-  803413:	85 f6                	test   %esi,%esi
-  803415:	75 2d                	jne    803444 <__udivdi3+0x50>
-  803417:	39 cf                	cmp    %ecx,%edi
-  803419:	77 65                	ja     803480 <__udivdi3+0x8c>
-  80341b:	89 fd                	mov    %edi,%ebp
-  80341d:	85 ff                	test   %edi,%edi
-  80341f:	75 0b                	jne    80342c <__udivdi3+0x38>
-  803421:	b8 01 00 00 00       	mov    $0x1,%eax
-  803426:	31 d2                	xor    %edx,%edx
-  803428:	f7 f7                	div    %edi
-  80342a:	89 c5                	mov    %eax,%ebp
-  80342c:	31 d2                	xor    %edx,%edx
-  80342e:	89 c8                	mov    %ecx,%eax
-  803430:	f7 f5                	div    %ebp
-  803432:	89 c1                	mov    %eax,%ecx
-  803434:	89 d8                	mov    %ebx,%eax
-  803436:	f7 f5                	div    %ebp
-  803438:	89 cf                	mov    %ecx,%edi
-  80343a:	89 fa                	mov    %edi,%edx
-  80343c:	83 c4 1c             	add    $0x1c,%esp
-  80343f:	5b                   	pop    %ebx
-  803440:	5e                   	pop    %esi
-  803441:	5f                   	pop    %edi
-  803442:	5d                   	pop    %ebp
-  803443:	c3                   	ret    
-  803444:	39 ce                	cmp    %ecx,%esi
-  803446:	77 28                	ja     803470 <__udivdi3+0x7c>
-  803448:	0f bd fe             	bsr    %esi,%edi
-  80344b:	83 f7 1f             	xor    $0x1f,%edi
-  80344e:	75 40                	jne    803490 <__udivdi3+0x9c>
-  803450:	39 ce                	cmp    %ecx,%esi
-  803452:	72 0a                	jb     80345e <__udivdi3+0x6a>
-  803454:	3b 44 24 08          	cmp    0x8(%esp),%eax
-  803458:	0f 87 9e 00 00 00    	ja     8034fc <__udivdi3+0x108>
-  80345e:	b8 01 00 00 00       	mov    $0x1,%eax
-  803463:	89 fa                	mov    %edi,%edx
-  803465:	83 c4 1c             	add    $0x1c,%esp
-  803468:	5b                   	pop    %ebx
-  803469:	5e                   	pop    %esi
-  80346a:	5f                   	pop    %edi
-  80346b:	5d                   	pop    %ebp
-  80346c:	c3                   	ret    
-  80346d:	8d 76 00             	lea    0x0(%esi),%esi
-  803470:	31 ff                	xor    %edi,%edi
-  803472:	31 c0                	xor    %eax,%eax
-  803474:	89 fa                	mov    %edi,%edx
-  803476:	83 c4 1c             	add    $0x1c,%esp
-  803479:	5b                   	pop    %ebx
-  80347a:	5e                   	pop    %esi
-  80347b:	5f                   	pop    %edi
-  80347c:	5d                   	pop    %ebp
-  80347d:	c3                   	ret    
-  80347e:	66 90                	xchg   %ax,%ax
-  803480:	89 d8                	mov    %ebx,%eax
-  803482:	f7 f7                	div    %edi
-  803484:	31 ff                	xor    %edi,%edi
-  803486:	89 fa                	mov    %edi,%edx
-  803488:	83 c4 1c             	add    $0x1c,%esp
-  80348b:	5b                   	pop    %ebx
-  80348c:	5e                   	pop    %esi
-  80348d:	5f                   	pop    %edi
-  80348e:	5d                   	pop    %ebp
-  80348f:	c3                   	ret    
-  803490:	bd 20 00 00 00       	mov    $0x20,%ebp
-  803495:	89 eb                	mov    %ebp,%ebx
-  803497:	29 fb                	sub    %edi,%ebx
-  803499:	89 f9                	mov    %edi,%ecx
-  80349b:	d3 e6                	shl    %cl,%esi
-  80349d:	89 c5                	mov    %eax,%ebp
-  80349f:	88 d9                	mov    %bl,%cl
-  8034a1:	d3 ed                	shr    %cl,%ebp
-  8034a3:	89 e9                	mov    %ebp,%ecx
-  8034a5:	09 f1                	or     %esi,%ecx
-  8034a7:	89 4c 24 0c          	mov    %ecx,0xc(%esp)
-  8034ab:	89 f9                	mov    %edi,%ecx
-  8034ad:	d3 e0                	shl    %cl,%eax
-  8034af:	89 c5                	mov    %eax,%ebp
-  8034b1:	89 d6                	mov    %edx,%esi
-  8034b3:	88 d9                	mov    %bl,%cl
-  8034b5:	d3 ee                	shr    %cl,%esi
-  8034b7:	89 f9                	mov    %edi,%ecx
-  8034b9:	d3 e2                	shl    %cl,%edx
-  8034bb:	8b 44 24 08          	mov    0x8(%esp),%eax
-  8034bf:	88 d9                	mov    %bl,%cl
-  8034c1:	d3 e8                	shr    %cl,%eax
-  8034c3:	09 c2                	or     %eax,%edx
-  8034c5:	89 d0                	mov    %edx,%eax
-  8034c7:	89 f2                	mov    %esi,%edx
-  8034c9:	f7 74 24 0c          	divl   0xc(%esp)
-  8034cd:	89 d6                	mov    %edx,%esi
-  8034cf:	89 c3                	mov    %eax,%ebx
-  8034d1:	f7 e5                	mul    %ebp
-  8034d3:	39 d6                	cmp    %edx,%esi
-  8034d5:	72 19                	jb     8034f0 <__udivdi3+0xfc>
-  8034d7:	74 0b                	je     8034e4 <__udivdi3+0xf0>
-  8034d9:	89 d8                	mov    %ebx,%eax
-  8034db:	31 ff                	xor    %edi,%edi
-  8034dd:	e9 58 ff ff ff       	jmp    80343a <__udivdi3+0x46>
-  8034e2:	66 90                	xchg   %ax,%ax
-  8034e4:	8b 54 24 08          	mov    0x8(%esp),%edx
-  8034e8:	89 f9                	mov    %edi,%ecx
-  8034ea:	d3 e2                	shl    %cl,%edx
-  8034ec:	39 c2                	cmp    %eax,%edx
-  8034ee:	73 e9                	jae    8034d9 <__udivdi3+0xe5>
-  8034f0:	8d 43 ff             	lea    -0x1(%ebx),%eax
-  8034f3:	31 ff                	xor    %edi,%edi
-  8034f5:	e9 40 ff ff ff       	jmp    80343a <__udivdi3+0x46>
-  8034fa:	66 90                	xchg   %ax,%ax
-  8034fc:	31 c0                	xor    %eax,%eax
-  8034fe:	e9 37 ff ff ff       	jmp    80343a <__udivdi3+0x46>
-  803503:	90                   	nop
+00803444 <__udivdi3>:
+  803444:	55                   	push   %ebp
+  803445:	57                   	push   %edi
+  803446:	56                   	push   %esi
+  803447:	53                   	push   %ebx
+  803448:	83 ec 1c             	sub    $0x1c,%esp
+  80344b:	8b 5c 24 30          	mov    0x30(%esp),%ebx
+  80344f:	8b 4c 24 34          	mov    0x34(%esp),%ecx
+  803453:	8b 7c 24 38          	mov    0x38(%esp),%edi
+  803457:	89 5c 24 08          	mov    %ebx,0x8(%esp)
+  80345b:	89 ca                	mov    %ecx,%edx
+  80345d:	89 f8                	mov    %edi,%eax
+  80345f:	8b 74 24 3c          	mov    0x3c(%esp),%esi
+  803463:	85 f6                	test   %esi,%esi
+  803465:	75 2d                	jne    803494 <__udivdi3+0x50>
+  803467:	39 cf                	cmp    %ecx,%edi
+  803469:	77 65                	ja     8034d0 <__udivdi3+0x8c>
+  80346b:	89 fd                	mov    %edi,%ebp
+  80346d:	85 ff                	test   %edi,%edi
+  80346f:	75 0b                	jne    80347c <__udivdi3+0x38>
+  803471:	b8 01 00 00 00       	mov    $0x1,%eax
+  803476:	31 d2                	xor    %edx,%edx
+  803478:	f7 f7                	div    %edi
+  80347a:	89 c5                	mov    %eax,%ebp
+  80347c:	31 d2                	xor    %edx,%edx
+  80347e:	89 c8                	mov    %ecx,%eax
+  803480:	f7 f5                	div    %ebp
+  803482:	89 c1                	mov    %eax,%ecx
+  803484:	89 d8                	mov    %ebx,%eax
+  803486:	f7 f5                	div    %ebp
+  803488:	89 cf                	mov    %ecx,%edi
+  80348a:	89 fa                	mov    %edi,%edx
+  80348c:	83 c4 1c             	add    $0x1c,%esp
+  80348f:	5b                   	pop    %ebx
+  803490:	5e                   	pop    %esi
+  803491:	5f                   	pop    %edi
+  803492:	5d                   	pop    %ebp
+  803493:	c3                   	ret    
+  803494:	39 ce                	cmp    %ecx,%esi
+  803496:	77 28                	ja     8034c0 <__udivdi3+0x7c>
+  803498:	0f bd fe             	bsr    %esi,%edi
+  80349b:	83 f7 1f             	xor    $0x1f,%edi
+  80349e:	75 40                	jne    8034e0 <__udivdi3+0x9c>
+  8034a0:	39 ce                	cmp    %ecx,%esi
+  8034a2:	72 0a                	jb     8034ae <__udivdi3+0x6a>
+  8034a4:	3b 44 24 08          	cmp    0x8(%esp),%eax
+  8034a8:	0f 87 9e 00 00 00    	ja     80354c <__udivdi3+0x108>
+  8034ae:	b8 01 00 00 00       	mov    $0x1,%eax
+  8034b3:	89 fa                	mov    %edi,%edx
+  8034b5:	83 c4 1c             	add    $0x1c,%esp
+  8034b8:	5b                   	pop    %ebx
+  8034b9:	5e                   	pop    %esi
+  8034ba:	5f                   	pop    %edi
+  8034bb:	5d                   	pop    %ebp
+  8034bc:	c3                   	ret    
+  8034bd:	8d 76 00             	lea    0x0(%esi),%esi
+  8034c0:	31 ff                	xor    %edi,%edi
+  8034c2:	31 c0                	xor    %eax,%eax
+  8034c4:	89 fa                	mov    %edi,%edx
+  8034c6:	83 c4 1c             	add    $0x1c,%esp
+  8034c9:	5b                   	pop    %ebx
+  8034ca:	5e                   	pop    %esi
+  8034cb:	5f                   	pop    %edi
+  8034cc:	5d                   	pop    %ebp
+  8034cd:	c3                   	ret    
+  8034ce:	66 90                	xchg   %ax,%ax
+  8034d0:	89 d8                	mov    %ebx,%eax
+  8034d2:	f7 f7                	div    %edi
+  8034d4:	31 ff                	xor    %edi,%edi
+  8034d6:	89 fa                	mov    %edi,%edx
+  8034d8:	83 c4 1c             	add    $0x1c,%esp
+  8034db:	5b                   	pop    %ebx
+  8034dc:	5e                   	pop    %esi
+  8034dd:	5f                   	pop    %edi
+  8034de:	5d                   	pop    %ebp
+  8034df:	c3                   	ret    
+  8034e0:	bd 20 00 00 00       	mov    $0x20,%ebp
+  8034e5:	89 eb                	mov    %ebp,%ebx
+  8034e7:	29 fb                	sub    %edi,%ebx
+  8034e9:	89 f9                	mov    %edi,%ecx
+  8034eb:	d3 e6                	shl    %cl,%esi
+  8034ed:	89 c5                	mov    %eax,%ebp
+  8034ef:	88 d9                	mov    %bl,%cl
+  8034f1:	d3 ed                	shr    %cl,%ebp
+  8034f3:	89 e9                	mov    %ebp,%ecx
+  8034f5:	09 f1                	or     %esi,%ecx
+  8034f7:	89 4c 24 0c          	mov    %ecx,0xc(%esp)
+  8034fb:	89 f9                	mov    %edi,%ecx
+  8034fd:	d3 e0                	shl    %cl,%eax
+  8034ff:	89 c5                	mov    %eax,%ebp
+  803501:	89 d6                	mov    %edx,%esi
+  803503:	88 d9                	mov    %bl,%cl
+  803505:	d3 ee                	shr    %cl,%esi
+  803507:	89 f9                	mov    %edi,%ecx
+  803509:	d3 e2                	shl    %cl,%edx
+  80350b:	8b 44 24 08          	mov    0x8(%esp),%eax
+  80350f:	88 d9                	mov    %bl,%cl
+  803511:	d3 e8                	shr    %cl,%eax
+  803513:	09 c2                	or     %eax,%edx
+  803515:	89 d0                	mov    %edx,%eax
+  803517:	89 f2                	mov    %esi,%edx
+  803519:	f7 74 24 0c          	divl   0xc(%esp)
+  80351d:	89 d6                	mov    %edx,%esi
+  80351f:	89 c3                	mov    %eax,%ebx
+  803521:	f7 e5                	mul    %ebp
+  803523:	39 d6                	cmp    %edx,%esi
+  803525:	72 19                	jb     803540 <__udivdi3+0xfc>
+  803527:	74 0b                	je     803534 <__udivdi3+0xf0>
+  803529:	89 d8                	mov    %ebx,%eax
+  80352b:	31 ff                	xor    %edi,%edi
+  80352d:	e9 58 ff ff ff       	jmp    80348a <__udivdi3+0x46>
+  803532:	66 90                	xchg   %ax,%ax
+  803534:	8b 54 24 08          	mov    0x8(%esp),%edx
+  803538:	89 f9                	mov    %edi,%ecx
+  80353a:	d3 e2                	shl    %cl,%edx
+  80353c:	39 c2                	cmp    %eax,%edx
+  80353e:	73 e9                	jae    803529 <__udivdi3+0xe5>
+  803540:	8d 43 ff             	lea    -0x1(%ebx),%eax
+  803543:	31 ff                	xor    %edi,%edi
+  803545:	e9 40 ff ff ff       	jmp    80348a <__udivdi3+0x46>
+  80354a:	66 90                	xchg   %ax,%ax
+  80354c:	31 c0                	xor    %eax,%eax
+  80354e:	e9 37 ff ff ff       	jmp    80348a <__udivdi3+0x46>
+  803553:	90                   	nop
 
-00803504 <__umoddi3>:
-  803504:	55                   	push   %ebp
-  803505:	57                   	push   %edi
-  803506:	56                   	push   %esi
-  803507:	53                   	push   %ebx
-  803508:	83 ec 1c             	sub    $0x1c,%esp
-  80350b:	8b 4c 24 30          	mov    0x30(%esp),%ecx
-  80350f:	8b 74 24 34          	mov    0x34(%esp),%esi
-  803513:	8b 7c 24 38          	mov    0x38(%esp),%edi
-  803517:	8b 44 24 3c          	mov    0x3c(%esp),%eax
-  80351b:	89 44 24 0c          	mov    %eax,0xc(%esp)
-  80351f:	89 4c 24 08          	mov    %ecx,0x8(%esp)
-  803523:	89 f3                	mov    %esi,%ebx
-  803525:	89 fa                	mov    %edi,%edx
-  803527:	89 4c 24 04          	mov    %ecx,0x4(%esp)
-  80352b:	89 34 24             	mov    %esi,(%esp)
-  80352e:	85 c0                	test   %eax,%eax
-  803530:	75 1a                	jne    80354c <__umoddi3+0x48>
-  803532:	39 f7                	cmp    %esi,%edi
-  803534:	0f 86 a2 00 00 00    	jbe    8035dc <__umoddi3+0xd8>
-  80353a:	89 c8                	mov    %ecx,%eax
-  80353c:	89 f2                	mov    %esi,%edx
-  80353e:	f7 f7                	div    %edi
-  803540:	89 d0                	mov    %edx,%eax
-  803542:	31 d2                	xor    %edx,%edx
-  803544:	83 c4 1c             	add    $0x1c,%esp
-  803547:	5b                   	pop    %ebx
-  803548:	5e                   	pop    %esi
-  803549:	5f                   	pop    %edi
-  80354a:	5d                   	pop    %ebp
-  80354b:	c3                   	ret    
-  80354c:	39 f0                	cmp    %esi,%eax
-  80354e:	0f 87 ac 00 00 00    	ja     803600 <__umoddi3+0xfc>
-  803554:	0f bd e8             	bsr    %eax,%ebp
-  803557:	83 f5 1f             	xor    $0x1f,%ebp
-  80355a:	0f 84 ac 00 00 00    	je     80360c <__umoddi3+0x108>
-  803560:	bf 20 00 00 00       	mov    $0x20,%edi
-  803565:	29 ef                	sub    %ebp,%edi
-  803567:	89 fe                	mov    %edi,%esi
-  803569:	89 7c 24 0c          	mov    %edi,0xc(%esp)
-  80356d:	89 e9                	mov    %ebp,%ecx
-  80356f:	d3 e0                	shl    %cl,%eax
-  803571:	89 d7                	mov    %edx,%edi
-  803573:	89 f1                	mov    %esi,%ecx
-  803575:	d3 ef                	shr    %cl,%edi
-  803577:	09 c7                	or     %eax,%edi
-  803579:	89 e9                	mov    %ebp,%ecx
-  80357b:	d3 e2                	shl    %cl,%edx
-  80357d:	89 14 24             	mov    %edx,(%esp)
-  803580:	89 d8                	mov    %ebx,%eax
-  803582:	d3 e0                	shl    %cl,%eax
-  803584:	89 c2                	mov    %eax,%edx
-  803586:	8b 44 24 08          	mov    0x8(%esp),%eax
-  80358a:	d3 e0                	shl    %cl,%eax
-  80358c:	89 44 24 04          	mov    %eax,0x4(%esp)
-  803590:	8b 44 24 08          	mov    0x8(%esp),%eax
-  803594:	89 f1                	mov    %esi,%ecx
-  803596:	d3 e8                	shr    %cl,%eax
-  803598:	09 d0                	or     %edx,%eax
-  80359a:	d3 eb                	shr    %cl,%ebx
-  80359c:	89 da                	mov    %ebx,%edx
-  80359e:	f7 f7                	div    %edi
-  8035a0:	89 d3                	mov    %edx,%ebx
-  8035a2:	f7 24 24             	mull   (%esp)
-  8035a5:	89 c6                	mov    %eax,%esi
-  8035a7:	89 d1                	mov    %edx,%ecx
-  8035a9:	39 d3                	cmp    %edx,%ebx
-  8035ab:	0f 82 87 00 00 00    	jb     803638 <__umoddi3+0x134>
-  8035b1:	0f 84 91 00 00 00    	je     803648 <__umoddi3+0x144>
-  8035b7:	8b 54 24 04          	mov    0x4(%esp),%edx
-  8035bb:	29 f2                	sub    %esi,%edx
-  8035bd:	19 cb                	sbb    %ecx,%ebx
-  8035bf:	89 d8                	mov    %ebx,%eax
-  8035c1:	8a 4c 24 0c          	mov    0xc(%esp),%cl
-  8035c5:	d3 e0                	shl    %cl,%eax
-  8035c7:	89 e9                	mov    %ebp,%ecx
-  8035c9:	d3 ea                	shr    %cl,%edx
-  8035cb:	09 d0                	or     %edx,%eax
-  8035cd:	89 e9                	mov    %ebp,%ecx
-  8035cf:	d3 eb                	shr    %cl,%ebx
-  8035d1:	89 da                	mov    %ebx,%edx
-  8035d3:	83 c4 1c             	add    $0x1c,%esp
-  8035d6:	5b                   	pop    %ebx
-  8035d7:	5e                   	pop    %esi
-  8035d8:	5f                   	pop    %edi
-  8035d9:	5d                   	pop    %ebp
-  8035da:	c3                   	ret    
-  8035db:	90                   	nop
-  8035dc:	89 fd                	mov    %edi,%ebp
-  8035de:	85 ff                	test   %edi,%edi
-  8035e0:	75 0b                	jne    8035ed <__umoddi3+0xe9>
-  8035e2:	b8 01 00 00 00       	mov    $0x1,%eax
-  8035e7:	31 d2                	xor    %edx,%edx
-  8035e9:	f7 f7                	div    %edi
-  8035eb:	89 c5                	mov    %eax,%ebp
-  8035ed:	89 f0                	mov    %esi,%eax
-  8035ef:	31 d2                	xor    %edx,%edx
-  8035f1:	f7 f5                	div    %ebp
-  8035f3:	89 c8                	mov    %ecx,%eax
-  8035f5:	f7 f5                	div    %ebp
-  8035f7:	89 d0                	mov    %edx,%eax
-  8035f9:	e9 44 ff ff ff       	jmp    803542 <__umoddi3+0x3e>
-  8035fe:	66 90                	xchg   %ax,%ax
-  803600:	89 c8                	mov    %ecx,%eax
-  803602:	89 f2                	mov    %esi,%edx
-  803604:	83 c4 1c             	add    $0x1c,%esp
-  803607:	5b                   	pop    %ebx
-  803608:	5e                   	pop    %esi
-  803609:	5f                   	pop    %edi
-  80360a:	5d                   	pop    %ebp
-  80360b:	c3                   	ret    
-  80360c:	3b 04 24             	cmp    (%esp),%eax
-  80360f:	72 06                	jb     803617 <__umoddi3+0x113>
-  803611:	3b 7c 24 04          	cmp    0x4(%esp),%edi
-  803615:	77 0f                	ja     803626 <__umoddi3+0x122>
-  803617:	89 f2                	mov    %esi,%edx
-  803619:	29 f9                	sub    %edi,%ecx
-  80361b:	1b 54 24 0c          	sbb    0xc(%esp),%edx
-  80361f:	89 14 24             	mov    %edx,(%esp)
-  803622:	89 4c 24 04          	mov    %ecx,0x4(%esp)
-  803626:	8b 44 24 04          	mov    0x4(%esp),%eax
-  80362a:	8b 14 24             	mov    (%esp),%edx
-  80362d:	83 c4 1c             	add    $0x1c,%esp
-  803630:	5b                   	pop    %ebx
-  803631:	5e                   	pop    %esi
-  803632:	5f                   	pop    %edi
-  803633:	5d                   	pop    %ebp
-  803634:	c3                   	ret    
-  803635:	8d 76 00             	lea    0x0(%esi),%esi
-  803638:	2b 04 24             	sub    (%esp),%eax
-  80363b:	19 fa                	sbb    %edi,%edx
-  80363d:	89 d1                	mov    %edx,%ecx
-  80363f:	89 c6                	mov    %eax,%esi
-  803641:	e9 71 ff ff ff       	jmp    8035b7 <__umoddi3+0xb3>
-  803646:	66 90                	xchg   %ax,%ax
-  803648:	39 44 24 04          	cmp    %eax,0x4(%esp)
-  80364c:	72 ea                	jb     803638 <__umoddi3+0x134>
-  80364e:	89 d9                	mov    %ebx,%ecx
-  803650:	e9 62 ff ff ff       	jmp    8035b7 <__umoddi3+0xb3>
+00803554 <__umoddi3>:
+  803554:	55                   	push   %ebp
+  803555:	57                   	push   %edi
+  803556:	56                   	push   %esi
+  803557:	53                   	push   %ebx
+  803558:	83 ec 1c             	sub    $0x1c,%esp
+  80355b:	8b 4c 24 30          	mov    0x30(%esp),%ecx
+  80355f:	8b 74 24 34          	mov    0x34(%esp),%esi
+  803563:	8b 7c 24 38          	mov    0x38(%esp),%edi
+  803567:	8b 44 24 3c          	mov    0x3c(%esp),%eax
+  80356b:	89 44 24 0c          	mov    %eax,0xc(%esp)
+  80356f:	89 4c 24 08          	mov    %ecx,0x8(%esp)
+  803573:	89 f3                	mov    %esi,%ebx
+  803575:	89 fa                	mov    %edi,%edx
+  803577:	89 4c 24 04          	mov    %ecx,0x4(%esp)
+  80357b:	89 34 24             	mov    %esi,(%esp)
+  80357e:	85 c0                	test   %eax,%eax
+  803580:	75 1a                	jne    80359c <__umoddi3+0x48>
+  803582:	39 f7                	cmp    %esi,%edi
+  803584:	0f 86 a2 00 00 00    	jbe    80362c <__umoddi3+0xd8>
+  80358a:	89 c8                	mov    %ecx,%eax
+  80358c:	89 f2                	mov    %esi,%edx
+  80358e:	f7 f7                	div    %edi
+  803590:	89 d0                	mov    %edx,%eax
+  803592:	31 d2                	xor    %edx,%edx
+  803594:	83 c4 1c             	add    $0x1c,%esp
+  803597:	5b                   	pop    %ebx
+  803598:	5e                   	pop    %esi
+  803599:	5f                   	pop    %edi
+  80359a:	5d                   	pop    %ebp
+  80359b:	c3                   	ret    
+  80359c:	39 f0                	cmp    %esi,%eax
+  80359e:	0f 87 ac 00 00 00    	ja     803650 <__umoddi3+0xfc>
+  8035a4:	0f bd e8             	bsr    %eax,%ebp
+  8035a7:	83 f5 1f             	xor    $0x1f,%ebp
+  8035aa:	0f 84 ac 00 00 00    	je     80365c <__umoddi3+0x108>
+  8035b0:	bf 20 00 00 00       	mov    $0x20,%edi
+  8035b5:	29 ef                	sub    %ebp,%edi
+  8035b7:	89 fe                	mov    %edi,%esi
+  8035b9:	89 7c 24 0c          	mov    %edi,0xc(%esp)
+  8035bd:	89 e9                	mov    %ebp,%ecx
+  8035bf:	d3 e0                	shl    %cl,%eax
+  8035c1:	89 d7                	mov    %edx,%edi
+  8035c3:	89 f1                	mov    %esi,%ecx
+  8035c5:	d3 ef                	shr    %cl,%edi
+  8035c7:	09 c7                	or     %eax,%edi
+  8035c9:	89 e9                	mov    %ebp,%ecx
+  8035cb:	d3 e2                	shl    %cl,%edx
+  8035cd:	89 14 24             	mov    %edx,(%esp)
+  8035d0:	89 d8                	mov    %ebx,%eax
+  8035d2:	d3 e0                	shl    %cl,%eax
+  8035d4:	89 c2                	mov    %eax,%edx
+  8035d6:	8b 44 24 08          	mov    0x8(%esp),%eax
+  8035da:	d3 e0                	shl    %cl,%eax
+  8035dc:	89 44 24 04          	mov    %eax,0x4(%esp)
+  8035e0:	8b 44 24 08          	mov    0x8(%esp),%eax
+  8035e4:	89 f1                	mov    %esi,%ecx
+  8035e6:	d3 e8                	shr    %cl,%eax
+  8035e8:	09 d0                	or     %edx,%eax
+  8035ea:	d3 eb                	shr    %cl,%ebx
+  8035ec:	89 da                	mov    %ebx,%edx
+  8035ee:	f7 f7                	div    %edi
+  8035f0:	89 d3                	mov    %edx,%ebx
+  8035f2:	f7 24 24             	mull   (%esp)
+  8035f5:	89 c6                	mov    %eax,%esi
+  8035f7:	89 d1                	mov    %edx,%ecx
+  8035f9:	39 d3                	cmp    %edx,%ebx
+  8035fb:	0f 82 87 00 00 00    	jb     803688 <__umoddi3+0x134>
+  803601:	0f 84 91 00 00 00    	je     803698 <__umoddi3+0x144>
+  803607:	8b 54 24 04          	mov    0x4(%esp),%edx
+  80360b:	29 f2                	sub    %esi,%edx
+  80360d:	19 cb                	sbb    %ecx,%ebx
+  80360f:	89 d8                	mov    %ebx,%eax
+  803611:	8a 4c 24 0c          	mov    0xc(%esp),%cl
+  803615:	d3 e0                	shl    %cl,%eax
+  803617:	89 e9                	mov    %ebp,%ecx
+  803619:	d3 ea                	shr    %cl,%edx
+  80361b:	09 d0                	or     %edx,%eax
+  80361d:	89 e9                	mov    %ebp,%ecx
+  80361f:	d3 eb                	shr    %cl,%ebx
+  803621:	89 da                	mov    %ebx,%edx
+  803623:	83 c4 1c             	add    $0x1c,%esp
+  803626:	5b                   	pop    %ebx
+  803627:	5e                   	pop    %esi
+  803628:	5f                   	pop    %edi
+  803629:	5d                   	pop    %ebp
+  80362a:	c3                   	ret    
+  80362b:	90                   	nop
+  80362c:	89 fd                	mov    %edi,%ebp
+  80362e:	85 ff                	test   %edi,%edi
+  803630:	75 0b                	jne    80363d <__umoddi3+0xe9>
+  803632:	b8 01 00 00 00       	mov    $0x1,%eax
+  803637:	31 d2                	xor    %edx,%edx
+  803639:	f7 f7                	div    %edi
+  80363b:	89 c5                	mov    %eax,%ebp
+  80363d:	89 f0                	mov    %esi,%eax
+  80363f:	31 d2                	xor    %edx,%edx
+  803641:	f7 f5                	div    %ebp
+  803643:	89 c8                	mov    %ecx,%eax
+  803645:	f7 f5                	div    %ebp
+  803647:	89 d0                	mov    %edx,%eax
+  803649:	e9 44 ff ff ff       	jmp    803592 <__umoddi3+0x3e>
+  80364e:	66 90                	xchg   %ax,%ax
+  803650:	89 c8                	mov    %ecx,%eax
+  803652:	89 f2                	mov    %esi,%edx
+  803654:	83 c4 1c             	add    $0x1c,%esp
+  803657:	5b                   	pop    %ebx
+  803658:	5e                   	pop    %esi
+  803659:	5f                   	pop    %edi
+  80365a:	5d                   	pop    %ebp
+  80365b:	c3                   	ret    
+  80365c:	3b 04 24             	cmp    (%esp),%eax
+  80365f:	72 06                	jb     803667 <__umoddi3+0x113>
+  803661:	3b 7c 24 04          	cmp    0x4(%esp),%edi
+  803665:	77 0f                	ja     803676 <__umoddi3+0x122>
+  803667:	89 f2                	mov    %esi,%edx
+  803669:	29 f9                	sub    %edi,%ecx
+  80366b:	1b 54 24 0c          	sbb    0xc(%esp),%edx
+  80366f:	89 14 24             	mov    %edx,(%esp)
+  803672:	89 4c 24 04          	mov    %ecx,0x4(%esp)
+  803676:	8b 44 24 04          	mov    0x4(%esp),%eax
+  80367a:	8b 14 24             	mov    (%esp),%edx
+  80367d:	83 c4 1c             	add    $0x1c,%esp
+  803680:	5b                   	pop    %ebx
+  803681:	5e                   	pop    %esi
+  803682:	5f                   	pop    %edi
+  803683:	5d                   	pop    %ebp
+  803684:	c3                   	ret    
+  803685:	8d 76 00             	lea    0x0(%esi),%esi
+  803688:	2b 04 24             	sub    (%esp),%eax
+  80368b:	19 fa                	sbb    %edi,%edx
+  80368d:	89 d1                	mov    %edx,%ecx
+  80368f:	89 c6                	mov    %eax,%esi
+  803691:	e9 71 ff ff ff       	jmp    803607 <__umoddi3+0xb3>
+  803696:	66 90                	xchg   %ax,%ax
+  803698:	39 44 24 04          	cmp    %eax,0x4(%esp)
+  80369c:	72 ea                	jb     803688 <__umoddi3+0x134>
+  80369e:	89 d9                	mov    %ebx,%ecx
+  8036a0:	e9 62 ff ff ff       	jmp    803607 <__umoddi3+0xb3>

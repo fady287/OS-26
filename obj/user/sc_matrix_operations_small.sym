@@ -1,7 +1,7 @@
 00200010 R __STAB_BEGIN__
-00207510 R __STAB_END__
-00207511 R __STABSTR_BEGIN__
-0020b6c4 R __STABSTR_END__
+00207570 R __STAB_END__
+00207571 R __STABSTR_BEGIN__
+0020b724 R __STABSTR_END__
 00800020 T _start
 00800031 t args_exist
 00800038 T _main
@@ -116,11 +116,11 @@
 00802a6b T alloc_block
 00802f21 T free_block
 00803140 T realloc_block
-008034ba T _panic
-00803531 T CheckWSArrayWithoutLastIndex
-008036a8 T __udivdi3
-008037b8 T __umoddi3
-00803d00 r error_string
+00803508 T _panic
+0080357f T CheckWSArrayWithoutLastIndex
+008036f8 T __udivdi3
+00803808 T __umoddi3
+00803d40 r error_string
 00805000 D printStats
 00805004 D binaryname
 00805008 D UFirstGap
