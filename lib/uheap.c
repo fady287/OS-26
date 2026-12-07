@@ -100,6 +100,7 @@ void* create_buddy_space()
 //=================================
 void  delete_buddy_space(void *va)
 {
+	va = (void*)ROUNDDOWN((uint32)va, PAGE_SIZE);
 	uint32 index = ugetindex(va);
 	ubuddy_system_block[index] = 0;
 	free(va);

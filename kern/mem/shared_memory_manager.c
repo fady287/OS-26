@@ -225,15 +225,10 @@ int get_shared_object(int shareID, void* virtual_address)
 //it should free its framesStorage and the share object itself
 void free_share(struct Share* ptrShare)
 {
+	//TODO:[PROJECT'26.BONUS#4] EXIT #2 - [4] free_share
 	acquire_kspinlock(&AllShares.shareslock);
 	LIST_REMOVE(&AllShares.shares_list, ptrShare);
 	release_kspinlock(&AllShares.shareslock);
-	uint32 sz = ptrShare->size;
-	sz = ROUNDUP(sz, PAGE_SIZE);
-	sz /= PAGE_SIZE;
-	for(uint32 i = 0; i < sz; i++){
-		free_frame(ptrShare->framesStorage[i]);
-	}
 	kfree(ptrShare->framesStorage);
 	kfree(ptrShare);
 }
@@ -254,9 +249,9 @@ int delete_shared_object(struct Env* e, int shareID, void *startVA)
 	}
 
 	curShare->references--;
-	release_kspinlock(&AllShares.shareslock);
 
 	if (curShare->references == 0) {
+		release_kspinlock(&AllShares.shareslock);
 		struct Env* curr = NULL;
 		envid2env(curShare->ownerID, &curr, 0);
 
@@ -271,6 +266,7 @@ int delete_shared_object(struct Env* e, int shareID, void *startVA)
 		release_kspinlock(&(curr->shareHandles.handleslock));
 		free_share(curShare);
 	}
-
+	else
+		release_kspinlock(&AllShares.shareslock);
 	return 0;
 }
