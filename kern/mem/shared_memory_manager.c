@@ -225,10 +225,17 @@ int get_shared_object(int shareID, void* virtual_address)
 //it should free its framesStorage and the share object itself
 void free_share(struct Share* ptrShare)
 {
-	//TODO: [PROJECT'26.BONUS#4] EXIT #2 - [4] free_share
-	//Your code is here
-	//Comment the following line
-	panic("free_share() is not implemented yet...!!");
+	acquire_kspinlock(&AllShares.shareslock);
+	LIST_REMOVE(&AllShares.shares_list, ptrShare);
+	release_kspinlock(&AllShares.shareslock);
+	uint32 sz = ptrShare->size;
+	sz = ROUNDUP(sz, PAGE_SIZE);
+	sz /= PAGE_SIZE;
+	for(uint32 i = 0; i < sz; i++){
+		free_frame(ptrShare->framesStorage[i]);
+	}
+	kfree(ptrShare->framesStorage);
+	kfree(ptrShare);
 }
 
 //=========================
