@@ -548,7 +548,7 @@ void env_free(struct Env *e)
     //NEED TO FIND THE CORRECT PLACE TO CALL IT!
     //(can't call it in env_free() since the stack is already in use during the function)
 
-    // delete_user_kern_stack(e);
+    // 	(e);
 
   }
 
