@@ -260,7 +260,7 @@ int delete_shared_object(struct Env* e, int shareID, void *startVA)
 		struct Env* curr = NULL;
 		envid2env(curShare->ownerID, &curr, 0);
 
-		if (curr != NULL) {
+		if (curr == NULL) {
 		  // not sure what to return here?
 		  return E_BAD_ENV;
 		}
@@ -269,9 +269,7 @@ int delete_shared_object(struct Env* e, int shareID, void *startVA)
 		LIST_REMOVE(&(curr->shareHandles.share_handles_list),curShare->handle);
 		free_share_handle(curr, curShare->handle);
 		release_kspinlock(&(curr->shareHandles.handleslock));
-		acquire_kspinlock(&AllShares.shareslock);
 		free_share(curShare);
-		release_kspinlock(&AllShares.shareslock);
 	}
 
 	return 0;
