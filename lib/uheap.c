@@ -8,6 +8,7 @@ uint32 unext[NUM_OF_UHEAP_PAGES+5];
 uint32 uprev[NUM_OF_UHEAP_PAGES+5];
 uint32 usz[NUM_OF_UHEAP_PAGES+5];
 uint32 ubuddy_system_block[NUM_OF_UHEAP_PAGES+5];
+int32 Shared_ID[NUM_OF_UHEAP_PAGES+5];
 
 /************************************************************************************/
 //==================================================================================//
@@ -229,10 +230,11 @@ void* smalloc(char *sharedVarName, uint32 size, uint8 isWritable)
 	void* va = malloc(sz);
 	if(va == NULL) return NULL;
 	int ret = sys_create_shared_object(sharedVarName, size, isWritable, va);
-	if(ret == E_SHARED_MEM_EXISTS || ret == E_NO_SHARE || ret == E_NO_SHARE_HANDLE){
+	if(ret<=0){
 		free(va);
 		return NULL;
 	}
+	Shared_ID[ugetindex(va)]=ret;
 	return va;
 }
 
@@ -246,14 +248,18 @@ void* sget(int32 ownerEnvID, char *sharedVarName)
 	uheap_init();
 	//==============================================================
 	int size = 0;
-	int objID = sys_get_share_info(ownerEnvID, sharedVarName, &size);
-	if(objID == E_SHARED_MEM_NOT_EXISTS) return NULL;
+	int id = sys_get_share_info(ownerEnvID, sharedVarName, &size);
+	if(id<=0) return NULL;
 	size = ROUNDUP(size, PAGE_SIZE);
 	void* va = malloc(size);
 	if(va == NULL) return NULL;
-	int ret = sys_get_shared_object(objID, va);
-	if(!ret) return va;
-	else return NULL;
+	int ret = sys_get_shared_object(id, va);
+	if(ret){
+		free(va);
+		return NULL;
+	}
+	Shared_ID[ugetindex(va)]=id;
+	return va;
 }
 
 
@@ -268,5 +274,12 @@ void sfree(void* virtual_address)
 	//TODO: [PROJECT'26.BONUS#4] EXIT #2 - [3] Free Shared Variables (sfree)
 	//Your code is here
 	//Comment the following line
-	panic("sfree() is not implemented yet...!!");
+	//panic("sfree() is not implemented yet...!!");
+	uint32 va = (uint32) virtual_address;
+	if (va<USER_HEAP_START || va>=uheapPageAllocBreak || (va % PAGE_SIZE)) return;
+	uint32 i = ugetindex(virtual_address);
+	uint32 id = Shared_ID[i];
+	if(!id || sys_delete_shared_object(id, virtual_address)) return;
+	Shared_ID[i]=0;
+	free(virtual_address);
 }

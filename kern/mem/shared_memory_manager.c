@@ -236,8 +236,36 @@ void free_share(struct Share* ptrShare)
 //=========================
 int delete_shared_object(struct Env* e, int shareID, void *startVA)
 {
-	//TODO: [PROJECT'26.BONUS#4] EXIT #2 - [5] delete_shared_object
-	//Your code is here
-	//Comment the following line
-	panic("delete_shared_object() is not implemented yet...!!");
+	void* va = (void*)((uint32)shareID|0x80000000);
+	struct Share* curShare = (struct Share*) va;
+
+	int size = (ROUNDUP(curShare->size, PAGE_SIZE))/PAGE_SIZE;
+	acquire_kspinlock(&AllShares.shareslock);
+	for (int i = 0; i < size; i++) {
+		uint32 x = (uint32)startVA + i * PAGE_SIZE;
+		unmap_frame(e->env_page_directory, x);
+	}
+
+	curShare->references--;
+	release_kspinlock(&AllShares.shareslock);
+
+	if (curShare->references == 0) {
+		struct Env* curr = NULL;
+		envid2env(curShare->ownerID, &curr, 0);
+
+		if (curr != NULL) {
+		  // not sure what to return here?
+		  return E_BAD_ENV;
+		}
+
+		acquire_kspinlock(&(curr->shareHandles.handleslock));
+		LIST_REMOVE(&(curr->shareHandles.share_handles_list),curShare->handle);
+		free_share_handle(curr, curShare->handle);
+		release_kspinlock(&(curr->shareHandles.handleslock));
+		acquire_kspinlock(&AllShares.shareslock);
+		free_share(curShare);
+		release_kspinlock(&AllShares.shareslock);
+	}
+
+	return 0;
 }
