@@ -108,28 +108,30 @@ int find_share(int32 ownerID, char* name)
 //Return: allocatedObject (pointer to struct Share) passed by reference
 struct Share* alloc_share(int32 ownerID, char* shareName, uint32 size, uint8 isWritable)
 {
-	void* shareAdd = kmalloc(sizeof(struct Share));
+	uint32 sz = sizeof(struct Share);
+	void* shareAdd = kmalloc(sz);
+	if(shareAdd == NULL) return NULL;
 	struct Share* curshare = ((struct Share*) shareAdd);
-	if(curshare == NULL) return NULL;
-	strncpy(curshare->name, shareName, NAMELEN-1);
-	curshare->name[NAMELEN-1] = '\0';
+	for(int i = 0; i < NAMELEN; i++) curshare->name[i] = shareName[i];
 	curshare->ownerID = ownerID;
 	curshare->size = size;
 	curshare->isWritable = isWritable;
 	curshare->references = 1;
 	uint32 va = (uint32)shareAdd;
-	curshare->ID = va&0x7FFFFFFF;
+	unsigned int bit = (1<<31);
+	bit--;
+	curshare->ID = va&(bit);
 	curshare->handle = NULL;
 	size = ROUNDUP(size, PAGE_SIZE);
-	uint32 sz = sizeof(struct FrameInfo*);
 	uint32 num = size/PAGE_SIZE;
-	struct FrameInfo** curStore = kmalloc(num*sz);
-	if(curStore == NULL){
+	uint32 sz2 = sizeof(struct FrameInfo*);
+	void* storageAdd = kmalloc(num*sz2);
+	if(storageAdd == NULL){
 		kfree(curshare);
 		return NULL;
 	}
-	curshare->framesStorage = curStore;
-	memset(curshare->framesStorage, 0, num*sz);
+	curshare->framesStorage = storageAdd;
+	memset(curshare->framesStorage, 0, num*sz2);
 	return curshare;
 }
 
@@ -168,7 +170,6 @@ int create_shared_object(int32 ownerID, char* shareName, uint32 size, uint8 isWr
 		curObj->framesStorage[i] = newframe;
 	}
 	return curObj->ID;
-
 }
 
 //==============================
@@ -183,7 +184,8 @@ int get_share_info(int32 ownerID, char* shareName, int *size)
 	if(envret != 0) return E_SHARED_MEM_NOT_EXISTS;
 	int ret = find_share(ownerID, shareName);
 	if(ret != E_SHARED_MEM_NOT_EXISTS){
-		int mask = (ret|0x80000000);
+		unsigned int bit = (1<<31);
+		int mask = (ret|bit);
 		struct Share *cur = (struct Share*)mask;
 		*size = cur->size;
 	}
@@ -196,7 +198,8 @@ int get_share_info(int32 ownerID, char* shareName, int *size)
 int get_shared_object(int shareID, void* virtual_address)
 {
 	struct Env* myenv = get_cpu_proc();
-	void* va = (void*)((uint32)shareID|0x80000000);
+	unsigned int bit = (1<<31);
+	void* va = (void*)((uint32)shareID|bit);
 	struct Share* curShare = (struct Share*) va;
 	if(curShare->ID != shareID) return E_SHARED_MEM_NOT_EXISTS;
 	int size = curShare->size;
@@ -225,10 +228,17 @@ int get_shared_object(int shareID, void* virtual_address)
 //it should free its framesStorage and the share object itself
 void free_share(struct Share* ptrShare)
 {
-	//TODO: [PROJECT'26.BONUS#4] EXIT #2 - [4] free_share
-	//Your code is here
-	//Comment the following line
-	panic("free_share() is not implemented yet...!!");
+	acquire_kspinlock(&AllShares.shareslock);
+	LIST_REMOVE(&AllShares.shares_list, ptrShare);
+	release_kspinlock(&AllShares.shareslock);
+	uint32 sz = ptrShare->size;
+	sz = ROUNDUP(sz, PAGE_SIZE);
+	sz /= PAGE_SIZE;
+	for(uint32 i = 0; i < sz; i++){
+		free_frame(ptrShare->framesStorage[i]);
+	}
+	kfree(ptrShare->framesStorage);
+	kfree(ptrShare);
 }
 
 //=========================
