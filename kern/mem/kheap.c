@@ -289,7 +289,7 @@ void *krealloc(void *virtual_address, uint32 new_size)
 	acquire_kspinlock(&KHeapLock);
 	if(buddy_system_block[index]){
 		uint32 oldsz = get_block_size(virtual_address)-META_DATA_SIZE;
-		if(new_size <= DYN_ALLOC_MAX_BLOCK_SIZE){
+		if(new_size + META_DATA_SIZE <= DYN_ALLOC_MAX_BLOCK_SIZE){
 			release_kspinlock(&KHeapLock);
 			return realloc_block(virtual_address, new_size);
 		}
@@ -304,7 +304,7 @@ void *krealloc(void *virtual_address, uint32 new_size)
 	}
 	else{
 		uint32 oldsz = sz[index];
-		if(new_size <= DYN_ALLOC_MAX_BLOCK_SIZE){
+		if(new_size + META_DATA_SIZE <= DYN_ALLOC_MAX_BLOCK_SIZE){
 			release_kspinlock(&KHeapLock);
 			void* va = kmalloc(new_size);
 			if(va == NULL) return NULL;

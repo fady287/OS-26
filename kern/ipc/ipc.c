@@ -150,7 +150,7 @@ int ipc_delete_env_mailbox(struct Env *e){
     mb->prev_next_info.le_prev = NULL;
     release_kspinlock(&(mb->lk));
 
-    free_block(mb);
+    kfree(mb);
     return 0;
 }
 
@@ -557,6 +557,7 @@ int sys_ipc_delete_mailbox(uint32 mailboxHandle)
   }
   release_kspinlock(&ProcessQueues.qlock);
 
+  wakeup_all(&(curr->blockedSenders));
 
   acquire_kspinlock(&ProcessQueues.qlock);
   i = 0;
@@ -594,13 +595,8 @@ int sys_ipc_delete_mailbox(uint32 mailboxHandle)
   }
   release_kspinlock(&ProcessQueues.qlock);
 
-  acquire_kspinlock(&ProcessQueues.qlock);
-  wakeup_all(&(curr->blockedSenders));
-  release_kspinlock(&ProcessQueues.qlock);
 
-  acquire_kspinlock(&ProcessQueues.qlock);
   wakeup_all(&(curr->blockedReceivers));
-  release_kspinlock(&ProcessQueues.qlock);
 
 
   acquire_kspinlock(&mailbox_list_lk);
