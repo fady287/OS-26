@@ -56,7 +56,7 @@ void sharing_init();
 
 struct ShareHandle* allocate_share_handle(struct Env* e);
 void free_share_handle(struct Env* e, struct ShareHandle* shareHandle);
-
+void free_share(struct Share* ptrShare);
 int create_shared_object(int32 ownerID, char* shareName, uint32 size, uint8 isWritable, void* virtual_address);
 int get_share_info(int32 ownerID, char* shareName, int *size);
 int get_shared_object(int shareID, void* virtual_address);

@@ -501,11 +501,16 @@ void env_free(struct Env *e)
     }
 
     // delete shared objects
-    //
-    //
-    //
-    //
-    //
+    struct ShareHandle* currShareHandle;
+    LIST_FOREACH(currShareHandle, &(e->shareHandles.share_handles_list), ShareHandle) {
+        struct Share* sh = (struct Share*)((uint32)currShareHandle->ID | (1<<31));
+        free_share(sh);
+
+        acquire_kspinlock(&(e->shareHandles.handleslock));
+        LIST_REMOVE(&(e->shareHandles.share_handles_list), currShareHandle);
+        free_share_handle(e, currShareHandle);
+        release_kspinlock(&(e->shareHandles.handleslock));
+    }
 
     // delete all mailboxes owned by this env
     struct MailboxHandle* it;
@@ -830,9 +835,11 @@ int allocate_environment(struct Env** e)
 // Free the given environment "e", simply by adding it to the free environment list.
 void free_environment(struct Env* e)
 {
-	memset(e, 0, sizeof(*e));
-	e->env_status = ENV_FREE;
-	LIST_INSERT_HEAD(&env_free_list, e);
+  void* kstack = e->kstack;
+  memset(e, 0, sizeof(*e));
+  e->kstack = kstack;
+  e->env_status = ENV_FREE;
+  LIST_INSERT_HEAD(&env_free_list, e);
 }
 
 //===============================================

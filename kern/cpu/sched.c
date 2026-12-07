@@ -12,6 +12,7 @@
 #include <kern/cpu/picirq.h>
 #include <kern/cpu/lapic.h>
 #include <kern/conc/bigkernellock.h>
+#include <kern/proc/user_environment.h>
 
 
 uint32 isSchedMethodRR(){return (scheduler_method == SCH_RR);}
@@ -119,6 +120,9 @@ fos_scheduler(void)
 					//cprintf("scheduler: process %d is BLOCKED/EXITED\n", c->proc->env_id);
 					switchkvm();
 					struct Env* __e__ = c->proc;
+					if (__e__->env_status == ENV_FREE && __e__->kstack != NULL) {
+						delete_user_kern_stack(__e__);
+					}
 					set_cpu_proc(NULL);
 				}
 			}
