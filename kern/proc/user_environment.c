@@ -478,26 +478,94 @@ void env_free(struct Env *e)
 	//TODO: [PROJECT'26.BONUS#3] EXIT #1 - [1] env_free
 	//TODO: [PROJECT'26.BONUS#4] EXIT #2 - [1] env_free
 	{
-		//Your code is here
-		//Comment the following line
-		panic("env_free() is not implemented yet...!!");
-	}
+    // Delete local mailbox
+    int s = ipc_delete_env_mailbox(e);
+    if (s != 0) {
+      panic("Error: failed to delete local mailbox of env %d", e->env_id);
+    }
 
-	// [*] remove the array of prepaged VAs
-	/*(ALREADY DONE for you)*/
-	kfree(e->prepagedVAs);
+    // Free all pages in page working set
+    // Free Elements of working sets (e->page_WS_active_list, e->page_WS_second_list)
+    struct WorkingSetElement* wse = NULL;
+    LIST_FOREACH(wse, &(e->page_WS_active_list), WorkingSetElement) {
+      unmap_frame(e->env_page_directory, wse->virtual_address);
+      LIST_REMOVE(&(e->page_WS_active_list), wse);
+      kfree(wse);
+    }
 
-	// [*] remove this program from the page file
-	/*(ALREADY DONE for you)*/
-	pf_free_env(e); /*(ALREADY DONE for you)*/ // (removes all of the program pages from the page file)
-	/*========================*/
+    wse= NULL;
+    LIST_FOREACH(wse, &(e->page_WS_second_list), WorkingSetElement) {
+      unmap_frame(e->env_page_directory, wse->virtual_address);
+      LIST_REMOVE(&(e->page_WS_second_list), wse);
+      kfree(wse);
+    }
 
-	// [*] free the environment (return it back to the free environment list)
-	/*(ALREADY DONE for you)*/
-	free_environment(e); /*(ALREADY DONE for you)*/ // (frees the environment (returns it back to the free environment list))
-	/*========================*/
+    // delete shared objects
+    //
+    //
+    //
+    //
+    //
+
+    // delete all mailboxes owned by this env
+    struct MailboxHandle* it;
+    LIST_FOREACH(it, &(e->mailboxHandles.mailbox_handles_list), MailboxHandle) {
+      struct Mailbox* mb = NULL;
+
+      ipc_get_mailbox((uint32)it, &mb, MB_OWNER);
+
+      if (mb == NULL) {
+        panic("Error: failed to get mailbox while freeing process %d", e->env_id);
+      }
+
+      if (e->env_id == mb->ownerID) {
+    	  sys_ipc_delete_mailbox((uint32)it);
+      }
+    }
+
+
+    // All page tables in the entire user virtual memory
+    for (int i = 0; i < PDX(USER_TOP); i++) {
+
+      if (e->env_page_directory[i] & PERM_PRESENT) {
+        uint32 pa = EXTRACT_ADDRESS(e->env_page_directory[i]);
+        uint32 *va = (uint32*) kheap_virtual_address(pa);
+
+        e->env_page_directory[i] = 0;
+        kfree(va);
+
+      }
+    }
+
+
+    // Directory table
+    switchkvm(); // we are about to delete the page table, so we gotta move to the kernel page table lol
+    kfree(e->env_page_directory);
+
+
+
+    //remember to delete the bottom GUARD PAGE (i.e. not mapped)
+    //NEED TO FIND THE CORRECT PLACE TO CALL IT!
+    //(can't call it in env_free() since the stack is already in use during the function)
+
+    // delete_user_kern_stack(e);
+
+  }
+
+  // [*] remove the array of prepaged VAs
+  /*(ALREADY DONE for you)*/
+  kfree(e->prepagedVAs);
+
+  // [*] remove this program from the page file
+  /*(ALREADY DONE for you)*/
+  pf_free_env(e); /*(ALREADY DONE for you)*/ // (removes all of the program pages from the page file)
+  /*========================*/
+
+  // [*] free the environment (return it back to the free environment list)
+  /*(ALREADY DONE for you)*/
+  free_environment(e); /*(ALREADY DONE for you)*/ // (frees the environment (returns it back to the free environment list))
+  /*========================*/
 }
-
 //============================
 // 4) PLACE ENV IN EXIT QUEUE:
 //============================

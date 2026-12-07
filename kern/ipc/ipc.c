@@ -520,7 +520,7 @@ int sys_ipc_delete_mailbox(uint32 mailboxHandle)
   }
 
   // senders
-  
+
   acquire_kspinlock(&ProcessQueues.qlock);
   int i = 0;
   while (queue_size(&(curr->blockedSenders.queue)) != 0) {
@@ -550,7 +550,7 @@ int sys_ipc_delete_mailbox(uint32 mailboxHandle)
         LIST_INSERT_TAIL(&(p->myMailBox->messages), m);
         p->myMailBox->msgsCnt++;
         release_kspinlock(&(p->myMailBox->lk));
-      }  
+      }
     }
     enqueue(&(curr->blockedSenders.queue), p);
     i++;
@@ -587,7 +587,7 @@ int sys_ipc_delete_mailbox(uint32 mailboxHandle)
         LIST_INSERT_TAIL(&(p->myMailBox->messages), m);
         p->myMailBox->msgsCnt++;
         release_kspinlock(&(p->myMailBox->lk));
-      }  
+      }
     }
     enqueue(&(curr->blockedReceivers.queue), p);
     i++;

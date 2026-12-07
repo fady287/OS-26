@@ -4427,24 +4427,24 @@ void* malloc(uint32 size)
   801e9c:	e8 ca 0b 00 00       	call   802a6b <alloc_block>
   801ea1:	83 c4 10             	add    $0x10,%esp
   801ea4:	e9 0d 02 00 00       	jmp    8020b6 <malloc+0x248>
-	if(size > USER_HEAP_MAX-USER_HEAP_START) return NULL;
-  801ea9:	81 7d 08 00 00 00 20 	cmpl   $0x20000000,0x8(%ebp)
-  801eb0:	76 0a                	jbe    801ebc <malloc+0x4e>
-  801eb2:	b8 00 00 00 00       	mov    $0x0,%eax
-  801eb7:	e9 fa 01 00 00       	jmp    8020b6 <malloc+0x248>
 	size = ROUNDUP(size, PAGE_SIZE);
-  801ebc:	c7 45 ec 00 10 00 00 	movl   $0x1000,-0x14(%ebp)
-  801ec3:	8b 55 08             	mov    0x8(%ebp),%edx
-  801ec6:	8b 45 ec             	mov    -0x14(%ebp),%eax
-  801ec9:	01 d0                	add    %edx,%eax
-  801ecb:	48                   	dec    %eax
-  801ecc:	89 45 e8             	mov    %eax,-0x18(%ebp)
-  801ecf:	8b 45 e8             	mov    -0x18(%ebp),%eax
-  801ed2:	ba 00 00 00 00       	mov    $0x0,%edx
-  801ed7:	f7 75 ec             	divl   -0x14(%ebp)
-  801eda:	8b 45 e8             	mov    -0x18(%ebp),%eax
-  801edd:	29 d0                	sub    %edx,%eax
-  801edf:	89 45 08             	mov    %eax,0x8(%ebp)
+  801ea9:	c7 45 ec 00 10 00 00 	movl   $0x1000,-0x14(%ebp)
+  801eb0:	8b 55 08             	mov    0x8(%ebp),%edx
+  801eb3:	8b 45 ec             	mov    -0x14(%ebp),%eax
+  801eb6:	01 d0                	add    %edx,%eax
+  801eb8:	48                   	dec    %eax
+  801eb9:	89 45 e8             	mov    %eax,-0x18(%ebp)
+  801ebc:	8b 45 e8             	mov    -0x18(%ebp),%eax
+  801ebf:	ba 00 00 00 00       	mov    $0x0,%edx
+  801ec4:	f7 75 ec             	divl   -0x14(%ebp)
+  801ec7:	8b 45 e8             	mov    -0x18(%ebp),%eax
+  801eca:	29 d0                	sub    %edx,%eax
+  801ecc:	89 45 08             	mov    %eax,0x8(%ebp)
+	if(size > USER_HEAP_MAX-USER_HEAP_START) return NULL;
+  801ecf:	81 7d 08 00 00 00 20 	cmpl   $0x20000000,0x8(%ebp)
+  801ed6:	76 0a                	jbe    801ee2 <malloc+0x74>
+  801ed8:	b8 00 00 00 00       	mov    $0x0,%eax
+  801edd:	e9 d4 01 00 00       	jmp    8020b6 <malloc+0x248>
 	uint32 cur, mx = UMAXXING;
   801ee2:	c7 45 f0 00 00 00 a0 	movl   $0xa0000000,-0x10(%ebp)
 	for(cur = UFirstGap; cur != UMAXXING; cur = unext[cur])
@@ -4476,8 +4476,8 @@ void* malloc(uint32 size)
   801f2e:	89 45 f0             	mov    %eax,-0x10(%ebp)
 	//panic("malloc() is not implemented yet...!!");
 	if(size+META_DATA_SIZE <= DYN_ALLOC_MAX_BLOCK_SIZE) return alloc_block(size);
-	if(size > USER_HEAP_MAX-USER_HEAP_START) return NULL;
 	size = ROUNDUP(size, PAGE_SIZE);
+	if(size > USER_HEAP_MAX-USER_HEAP_START) return NULL;
 	uint32 cur, mx = UMAXXING;
 	for(cur = UFirstGap; cur != UMAXXING; cur = unext[cur])
   801f31:	8b 45 f4             	mov    -0xc(%ebp),%eax
